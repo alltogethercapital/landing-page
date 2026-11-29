@@ -42,6 +42,8 @@ for (const width of [1440, 390]) {
     await expect(page.locator(".lp-cd-banner img")).toHaveAttribute("src", /anduril/);
     const site = page.locator(".lp-cd-site");
     await expect(site).toBeVisible();
+    await expect(site).toHaveText("Website");
+    expect(await site.evaluate((node) => node.getClientRects().length)).toBe(1);
     await expect(site).toHaveAttribute("href", "https://www.anduril.com/");
     const siteBox = await site.boundingBox();
     const closeBox = await page.locator(".lp-drawer-close").boundingBox();

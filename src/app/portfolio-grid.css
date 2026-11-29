@@ -91,3 +91,5 @@ html .pf-grid--lp .company-logo { --logo-scale: 1.15; }
   text-transform: uppercase;
 }
 html .pf-grid--lp .company-logo-label { font-size: 18px; }
+/* Text-only wordmarks (no artwork, e.g. H256) match the optical weight of logo tiles. */
+html .pf-tile .company-logo:not(:has(.company-logo-artwork)) > .company-logo-label { font-size: 26px; font-weight: 700; letter-spacing: 0.01em; }

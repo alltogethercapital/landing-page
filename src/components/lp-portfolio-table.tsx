@@ -2,6 +2,8 @@ import Link from "next/link";
 import { CompanyLogo } from "@/components/company-logo";
 import { getCompanyContext } from "@/lib/lp-data";
 import { getCompanyLogoMetrics } from "@/lib/company-logo-metrics";
+import { LpBannerPrefetch } from "@/components/lp-banner-prefetch";
+import { lpCompanyBanner } from "@/lib/lp-company-detail";
 import type { LpInvestmentDto } from "@/lib/lp-data";
 import { formatWholeUsd } from "@/lib/lp-format";
 import { lpCompanyHref } from "@/lib/lp-company-key";
@@ -125,6 +127,9 @@ export function LpPortfolioTable({
   const filteredCompanyAllocationRows = normalizedQuery
     ? companyAllocationRows.filter((row) => row.searchText.includes(normalizedQuery))
     : companyAllocationRows;
+  const bannerUrls = [...new Set(companyAllocationRows
+    .map((row) => (row.label === "Finalizing allocation" ? undefined : lpCompanyBanner(row.label)))
+    .filter((url): url is string => Boolean(url)))];
   const totalCapital = investments
     .filter((investment) => !investment.gift)
     .reduce((sum, investment) => sum + investment.investedCost, 0);
@@ -133,6 +138,7 @@ export function LpPortfolioTable({
     <section className="lp-portfolio-section" aria-labelledby="lp-portfolio-heading">
       <h2 id="lp-portfolio-heading" className="sr-only">Investments</h2>
       <section className="lp-company-allocation-view" aria-label="Investments by company">
+        <LpBannerPrefetch urls={bannerUrls} />
         {filteredCompanyAllocationRows.length > 0 ? (
           <ul className="pf-grid pf-grid--lp">
             {filteredCompanyAllocationRows.map((row) => {
@@ -143,7 +149,12 @@ export function LpPortfolioTable({
                 <li key={row.id} className={`pf-tile${row.gift ? " pf-tile--gift" : ""}`}>
                   <Link href={row.href} scroll={false} prefetch={false} className="pf-tile-link" title={tip} aria-label={tip}>
                     <span className="pf-tile-logo">
-                      <CompanyLogo name={row.label} src={row.logo} label={logoLabel(row)} size="card" decorative />
+                      {row.label === "Finalizing allocation" ? (
+                        // H256's file is a placeholder text SVG; set the name in the lockup face instead.
+                        <CompanyLogo name="H256" size="card" decorative />
+                      ) : (
+                        <CompanyLogo name={row.label} src={row.logo} label={logoLabel(row)} size="card" decorative />
+                      )}
                     </span>
                   </Link>
                 </li>

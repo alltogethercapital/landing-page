@@ -110,7 +110,7 @@ export function LpCompanyDetailView({
     <div className={`lp-cd${showPosition && detail.image ? " lp-cd--banner" : ""}`}>
       {showPosition && detail.image ? (
         <figure className="lp-cd-banner" aria-hidden="true">
-          <Image src={detail.image} alt="" fill sizes="(max-width: 639px) 100vw, 560px" className="lp-cd-banner-img" priority />
+          <Image src={detail.image} alt="" fill unoptimized priority decoding="sync" className="lp-cd-banner-img" />
         </figure>
       ) : null}
       <header className="lp-cd-head">
@@ -125,7 +125,7 @@ export function LpCompanyDetailView({
           aria-label={`${detail.name} website`}
           title={detail.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
         >
-          <span>Site</span>
+          <span>Website</span>
           <UIIcon name="arrow-up-right" />
         </a>
       ) : null}

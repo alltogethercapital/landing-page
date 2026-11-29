@@ -1499,7 +1499,7 @@ html[data-site-theme="dark"] .lp-drawer { --lp-gain: #73c99a; }
   background: var(--lp-line);
 }
 .lp-cd-banner-img { object-fit: cover; object-position: center; }
-.lp-cd-head { padding-inline-end: 136px; }
+.lp-cd-head { padding-inline-end: 176px; }
 .lp-cd--banner .lp-cd-head { margin-top: -8px; padding-inline-end: 0; }
 .lp-cd-meta { overflow: hidden; text-overflow: ellipsis; }
 
@@ -1514,6 +1514,7 @@ html[data-site-theme="dark"] .lp-drawer { --lp-gain: #73c99a; }
   gap: 4px;
   block-size: 32px;
   padding: 0 8px 0 12px;
+  white-space: nowrap;
   border: 1px solid var(--lp-line);
   background: var(--cog-bg);
   color: var(--lp-ink);
