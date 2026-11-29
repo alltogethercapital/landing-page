@@ -1,0 +1,93 @@
+/* Portfolio index (public /companies and the LP Investments tab), modeled
+   on foundersfund.com/portfolio: square open tiles, centered logo, one
+   ultra-short phrase, a soft fill on hover. No stats, pills, or arrows. */
+.pf-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 1240px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pf-tile { min-width: 0; }
+.pf-tile-link {
+  position: relative;
+  display: flex;
+  aspect-ratio: 1 / 0.82;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 16px;
+  color: var(--cog-ink);
+  text-decoration: none;
+  transition: background-color 200ms ease-in-out;
+}
+.pf-tile-link:hover,
+.pf-tile-link:focus-visible {
+  background: var(--cog-hover, rgba(0, 0, 0, 0.04));
+  outline: none;
+}
+.pf-tile-logo {
+  display: flex;
+  width: 100%;
+  height: 64px;
+  min-width: 0;
+  max-width: 100%;
+  justify-content: center;
+}
+html .pf-tile-logo .company-logo { justify-content: center; }
+.pf-tile-phrase {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--cog-muted);
+  font-family: var(--cog-prose);
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.8;
+}
+.pf-strip { margin-top: 48px; padding-bottom: 48px; }
+
+@media (max-width: 1100px) {
+  .pf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 599px) {
+  .pf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pf-tile-link { aspect-ratio: 1 / 0.9; gap: 10px; padding: 10px; }
+  .pf-tile-phrase { font-size: 11px; }
+  .pf-strip { margin-top: 24px; }
+}
+
+/* Lockup labels stay on one line (no wrapping in tiles). */
+html .pf-tile .company-logo-label {
+  max-width: none;
+  overflow: hidden;
+  font-size: 21px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 599px) {
+  html .pf-tile .company-logo { --logo-scale: 1.1; }
+  html .pf-tile .company-logo-mark { width: 24px; height: 28px; flex-basis: 24px; }
+  html .pf-tile .company-logo-label { font-size: 15px; }
+}
+
+/* LP Investments tab: same open tiles, a touch tighter; numbers live in the tooltip. */
+.pf-grid--lp { max-width: none; margin-top: 8px; }
+.pf-grid--lp .pf-tile-link { aspect-ratio: 1 / 0.7; }
+.pf-grid--lp .pf-tile-logo { height: 52px; }
+html .pf-grid--lp .company-logo { --logo-scale: 1.15; }
+.pf-tile-tag {
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-end: 12px;
+  color: var(--cog-muted);
+  font-family: var(--cog-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+html .pf-grid--lp .company-logo-label { font-size: 18px; }

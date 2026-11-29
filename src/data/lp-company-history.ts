@@ -44,7 +44,7 @@ export type LpCompanyHistory = {
   news: LpCompanyNews[];
 };
 
-export const LP_COMPANY_HISTORY_REVIEWED = "2026-11-22";
+export const LP_COMPANY_HISTORY_REVIEWED = "2026-11-29";
 
 const K = 1_000;
 const M = 1_000_000;
@@ -68,6 +68,7 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-11-18", round: "IPO at $83/sh", lead: "Nasdaq: ANT", sourceUrl: "https://www.anthropic.com/news/anthropic-prices-initial-public-offering" },
     ],
     news: [
+      { date: "2026-11-27", title: "Closes at $91.88, above $83 IPO price", source: "Bloomberg", url: "https://www.bloomberg.com/news/articles/2026-11-27/anthropic-shares-jump-after-volatile-first-week-since-record-ipo" },
       { date: "2026-11-20", title: "ANT closes at $88.91 in AI sell-off", source: "CNBC", url: "https://www.cnbc.com/2026/11/20/anthropic-stock-ai-amd-nvidia.html" },
       { date: "2026-11-18", title: "IPO priced at $83; lists on Nasdaq as ANT", source: "Anthropic", url: "https://www.anthropic.com/news/anthropic-prices-initial-public-offering" },
       { date: "2026-09-28", title: "Path from startup to record IPO", source: "Reuters", url: "https://www.reuters.com/technology/anthropics-path-ai-startup-industry-defining-ipo-2026-09-28/" },
@@ -89,6 +90,7 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
     lastReviewed: R,
     rounds: [],
     news: [
+      { date: "2026-08-10", title: "Robots scout NY vineyards for disease", source: "Spectrum News", url: "https://spectrumlocalnews.com/nys/rochester/news/2026/08/05/grape-vineyard-fruit-disease-robots-cornell" },
       { date: "2026", title: "Emma field deployments; 2026 closed beta", source: "Budbreak", url: "https://www.budbreakinnovations.com/" },
     ],
   },
@@ -115,6 +117,8 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-07-20", round: "Series B (Form D)", raised: 14.4 * M, sourceUrl: "https://www.sec.gov/Archives/edgar/data/2033020/000203302026000003/0002033020-26-000003.txt" },
     ],
     news: [
+      { date: "2026-11-16", title: "Names ex-Tesla exec Chuck Shehadi CEO", source: "PR Newswire", url: "https://www.prnewswire.com/news-releases/unspun-appoints-chuck-shehadi-as-chief-executive-officer-302939995.html" },
+      { date: "2026-11-09", title: "Arvind is first OneWeave customer", source: "unspun", url: "https://www.unspun.io/blog/post/unspun-and-arvind-are-bringing-3d-weaving-to-industrial-manufacturing" },
       { date: "2026-07-30", title: "Walmart and REI back US hub plans", source: "unspun", url: "https://www.unspun.io/blog/post/leading-apparel-brands-back-unspuns-plans-to-build-domestic-manufacturing-hubs-in-the-u-s" },
     ],
   },
@@ -152,6 +156,7 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-08-27", round: "Series B", raised: 180 * M, ours: true, sourceUrl: "https://www.quaise.com/news/quaise-energy-closes-180-million-series-b-with-35-million-investment-by-nabors-industries" },
     ],
     news: [
+      { date: "2026-11-17", title: "50 MW geothermal PPA with Google", source: "Quaise", url: "https://www.quaise.com/news/quaise-energy-signs-50-mw-geothermal-power-purchase-agreement-with-google" },
       { date: "2026-09-22", title: "Selected for up to $25M DOE support", source: "Quaise", url: "https://www.quaise.com/news/quaise-energy-selected-for-up-to-25-million-in-u-s-department-of-energy-support-to-advance-worlds-first-commercial-superhot-geothermal-power-plant" },
       { date: "2026-08-27", title: "Closes $180M Series B; Nabors in", source: "Business Wire", url: "https://www.businesswire.com/news/home/20260827266829/en/Quaise-Energy-Closes-%24180-Million-Series-B-with-%2435-Million-Investment-from-Nabors-Industries-and-Strategic-Framework-to-Build-Worlds-First-Superhot-Geothermal-Power-Plant" },
     ],
@@ -223,6 +228,7 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-11-06", round: "Primary (1st close)", raised: 11 * B, postMoney: 1.25e12, sourceUrl: "https://www.bloomberg.com/news/articles/2026-11-06/openai-completes-11-billion-portion-of-funding-at-1-25-trillion-value" },
     ],
     news: [
+      { date: "2026-11-25", title: "Merges ChatGPT Chat and Work limits", source: "TechCrunch", url: "https://techcrunch.com/2026/11/25/openai-says-heavy-chatgpt-users-may-hit-limits-sooner-as-it-merges-chat-and-work/" },
       { date: "2026-11", title: "Launches GPT-6.2 Astra and Sol", source: "OpenAI", url: "https://openai.com/index/introducing-gpt-6-2-astra-sol/" },
       { date: "2026-11", title: "Introduces ChatGPT Wallet", source: "OpenAI", url: "https://openai.com/index/introducing-chatgpt-wallet/" },
       { date: "2026-11", title: "To acquire Pierre Computer Company", source: "OpenAI", url: "https://openai.com/index/openai-to-acquire-pierre/" },
@@ -261,6 +267,7 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-08-05", round: "Series A", raised: 40 * M, lead: "Draper, KAS", ours: true, sourceUrl: "https://www.aureliussystems.com/newsroom/seriesaraise" },
     ],
     news: [
+      { date: "2026-11-16", title: "Picked for Pentagon laser shoot-off", source: "DefenseScoop", url: "https://defensescoop.com/2026/11/16/counter-drone-high-energy-laser-shoot-off/" },
       { date: "2026-08-05", title: "$40M Series A for counter-drone lasers", source: "Aurelius", url: "https://www.aureliussystems.com/newsroom/seriesaraise" },
       { date: "2026-08", title: "Raises $40M Series A for laser weapons", source: "Tectonic", url: "https://www.tectonicdefense.com/aurelius-raises-40m-series-a-for-laser-weapons/" },
     ],
@@ -273,6 +280,7 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2025-08", round: "Series B", raised: 100 * M, sourceUrl: "https://www.aalo.com/post/aalo-closes-100m-series-b" },
     ],
     news: [
+      { date: "2026-11-10", title: "To open Georgetown, Texas factory", source: "Austin Business Journal", url: "https://www.bizjournals.com/austin/news/2026/11/10/aalo-atomics-georgetown-lease-nuclear-startup.html" },
       { date: "2026-07-30", title: "Crusoe partnership for 2027 INL demo", source: "Aalo", url: "https://www.aalo.com/post/crusoe-and-aalo-atomics-form-strategic-partnership" },
       { date: "2026-07-04", title: "Test reactor reaches criticality at INL", source: "Aalo", url: "https://www.aalo.com/post/aalo-achieves-first-criticality" },
     ],
@@ -417,6 +425,7 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-08-10", round: "Seed", raised: 9 * M, lead: "Lightspeed India", ours: true, sourceUrl: "https://www.businesswire.com/news/home/20260810167426/en/Discovered-Materials-Closes-%249M-Seed-Round-to-Accelerate-the-Adoption-of-New-Materials-for-Semiconductor-Chips" },
     ],
     news: [
+      { date: "2026-11-05", title: "Launches $1M materials Grand Challenges", source: "TechCrunch", url: "https://techcrunch.com/2026/11/05/a-yc-startup-is-putting-1m-behind-five-unsolved-materials-science-problems-for-ai/" },
       { date: "2026-08-10", title: "Renamed Discovered Materials; $9M seed", source: "Business Wire", url: "https://www.businesswire.com/news/home/20260810167426/en/Discovered-Materials-Closes-%249M-Seed-Round-to-Accelerate-the-Adoption-of-New-Materials-for-Semiconductor-Chips" },
     ],
   },
@@ -472,6 +481,8 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-05-18", round: "Series B", raised: 300 * M, postMoney: 3.8 * B, ours: true, sourceUrl: "https://decart.ai/publications/decart-raises-300m-tech-leaders-back-the-company-as-both-customers-and-investors" },
     ],
     news: [
+      { date: "2026-11-23", title: "Amazon to buy Decart tech, hire team", source: "Amazon", url: "https://www.aboutamazon.com/news/company-news/amazon-decart-ai-optimization" },
+      { date: "2026-11-23", title: "Deal reportedly valued at $7.5B", source: "Bloomberg", url: "https://www.bloomberg.com/news/articles/2026-11-23/amazon-is-said-to-pay-7-5-billion-for-ai-startup-decart-s-tech" },
       { date: "2026-10-22", title: "Live AI demo at NVIDIA GTC", source: "Decart", url: "https://decart.ai/events/nvidia-gtc-emea-2026" },
       { date: "2026-05-18", title: "$300M Series B; customers invest", source: "Decart", url: "https://decart.ai/publications/decart-raises-300m-tech-leaders-back-the-company-as-both-customers-and-investors" },
     ],
@@ -550,10 +561,11 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-09", round: "First outside round", raised: 10 * B, postMoney: 140 * B, lead: "Coatue", ours: true, sourceUrl: "https://finance.yahoo.com/markets/stocks/articles/blue-origin-raises-10b-bezos-205521748.html" },
     ],
     news: [
+      { date: "2026-11-25", title: "EnduroSat buys two New Glenn launches", source: "Via Satellite", url: "https://www.satellitetoday.com/launch/2026/11/25/endurosat-buys-2-dedicated-launches-from-blue-origin/" },
+      { date: "2026-11-19", title: "Google books New Glenn for Suncatcher", source: "Google", url: "https://blog.google/innovation-and-ai/models-and-research/google-research/blue-origin-project-suncatcher-partnership/" },
       { date: "2026-11-05", title: "New Glenn return pushed to 2027", source: "CNBC", url: "https://www.cnbc.com/2026/11/05/blue-origin-launch-new-glenn.html" },
       { date: "2026-11", title: "Unveils Northstar booster engine", source: "Blue Origin", url: "https://www.blueorigin.com/news/introducing-northstar-new-booster-engine" },
       { date: "2026-11", title: "GS3 third stage for direct-to-GEO", source: "Blue Origin", url: "https://www.blueorigin.com/news/new-glenn-expands-reach-with-gs3" },
-      { date: "2026-07-08", title: "First outside round at $130B", source: "CNBC", url: "https://www.cnbc.com/2026/07/08/blue-origin-bezos-fundraising.html" },
     ],
   },
   Positron: {
@@ -573,7 +585,7 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
   },
   "Longshot Space": {
     sector: "Space · Launch",
-    lastReviewed: "2026-11-24",
+    lastReviewed: R,
     rounds: [
       { date: "2026-06", round: "Seed", raised: 5 * M, lead: "South Park Commons", sourceUrl: "https://longshotspace.com/newsroom/longshot-secures-5-million-investment-from-south-park-commons-bringing-total-funding-to-20-million" },
       // Entry terms from the AngelList material-terms notice of 2026-11-24 (deal page is not public). $180M post is already the portal entry valuation.
@@ -594,6 +606,7 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-10-23", round: "Series B ext.", lead: "TCV, NVIDIA", sourceUrl: "https://www.prnewswire.com/news-releases/higgsfield-extends-series-b-with-new-investment-from-tcv-and-nvidia-302918071.html" },
     ],
     news: [
+      { date: "2026-11-23", title: "Launches AI playable game ads", source: "GamesBeat", url: "https://gamesbeat.com/higgsfield-launches-playable-game-ads-built-with-ai/" },
       { date: "2026-10-23", title: "TCV and NVIDIA join Series B", source: "Higgsfield", url: "https://higgsfield.ai/blog/higgsfield-series-b-extension-tcv-nvidia" },
       { date: "2026-08-17", title: "$400M Series B at $5.4B", source: "TechCrunch", url: "https://techcrunch.com/2026/08/17/higgsfield-raises-400m-series-b-quadrupling-its-valuation-in-8-months-to-5-4b/" },
     ],
@@ -733,6 +746,7 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-06-09", round: "Series C", raised: 200 * M, postMoney: 1 * B, lead: "RoboStrategy", ours: true, sourceUrl: "https://standardbots.com/articles/standard-bots-raises-200m-series-c-at-1b-valuation-as-americas-largest-manufacturer-of-ai-native-industrial-robots" },
     ],
     news: [
+      { date: "2026-11", title: "Seeks Washington help to scale robots", source: "Business Insider", url: "https://www.businessinsider.com/he-wants-to-build-americas-robotics-giant-will-washington-help-2026-11" },
       { date: "2026-06-09", title: "$200M Series C at $1B", source: "Standard Bots", url: "https://standardbots.com/articles/standard-bots-raises-200m-series-c-at-1b-valuation-as-americas-largest-manufacturer-of-ai-native-industrial-robots" },
     ],
   },
@@ -749,12 +763,13 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
   },
   "T3 Code": {
     sector: "Developer Tools",
-    lastReviewed: "2026-11-27",
+    lastReviewed: R,
     rounds: [
       { date: "2022-03", round: "YC W22", lead: "Y Combinator", sourceUrl: "https://t3.tools/blog/yc-announcement" },
       { date: "2026-11-27", round: "Series A SAFE (uncapped MFN)", ours: true, sourceUrl: "https://t3.codes/" },
     ],
     news: [
+      { date: "2026-11-25", title: "Drops sign-in file telemetry IDs", source: "Indie Hackers", url: "https://www.indiehackers.com/post/news/a-coding-app-stops-using-claude-and-codex-sign-in-files-to-count-users-3BYT5WHmfqtQZxUEmX8O" },
       { date: "2026-11-21", title: "Adds multi-repo project support", source: "Hacker News", url: "https://news.ycombinator.com/item?id=50588007" },
       { date: "2026-03-07", title: "Launches open-source T3 Code", source: "X / Theo Browne", url: "https://x.com/theo/status/2030071716530245800" },
       { date: "2026-02-08", title: "T3 Code repo created on GitHub", source: "GitHub", url: "https://github.com/pingdotgg/t3code" },

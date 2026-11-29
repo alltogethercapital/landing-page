@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { UIIcon } from "@/components/icons";
 import { ValuationText } from "@/components/lp-letter-figures";
 import {
   formatLpDetailDate,
@@ -105,23 +107,33 @@ export function LpCompanyDetailView({
   showPosition?: boolean;
 }) {
   return (
-    <div className="lp-cd">
+    <div className={`lp-cd${showPosition && detail.image ? " lp-cd--banner" : ""}`}>
+      {showPosition && detail.image ? (
+        <figure className="lp-cd-banner" aria-hidden="true">
+          <Image src={detail.image} alt="" fill sizes="(max-width: 639px) 100vw, 560px" className="lp-cd-banner-img" priority />
+        </figure>
+      ) : null}
       <header className="lp-cd-head">
         <h2 id={headingId}>{showPosition ? detail.name : "Funding history"}</h2>
-        {showPosition ? (
-          <p className="lp-cd-meta">
-            <span>{detail.descriptor}</span>
-          </p>
-        ) : null}
-        <p className="lp-cd-meta lp-cd-meta--sub">
-          <span>{detail.sector}</span>
-          {detail.website ? (
-            <a href={detail.website} target="_blank" rel="noreferrer">
-              Website ↗
-            </a>
-          ) : null}
+        <p className="lp-cd-meta" title={showPosition ? detail.descriptor : undefined}>
+          {showPosition && detail.descriptor ? <span>{detail.descriptor}</span> : null}
+          {showPosition && detail.descriptor && detail.sector ? <span aria-hidden="true"> · </span> : null}
+          {detail.sector ? <span>{detail.sector}</span> : null}
         </p>
       </header>
+      {showPosition && detail.website ? (
+        <a
+          href={detail.website}
+          target="_blank"
+          rel="noreferrer"
+          className="lp-cd-site"
+          aria-label={`${detail.name} website`}
+          title={detail.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
+        >
+          <span>Site</span>
+          <UIIcon name="arrow-up-right" />
+        </a>
+      ) : null}
 
       {showPosition ? (
       <section className="lp-cd-section" aria-label="Our position">

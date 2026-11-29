@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { PORTFOLIO } from "../../src/lib/portfolio";
 
-test("publishes Anthropic with a single Public pill on its /companies card only", async ({ page }) => {
-  // Anthropic is the one public-market position: a plain Public pill on /companies, nothing on the homepage.
+test("publishes Anthropic as name plus phrase on /companies, with no listing pill", async ({ page }) => {
+  // Anthropic is the one public-market position; the index stays logo + phrase only (no pill).
   expect(PORTFOLIO.filter((company) => company.publicListing).map((company) => company.name)).toEqual(["Anthropic"]);
 
   await page.goto("/");
@@ -16,10 +16,10 @@ test("publishes Anthropic with a single Public pill on its /companies card only"
   await expect(card.getByRole("link", { name: "Visit Anthropic" })).toHaveAttribute("href", "https://www.anthropic.com/");
   await expect(card.locator(".company-logo-image--transparent")).toBeVisible();
   await expect(page.locator(".market-tag, .public-listing-mark")).toHaveCount(0);
-  await expect(page.locator(".company-public-pill")).toHaveCount(1);
-  await expect(card.locator(".company-public-pill")).toHaveText("Public");
+  await expect(page.locator(".company-public-pill")).toHaveCount(0);
+  await expect(card.locator(".pf-tile-phrase")).toHaveText("Frontier AI safety, Claude");
   await expect(card).not.toContainText("Nasdaq");
-  await expect(page.locator(".cog-company-list")).not.toContainText("Private");
+  await expect(page.locator(".pf-grid")).not.toContainText("Private");
   const response = await page.goto("/updates/anthropic");
   expect(response?.status()).toBe(200);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Anthropic.");

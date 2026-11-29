@@ -5,7 +5,6 @@ import {
 } from "@/components/cognition-layout";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
-import { ArrowUpRight } from "@/components/icons";
 import { PORTFOLIO, slugify, type Company } from "@/lib/portfolio";
 import { pageMetadata } from "@/lib/page-metadata";
 
@@ -15,30 +14,23 @@ export const metadata = pageMetadata(
   "/companies",
 );
 
-function CompanyArticle({ company }: { company: Company }) {
+// Founders Fund-style index: open tiles, a logo and one phrase, nothing else.
+function CompanyTile({ company }: { company: Company }) {
   const logo = company.cardLogo ?? company.logo;
 
   return (
-    <article id={slugify(company.name)} className="cog-company-card">
+    <article id={slugify(company.name)} className="pf-tile">
       <a
         href={company.href}
         target="_blank"
         rel="noopener noreferrer"
-        className="cog-company-card-link"
+        className="pf-tile-link"
         aria-label={`Visit ${company.name}`}
       >
-        <span className="cog-company-card-arrow" aria-hidden="true">
-          <ArrowUpRight />
+        <span className="pf-tile-logo">
+          <CompanyLogo name={company.name} src={logo} label={company.logoLabel} size="card" decorative />
         </span>
-        <span className="cog-company-card-content">
-          <span className="cog-company-logo-wrap">
-            <CompanyLogo name={company.name} src={logo} label={company.logoLabel} size="card" decorative />
-          </span>
-          {company.blurb && (
-            <span className="cog-company-card-description">{company.blurb}</span>
-          )}
-        </span>
-        {company.publicListing ? <span className="company-public-pill">Public</span> : null}
+        {company.blurb ? <span className="pf-tile-phrase" title={company.blurb}>{company.blurb}</span> : null}
       </a>
     </article>
   );
@@ -49,11 +41,11 @@ export default function CompaniesPage() {
     <CognitionPage>
       <SiteNav />
 
-      <CognitionStrip className="cog-strip--inset cog-strip--portfolio cog-strip--page-start">
+      <CognitionStrip className="cog-strip--inset cog-strip--page-start pf-strip">
         <h1 className="sr-only">Our companies</h1>
-        <div className="cog-company-list">
+        <div className="pf-grid">
           {PORTFOLIO.map((company) => (
-            <CompanyArticle key={company.name} company={company} />
+            <CompanyTile key={company.name} company={company} />
           ))}
         </div>
       </CognitionStrip>

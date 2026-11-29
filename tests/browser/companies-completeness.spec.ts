@@ -4,7 +4,7 @@ import { PORTFOLIO, slugify } from "../../src/lib/portfolio";
 test("lists every public portfolio company exactly once", async ({ page }) => {
   await page.goto("/companies");
 
-  const cards = page.locator(".cog-company-card");
+  const cards = page.locator(".pf-tile");
   await expect(cards).toHaveCount(PORTFOLIO.length);
 
   for (const company of PORTFOLIO) {
@@ -30,17 +30,17 @@ test("keeps every sourced logo monochrome at rest and reveals source color on en
   for (const theme of ["light", "dark"] as const) {
     await page.goto(`/companies?theme=${theme}`);
 
-    const cards = page.locator(".cog-company-card");
+    const cards = page.locator(".pf-tile");
     for (let index = 0; index < await cards.count(); index += 1) {
       const card = cards.nth(index);
-      const image = card.locator(".company-logo-image");
+      const image = card.locator(".company-logo-image:not(.company-logo-image--dark-hover)");
       if (await image.count() === 0) continue;
 
       await card.scrollIntoViewIfNeeded();
       await expect(image).toBeVisible();
       expect(await image.evaluate((node) => getComputedStyle(node).filter)).not.toBe("none");
 
-      await card.locator(".cog-company-card-link").hover();
+      await card.locator(".pf-tile-link").hover();
       if (await image.evaluate((node) => node.classList.contains("company-logo-image--baked"))) {
         expect(await image.evaluate((node) => getComputedStyle(node).filter)).not.toBe("none");
       } else if (theme === "dark") {
@@ -64,7 +64,7 @@ test("keeps Astro Mechanica named and Path Robotics legible", async ({ page }) =
   const astro = page.locator("#astro-mechanica");
   await expect(astro.getByText("Astro Mechanica", { exact: true })).toBeVisible();
 
-  const pathLogo = page.locator("#path-robotics img");
+  const pathLogo = page.locator("#path-robotics img").first();
   await expect(pathLogo).toBeVisible();
   await expect(pathLogo).toHaveAttribute("src", /path-robotics\.svg\?v=20260915/);
   await expect(pathLogo).toHaveJSProperty("complete", true);
@@ -80,11 +80,11 @@ test("keeps icon-only company marks readable as complete lockups", async ({ page
     "Core Automation",
   ]) {
     const card = page.locator(`article[id="${slugify(company)}"]`);
-    await expect(card.locator(".company-logo--lockup img")).toBeVisible();
+    await expect(card.locator(".company-logo--lockup img").first()).toBeVisible();
     await expect(card.getByText(company, { exact: true })).toBeVisible();
   }
 
-  const logos = page.locator(".cog-company-logo-wrap img");
+  const logos = page.locator(".pf-tile-logo img");
   for (let index = 0; index < await logos.count(); index += 1) {
     await logos.nth(index).scrollIntoViewIfNeeded();
     await expect(logos.nth(index)).toHaveJSProperty("complete", true);

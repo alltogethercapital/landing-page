@@ -109,12 +109,12 @@ html[data-site-theme="dark"] .company-logo .company-logo-artwork--light-tile .co
 
 /* Hovering or focusing any company link reveals that company's real logo in
    its own colors, unfiltered, for every artwork type. */
-html[data-site-theme] :is(.cog-logo-cell, .cog-company-card-link):is(:hover, :focus-visible)
+html[data-site-theme] :is(.cog-logo-cell, .cog-company-card-link, .pf-tile-link):is(:hover, :focus-visible)
   .company-logo-artwork {
   opacity: 1;
 }
 
-html[data-site-theme] :is(.cog-logo-cell, .cog-company-card-link):is(:hover, :focus-visible)
+html[data-site-theme] :is(.cog-logo-cell, .cog-company-card-link, .pf-tile-link):is(:hover, :focus-visible)
   .company-logo-image {
   filter: none;
 }
@@ -129,24 +129,24 @@ html .company-logo .company-logo-image--dark-hover {
   transition: opacity 220ms ease;
 }
 
-html[data-site-theme="dark"] :is(.cog-logo-cell, .cog-company-card-link):is(:hover, :focus-visible)
+html[data-site-theme="dark"] :is(.cog-logo-cell, .cog-company-card-link, .pf-tile-link):is(:hover, :focus-visible)
   .company-logo-artwork--has-dark .company-logo-image--transparent {
   opacity: 0;
 }
 
-html[data-site-theme="dark"] :is(.cog-logo-cell, .cog-company-card-link):is(:hover, :focus-visible)
+html[data-site-theme="dark"] :is(.cog-logo-cell, .cog-company-card-link, .pf-tile-link):is(:hover, :focus-visible)
   .company-logo-artwork--has-dark .company-logo-image--dark-hover {
   opacity: 1;
 }
 
 /* Datoric's source is black line art: black on hover in light mode, its
    reversed white line art on hover in dark mode, never on a backing. */
-html[data-site-theme] :is(.cog-logo-cell, .cog-company-card-link):is(:hover, :focus-visible)
+html[data-site-theme] :is(.cog-logo-cell, .cog-company-card-link, .pf-tile-link):is(:hover, :focus-visible)
   .company-logo-datoric {
   background-color: #000000;
 }
 
-html[data-site-theme="dark"] :is(.cog-logo-cell, .cog-company-card-link):is(:hover, :focus-visible)
+html[data-site-theme="dark"] :is(.cog-logo-cell, .cog-company-card-link, .pf-tile-link):is(:hover, :focus-visible)
   .company-logo-datoric {
   background-color: #ffffff;
 }
