@@ -18,7 +18,7 @@ export type LpCompanyUpdate = {
 export const LP_COMPANY_UPDATES: Record<string, LpCompanyUpdate> = {
   Anthropic: {
     headline: "Prices the largest IPO on record and lists on Nasdaq as ANT",
-    summary: "Anthropic priced its initial public offering of Class A common stock at $83.00 per share on November 18, 2026, selling 980 million shares, and began trading on the Nasdaq Global Select Market on November 19 under the symbol ANT. Machine Spirit bought $100,000 of ANT on the public market at the $111.50 opening price. This is the portfolio's one public-market position; it is held at cost here until an approved market mark is published.",
+    summary: "Anthropic priced its initial public offering of Class A common stock at $83.00 per share on November 18, 2026, selling 980 million shares, and began trading on the Nasdaq Global Select Market on November 19 under the symbol ANT. Machine Spirit bought $100,000 of ANT on the public market at the $111.50 opening price. This is the portfolio's one public-market position, marked at the Nasdaq close ($91.88 on November 27, 2026).",
     source: "Anthropic IPO pricing announcement",
     sourceUrl: "https://www.anthropic.com/news/anthropic-prices-initial-public-offering",
     sourceDate: "2026-11-18",
@@ -116,7 +116,7 @@ export const LP_COMPANY_UPDATES: Record<string, LpCompanyUpdate> = {
   },
   OpenAI: {
     headline: "Enterprise distribution expands through Google Cloud",
-    summary: "OpenAI announced that its models are coming to Google Cloud. The last verified completed financing remains the March $122B round at $852B post-money; reported negotiations for another round are not a completed transaction.",
+    summary: "OpenAI announced that its models are coming to Google Cloud. OpenAI completed an ~$11B first close of a round at a $1.25T valuation on November 6 (Bloomberg); CNBC later reported the round reached $15B at the same valuation.",
     source: "OpenAI company newsroom",
     sourceUrl: "https://openai.com/news/company-announcements/",
     sourceDate: "2026-10-21", kind: "announcement",
