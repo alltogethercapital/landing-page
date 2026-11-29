@@ -10,7 +10,7 @@ import {
 import { LP_INVESTMENTS, LP_PROJECTED_VALUATION_MARKS } from "@/data/lp-investments";
 import { performanceRows, type ValuationCell } from "@/components/lp-letter-figures";
 import { lpCompanyKey, lpCompanySlug } from "@/lib/lp-company-key";
-import { UPDATE_COVER_FILES } from "@/data/update-covers";
+import { LP_BANNER_NAMES } from "@/data/update-covers";
 import { articleBySlug } from "@/lib/articles";
 import { requireLpSession } from "@/lib/lp-auth";
 import { getCompanyContext } from "@/lib/lp-data";
@@ -211,14 +211,20 @@ function buildDetails() {
   return details;
 }
 
-// The drawer banner reuses the company's Update cover. Logo-card covers
-// (/logos/...) are not photos, so they fall back to no banner.
-const COVER_EXTENSIONS = ["jpg", "png", "webp"];
+// The drawer banner reuses the company's Update cover, served as a small
+// pre-cropped WebP (/updates/banners) so it is instant and prefetchable.
+// Logo-card covers (/logos/...) are not photos, so they get no banner.
 function coverImage(slug: string) {
   const fromArticle = articleBySlug(slug)?.image;
-  if (fromArticle?.startsWith("/updates/covers/")) return fromArticle;
-  const file = COVER_EXTENSIONS.map((ext) => `${slug}.${ext}`).find((name) => UPDATE_COVER_FILES.includes(name));
-  return file ? `/updates/covers/${file}` : undefined;
+  const base = fromArticle?.startsWith("/updates/covers/")
+    ? fromArticle.slice("/updates/covers/".length).replace(/\.[a-z]+$/, "")
+    : slug;
+  return LP_BANNER_NAMES.includes(base) ? `/updates/banners/${base}.webp` : undefined;
+}
+
+/** Banner URL for a portfolio company key, for prefetching from the grid. */
+export function lpCompanyBanner(companyKey: string) {
+  return coverImage(lpCompanySlug(companyKey));
 }
 
 let detailCache: Map<string, LpCompanyDetail> | null = null;

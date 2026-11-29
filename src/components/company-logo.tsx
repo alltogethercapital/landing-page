@@ -15,7 +15,20 @@ type CompanyLogoProps = {
 /** Size the visible artwork, including its transparent source margins. */
 function LogoArtwork({ src, mark = false }: { src: string; mark?: boolean }) {
   const metric = getCompanyLogoMetrics(src);
-  const aspect = metric?.inkAspect ?? 2.05;
+  // Ink bounds are measured at alpha >= 16, which shaves the soft anti-aliased
+  // edge of round glyphs (OpenAI's "O"). Pad the crop by a hair so no tile clips.
+  const rawCrop = metric?.crop ?? { left: 0, top: 0, width: 1, height: 1 };
+  const padX = Math.min(rawCrop.left, 1 - rawCrop.left - rawCrop.width, rawCrop.width * 0.02);
+  const padY = Math.min(rawCrop.top, 1 - rawCrop.top - rawCrop.height, rawCrop.height * 0.04);
+  const crop = {
+    left: rawCrop.left - padX,
+    top: rawCrop.top - padY,
+    width: rawCrop.width + padX * 2,
+    height: rawCrop.height + padY * 2,
+  };
+  const aspect = metric
+    ? (crop.width * metric.intrinsicWidth) / (crop.height * metric.intrinsicHeight)
+    : 2.05;
   const boost = metric?.opticalBoost ?? 1;
   const height = Math.min(30, Math.sqrt(2600 / aspect)) * boost;
   const width = mark ? Math.min(24, 26 * aspect) : Math.min(132, height * aspect);
@@ -36,7 +49,6 @@ function LogoArtwork({ src, mark = false }: { src: string; mark?: boolean }) {
     );
   }
 
-  const crop = metric?.crop ?? { left: 0, top: 0, width: 1, height: 1 };
   // Opaque app tiles carry their own background. Transparent marks take a
   // theme-aware ink treatment at rest and show their true colors on hover,
   // swapping to reversed artwork on dark-mode hover when the source has black ink.
