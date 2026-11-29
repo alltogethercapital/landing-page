@@ -248,6 +248,8 @@ export function getCompanyContext(name: string) {
     sectors: company?.sectors || [],
     website,
     description: company?.blurb,
+    logoLabel: company?.logoLabel,
+    cardLogo: company?.cardLogo ?? company?.logo,
   };
 }
 

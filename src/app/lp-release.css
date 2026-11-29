@@ -1490,6 +1490,46 @@ html[data-site-theme="dark"] .lp-drawer { --lp-gain: #73c99a; }
 .lp-cd-meta--sub a { color: var(--lp-muted); text-decoration: none; text-transform: none; letter-spacing: 0; }
 .lp-cd-meta--sub a:hover { color: var(--lp-ink); }
 
+/* Banner: the company's Update cover, full-bleed at the top of the panel. */
+.lp-cd-banner {
+  position: relative;
+  margin: -28px -28px 0;
+  block-size: 168px;
+  overflow: hidden;
+  background: var(--lp-line);
+}
+.lp-cd-banner-img { object-fit: cover; object-position: center; }
+.lp-cd-head { padding-inline-end: 136px; }
+.lp-cd--banner .lp-cd-head { margin-top: -8px; padding-inline-end: 0; }
+.lp-cd-meta { overflow: hidden; text-overflow: ellipsis; }
+
+/* Website: a visible morphicon button beside the close X. */
+.lp-cd-site {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 18px;
+  inset-inline-end: 60px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  block-size: 32px;
+  padding: 0 8px 0 12px;
+  border: 1px solid var(--lp-line);
+  background: var(--cog-bg);
+  color: var(--lp-ink);
+  font-family: var(--cog-mono);
+  font-size: var(--lp-micro);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  transition: border-color 160ms ease;
+}
+.lp-cd-site .morphicon { inline-size: 16px; block-size: 16px; }
+.lp-cd-site:hover,
+.lp-cd-site:focus-visible { border-color: var(--lp-ink); }
+.lp-drawer-close { z-index: 2; }
+.lp-drawer-panel:has(.lp-cd--banner) .lp-drawer-close { background: var(--cog-bg); color: var(--lp-ink); border: 1px solid var(--lp-line); }
+
 .lp-cd-section { display: grid; gap: 8px; }
 .lp-cd-section h3 {
   margin: 0;
@@ -1552,6 +1592,8 @@ html[data-site-theme="dark"] .lp-drawer { --lp-gain: #73c99a; }
 @media (max-width: 639px) {
   .lp-drawer-panel { inline-size: 100vw; border-left: 0; padding: 20px 16px 28px; }
   .lp-drawer-close { inset-block-start: 12px; inset-inline-end: 8px; }
+  .lp-cd-site { inset-block-start: 12px; inset-inline-end: 48px; }
+  .lp-cd-banner { margin: -20px -16px 0; block-size: 140px; }
   .lp-cd { gap: 18px; }
   .lp-cd-head h2 { font-size: 20px; }
   .lp-cd-stats { gap: 4px; }

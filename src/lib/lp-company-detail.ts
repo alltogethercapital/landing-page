@@ -10,6 +10,8 @@ import {
 import { LP_INVESTMENTS, LP_PROJECTED_VALUATION_MARKS } from "@/data/lp-investments";
 import { performanceRows, type ValuationCell } from "@/components/lp-letter-figures";
 import { lpCompanyKey, lpCompanySlug } from "@/lib/lp-company-key";
+import { UPDATE_COVER_FILES } from "@/data/update-covers";
+import { articleBySlug } from "@/lib/articles";
 import { requireLpSession } from "@/lib/lp-auth";
 import { getCompanyContext } from "@/lib/lp-data";
 import { formatCompactUsd } from "@/lib/lp-format";
@@ -48,6 +50,8 @@ export type LpCompanyDetail = {
   descriptor: string;
   sector: string;
   website?: string;
+  /** Banner photo: the company's Update cover, when one exists. */
+  image?: string;
   positions: LpCompanyDetailPosition[];
   rounds: LpCompanyDetailRound[];
   news: LpCompanyNews[];
@@ -187,7 +191,7 @@ function buildDetails() {
       ? { rounds: chartRounds, entries: chartEntries }
       : null;
 
-    const news = [...history.news].sort((left, right) => right.date.localeCompare(left.date)).slice(0, 5);
+    const news = [...history.news].sort((left, right) => right.date.localeCompare(left.date)).slice(0, 3);
 
     details.set(lpCompanySlug(key), {
       key,
@@ -196,6 +200,7 @@ function buildDetails() {
       descriptor: override?.descriptor ?? context?.description ?? first.description ?? "",
       sector: history.sector,
       website: override?.website ?? context?.website,
+      image: coverImage(lpCompanySlug(key)),
       positions,
       rounds,
       news,
@@ -204,6 +209,16 @@ function buildDetails() {
     });
   }
   return details;
+}
+
+// The drawer banner reuses the company's Update cover. Logo-card covers
+// (/logos/...) are not photos, so they fall back to no banner.
+const COVER_EXTENSIONS = ["jpg", "png", "webp"];
+function coverImage(slug: string) {
+  const fromArticle = articleBySlug(slug)?.image;
+  if (fromArticle?.startsWith("/updates/covers/")) return fromArticle;
+  const file = COVER_EXTENSIONS.map((ext) => `${slug}.${ext}`).find((name) => UPDATE_COVER_FILES.includes(name));
+  return file ? `/updates/covers/${file}` : undefined;
 }
 
 let detailCache: Map<string, LpCompanyDetail> | null = null;

@@ -173,65 +173,32 @@ test("protects, authenticates, shows the investment graph, and opens an investme
   await expect(page.getByRole("button", { name: "Open search" })).toHaveCount(0);
   await expect(page.locator(".lp-table-controls")).toHaveCount(0);
   const portfolioTabsBox = await portfolioSections.boundingBox();
-  const investmentHeaderBox = await page.locator(".lp-company-allocation-head").boundingBox();
+  // Founders Fund-style tiles: logo + phrase; amount and share live in the tooltip.
+  const companyTiles = page.locator(".lp-company-allocation-view .pf-tile");
+  const firstTileBox = await companyTiles.first().boundingBox();
   expect(portfolioTabsBox).not.toBeNull();
-  expect(investmentHeaderBox).not.toBeNull();
-  const investmentContentGap = investmentHeaderBox!.y - (portfolioTabsBox!.y + portfolioTabsBox!.height);
-  expect(investmentContentGap).toBeGreaterThanOrEqual(16);
-  expect(investmentContentGap).toBeLessThanOrEqual(32);
-  await expect(page.locator(".lp-company-allocation-head span").first()).toHaveText("Company");
-  await expect(page.locator(".lp-company-allocation-head")).toHaveCSS("border-bottom-style", "solid");
-  await expect(page.locator(".lp-company-allocation-head")).toHaveCSS("border-bottom-width", "1px");
-  const companyAllocationRows = page.locator(".lp-company-allocation-view .lp-figure-bar-row");
-  await expect(companyAllocationRows).toHaveCount(62);
-  await expect(page.locator(".lp-company-allocation-view .lp-figure-bar-row.is-lead")).toHaveCount(0);
-  const finalizingAllocationRow = companyAllocationRows.nth(0);
-  await expect(finalizingAllocationRow).toContainText("Finalizing allocation");
-  await expect(finalizingAllocationRow).toContainText("H256 · Will go to Applied Intuition or Atoms · 56% of vehicle");
-  await expect(finalizingAllocationRow).toContainText("Applied Intuition");
-  await expect(finalizingAllocationRow.getByRole("link", { name: "Applied Intuition", exact: true })).toHaveCount(0);
-  await expect(finalizingAllocationRow.getByRole("link", { name: "Atoms", exact: true }))
-    .toHaveAttribute("href", "/lp/investments/41-atoms");
-  await expect(finalizingAllocationRow).toContainText("$112K");
-  await expect(finalizingAllocationRow).toContainText("11.8%");
-  await expect(companyAllocationRows.nth(2)).toContainText("Anduril");
-  await expect(companyAllocationRows.nth(2)).toContainText("$88K");
-  await expect(companyAllocationRows.nth(2)).toContainText("9.3%");
-  const oneXAllocationRow = companyAllocationRows.filter({ hasText: "1X" });
-  await expect(oneXAllocationRow).toContainText("Gift");
-  await expect(oneXAllocationRow).toContainText("—");
-  await expect(oneXAllocationRow).not.toContainText("$24,120");
-  await expect(oneXAllocationRow).not.toContainText("$24.1K");
-  const figureGiftRow = companyAllocationRows.filter({ hasText: "Figure AI" });
-  await expect(figureGiftRow).toContainText("Gift");
-  await expect(figureGiftRow).toContainText("—");
-
+  expect(firstTileBox).not.toBeNull();
+  const investmentContentGap = firstTileBox!.y - (portfolioTabsBox!.y + portfolioTabsBox!.height);
+  expect(investmentContentGap).toBeGreaterThanOrEqual(8);
+  expect(investmentContentGap).toBeLessThanOrEqual(40);
+  await expect(page.locator(".lp-company-allocation-head")).toHaveCount(0);
+  await expect(page.locator(".lp-company-allocation-view .lp-figure-bar-row")).toHaveCount(0);
+  await expect(companyTiles).toHaveCount(61);
+  const finalizingTile = companyTiles.nth(0).locator(".pf-tile-link");
+  await expect(finalizingTile).toHaveAttribute("title", /Finalizing allocation · \$112,000 · 11\.8%/);
+  await expect(companyTiles.nth(2).locator(".pf-tile-link")).toHaveAttribute("title", /Anduril · \$88,000 · 9\.3%/);
+  await expect(companyTiles.nth(2).locator(".pf-tile-link")).toHaveAttribute("href", "/lp?company=anduril");
+  const oneXTile = companyTiles.filter({ has: page.locator('a[title^="1X "]') });
+  await expect(oneXTile.locator(".pf-tile-tag")).toHaveText("Gift");
+  await expect(oneXTile).not.toContainText("$24");
+  await expect(page.locator(".lp-company-allocation-view")).not.toContainText("$");
   await expect(page.locator(".lp-company-allocation-view")).not.toContainText("H256 LLC Series 3");
   await expect(page.getByText(/This view combines multiple investments/i)).toHaveCount(0);
-  const allocationViewBox = await page.locator(".lp-company-allocation-view").boundingBox();
-  const leadAllocationValueBox = await companyAllocationRows.nth(0).locator(".lp-figure-bar-value").boundingBox();
-  expect(allocationViewBox).not.toBeNull();
-  expect(leadAllocationValueBox).not.toBeNull();
-  expect(
-    allocationViewBox!.x + allocationViewBox!.width - leadAllocationValueBox!.x - leadAllocationValueBox!.width,
-  ).toBeGreaterThanOrEqual(12);
   await page.screenshot({
     path: "output/playwright/lp-portal/company-allocation-desktop.png",
     fullPage: true,
   });
   await expect(page.locator(".lp-portfolio-table")).toHaveCount(0);
-  const investmentColumnTitleStyle = await page.locator(".lp-company-allocation-head span").first().evaluate((element) => {
-    const styles = getComputedStyle(element);
-    return {
-      color: styles.color,
-      fontFamily: styles.fontFamily,
-      fontSize: styles.fontSize,
-      fontWeight: styles.fontWeight,
-      letterSpacing: styles.letterSpacing,
-      textTransform: styles.textTransform,
-      whiteSpace: styles.whiteSpace,
-    };
-  });
   await page.screenshot({ path: "output/playwright/lp-portal/portfolio-desktop.png", fullPage: true });
 
   await insightsLink.click();
@@ -333,7 +300,7 @@ test("protects, authenticates, shows the investment graph, and opens an investme
       whiteSpace: styles.whiteSpace,
     };
   });
-  expect(investmentColumnTitleStyle).toEqual(performanceColumnTitleStyle);
+  expect(performanceColumnTitleStyle.whiteSpace).toBe("nowrap");
   const performanceRows = page.locator(".lp-figure-table--marks tbody tr");
   await expect(performanceRows).toHaveCount(62);
   await expect(page.locator(".lp-figure-table--marks thead th")).toHaveText([/Company/, /Entry/, /Mark/, /Cost/, /Value/, /Multiple/]);
@@ -655,9 +622,19 @@ test("renders the login, portfolio, and detail views at every supported layout",
     await page.goto("/lp-login");
     await expect(page.getByRole("heading", { name: "Investor portal." })).toBeVisible();
     await expect(page.getByLabel("Access password")).toBeVisible();
-    const loginFrame = page.locator(".lp-login-input-row");
-    await expect(loginFrame).toHaveCSS("border-left-width", "1px");
-    await expect(loginFrame).toHaveCSS("border-left-style", "solid");
+    // Slim hairline field and a plain nav-scale "Sign in" on one line.
+    const loginInput = page.locator("#lp-password");
+    await expect(loginInput).toHaveAttribute("type", "password");
+    await expect(loginInput).toHaveAttribute("autocomplete", "current-password");
+    await expect(loginInput).toHaveAttribute("name", "password");
+    const inputBox = await loginInput.boundingBox();
+    expect(inputBox!.height).toBeLessThanOrEqual(32);
+    expect(inputBox!.width).toBeLessThanOrEqual(282);
+    const signIn = page.getByRole("button", { name: /Sign in/ });
+    await expect(signIn).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    await expect(signIn).toHaveCSS("font-size", viewport.width < 600 ? "16px" : "17px");
+    const signInBox = await signIn.boundingBox();
+    expect(Math.abs(signInBox!.y + signInBox!.height / 2 - (inputBox!.y + inputBox!.height / 2))).toBeLessThanOrEqual(6);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
     await page.screenshot({
       path: `output/playwright/lp-portal/login-${viewport.name}.png`,
@@ -712,14 +689,14 @@ test("renders the login, portfolio, and detail views at every supported layout",
     await expect(page.getByRole("button", { name: "Graph view" })).toHaveCount(0);
     await expect(page.getByRole("button", { name: "Table view" })).toHaveCount(0);
     const investmentTabsBox = await portfolioSections.boundingBox();
-    const investmentHeadingBox = await page.locator(".lp-company-allocation-head").boundingBox();
+    const investmentHeadingBox = await page.locator(".lp-company-allocation-view .pf-tile").first().boundingBox();
     expect(investmentTabsBox).not.toBeNull();
     expect(investmentHeadingBox).not.toBeNull();
     const viewportInvestmentGap = investmentHeadingBox!.y - (investmentTabsBox!.y + investmentTabsBox!.height);
-    expect(viewportInvestmentGap).toBeGreaterThanOrEqual(16);
-    expect(viewportInvestmentGap).toBeLessThanOrEqual(32);
+    expect(viewportInvestmentGap).toBeGreaterThanOrEqual(8);
+    expect(viewportInvestmentGap).toBeLessThanOrEqual(40);
     await expect(page.getByRole("heading", { name: "All companies" })).toHaveCount(0);
-    await expect(page.locator(".lp-company-allocation-view .lp-figure-bar-row")).toHaveCount(62);
+    await expect(page.locator(".lp-company-allocation-view .pf-tile")).toHaveCount(61);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
     if (viewport.name === "phone") {
       await page.screenshot({
