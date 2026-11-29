@@ -17,7 +17,8 @@ test("publishes Anthropic as name plus phrase on /companies, with no listing pil
   await expect(card.locator(".company-logo-image--transparent")).toBeVisible();
   await expect(page.locator(".market-tag, .public-listing-mark")).toHaveCount(0);
   await expect(page.locator(".company-public-pill")).toHaveCount(0);
-  await expect(card.locator(".pf-tile-phrase")).toHaveText("Frontier AI safety, Claude");
+  await expect(card.locator(".pf-tile-phrase")).toHaveCount(0);
+  await expect(card.locator("a")).toHaveAttribute("title", "Anthropic · Frontier AI safety, Claude");
   await expect(card).not.toContainText("Nasdaq");
   await expect(page.locator(".pf-grid")).not.toContainText("Private");
   const response = await page.goto("/updates/anthropic");

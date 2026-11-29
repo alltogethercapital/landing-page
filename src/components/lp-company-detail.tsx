@@ -115,11 +115,6 @@ export function LpCompanyDetailView({
       ) : null}
       <header className="lp-cd-head">
         <h2 id={headingId}>{showPosition ? detail.name : "Funding history"}</h2>
-        <p className="lp-cd-meta" title={showPosition ? detail.descriptor : undefined}>
-          {showPosition && detail.descriptor ? <span>{detail.descriptor}</span> : null}
-          {showPosition && detail.descriptor && detail.sector ? <span aria-hidden="true"> · </span> : null}
-          {detail.sector ? <span>{detail.sector}</span> : null}
-        </p>
       </header>
       {showPosition && detail.website ? (
         <a
@@ -218,14 +213,12 @@ export function LpCompanyDetailView({
               <li key={item.url + item.title}>
                 <span className="lp-cd-news-date">{formatLpDetailDate(item.date)}</span>
                 <a href={item.url} target="_blank" rel="noreferrer">{item.title}</a>
-                <span className="lp-cd-news-source">{item.source}</span>
               </li>
             ))}
           </ul>
         </section>
       ) : null}
 
-      <p className="lp-cd-foot">Public sources · reviewed {formatLpDetailDate(detail.lastReviewed)}</p>
     </div>
   );
 }
