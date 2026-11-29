@@ -189,7 +189,8 @@ test("protects, authenticates, shows the investment graph, and opens an investme
   await expect(companyTiles.nth(2).locator(".pf-tile-link")).toHaveAttribute("title", /Anduril · \$88,000 · 9\.3%/);
   await expect(companyTiles.nth(2).locator(".pf-tile-link")).toHaveAttribute("href", "/lp?company=anduril");
   const oneXTile = companyTiles.filter({ has: page.locator('a[title^="1X "]') });
-  await expect(oneXTile.locator(".pf-tile-tag")).toHaveText("Gift");
+  await expect(oneXTile.locator("a")).toHaveAttribute("title", /Gift/);
+  await expect(page.locator(".lp-company-allocation-view .pf-tile-phrase, .lp-company-allocation-view .pf-tile-tag")).toHaveCount(0);
   await expect(oneXTile).not.toContainText("$24");
   await expect(page.locator(".lp-company-allocation-view")).not.toContainText("$");
   await expect(page.locator(".lp-company-allocation-view")).not.toContainText("H256 LLC Series 3");

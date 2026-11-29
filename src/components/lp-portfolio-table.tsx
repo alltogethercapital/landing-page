@@ -137,7 +137,7 @@ export function LpPortfolioTable({
           <ul className="pf-grid pf-grid--lp">
             {filteredCompanyAllocationRows.map((row) => {
               const tip = row.gift
-                ? `${row.label} · Gift · $0 fund cost`
+                ? `${row.label}${row.phrase ? ` · ${row.phrase}` : ""} · Gift · $0 fund cost`
                 : `${row.label} · ${formatWholeUsd(row.amount)} · ${formatPercent(row.amount / totalCapital)}${row.detail ? ` · ${row.detail}` : ""}`;
               return (
                 <li key={row.id} className={`pf-tile${row.gift ? " pf-tile--gift" : ""}`}>
@@ -145,8 +145,6 @@ export function LpPortfolioTable({
                     <span className="pf-tile-logo">
                       <CompanyLogo name={row.label} src={row.logo} label={logoLabel(row)} size="card" decorative />
                     </span>
-                    {row.phrase ? <span className="pf-tile-phrase">{row.phrase}</span> : null}
-                    {row.gift ? <small className="pf-tile-tag">Gift</small> : null}
                   </Link>
                 </li>
               );

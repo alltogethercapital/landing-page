@@ -41,10 +41,6 @@ export default function NotesPage() {
                 />
               </span>
               <span className="cog-article-title">{article.title}</span>
-              <span className="cog-article-meta">
-                <time dateTime={article.dateISO}>{article.date}</time> ·{" "}
-                {article.category}
-              </span>
             </Link>
           ))}
         </div>

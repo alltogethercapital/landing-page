@@ -14,7 +14,7 @@ export const metadata = pageMetadata(
   "/companies",
 );
 
-// Founders Fund-style index: open tiles, a logo and one phrase, nothing else.
+// Founders Fund-style index: open tiles, logo only. Name and phrase live in the hover title.
 function CompanyTile({ company }: { company: Company }) {
   const logo = company.cardLogo ?? company.logo;
 
@@ -26,11 +26,11 @@ function CompanyTile({ company }: { company: Company }) {
         rel="noopener noreferrer"
         className="pf-tile-link"
         aria-label={`Visit ${company.name}`}
+        title={company.blurb ? `${company.name} · ${company.blurb}` : company.name}
       >
         <span className="pf-tile-logo">
           <CompanyLogo name={company.name} src={logo} label={company.logoLabel} size="card" decorative />
         </span>
-        {company.blurb ? <span className="pf-tile-phrase" title={company.blurb}>{company.blurb}</span> : null}
       </a>
     </article>
   );
