@@ -190,6 +190,16 @@ html[data-site-theme="dark"] .lp-portal-page {
   text-align: right;
 }
 
+/* Site rule: no borders. Hairlines are inset shadows, like other LP rows. */
+.lp-company-allocation-head {
+  box-shadow: inset 0 -1px 0 var(--lp-ink);
+}
+
+.lp-company-allocation-view .lp-figure-bar-row {
+  box-shadow: inset 0 -1px 0 var(--lp-line);
+}
+
+
 .lp-company-allocation-view .lp-figure-bars {
   margin-top: 0;
 }
@@ -274,6 +284,7 @@ html[data-site-theme="dark"] .lp-portal-page {
   font-size: 28px;
   font-variant-numeric: tabular-nums;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .lp-vehicle-allocation-grid span {
@@ -339,7 +350,8 @@ html[data-site-theme="dark"] .lp-portal-page {
   align-items: center;
   gap: 18px;
   border-bottom: 1px solid var(--lp-line);
-  padding: 11px var(--lp-component-inset);
+  padding: 7px var(--lp-component-inset);
+  white-space: nowrap;
 }
 
 .lp-figure-bars--tight .lp-figure-bar-row {
@@ -390,6 +402,7 @@ html[data-site-theme="dark"] .lp-portal-page {
   font-variant-numeric: tabular-nums;
   font-weight: 500;
   text-align: right;
+  white-space: nowrap;
 }
 
 .lp-figure-quad {

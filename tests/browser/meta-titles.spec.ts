@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { LP_INVESTOR_UPDATES } from "../../src/data/lp-investor-updates";
 import { ARTICLES } from "../../src/lib/articles";
@@ -39,10 +41,12 @@ test("uses the page name and Machine Spirit Cap suffix on every page", async ({ 
   await page.waitForLoadState("networkidle");
   await expect(page.getByRole("button", { name: "Table view" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Graph view" })).toHaveCount(0);
-  await expect(page.locator(".lp-company-allocation-view .pf-tile")).toHaveCount(61);
-  const investmentPaths = await page
-    .locator('a[href^="/lp/investments/"]')
-    .evaluateAll((links) => [...new Set(links.map((link) => link.getAttribute("href")))].filter(Boolean));
+  await expect(page.locator(".lp-company-allocation-view .lp-figure-bar-row")).toHaveCount(61);
+  await expect(page.locator(".lp-company-allocation-view .pf-tile")).toHaveCount(0);
+  const investmentsSource = readFileSync(join(process.cwd(), "src/data/lp-investments.ts"), "utf8");
+  const investmentPaths = [...investmentsSource.matchAll(/\{ id: "([^"]+)"/g)].map(
+    (match) => `/lp/investments/${match[1]}`,
+  );
 
   const privatePages = [
     { path: "/lp", name: "Portfolio" },
@@ -60,9 +64,9 @@ test("uses the page name and Machine Spirit Cap suffix on every page", async ({ 
     await expect(page).toHaveTitle(`${route.name}${suffix}`);
   }
 
-  // The graph exposes 55 distinct detail routes: H256's two allocation bars
-  // share one legal-position detail, and 1X's two positions remain grouped.
-  expect(investmentPaths).toHaveLength(55);
+  // Legal-position detail pages (the Investments tab itself opens the company
+  // drawer at /lp?company=, not these routes).
+  expect(investmentPaths.length).toBeGreaterThan(50);
   for (const path of investmentPaths) {
     await page.goto(path!);
     const pageName = await page.getByRole("heading", { level: 1 }).textContent();

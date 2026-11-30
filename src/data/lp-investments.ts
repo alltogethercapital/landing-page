@@ -149,7 +149,7 @@ export const LP_INVESTMENTS: InvestmentRecord[] = [
   { id: "62-summer-engine", chronology: 62, company: "Summer Engine", investedCost: 25000, investmentDate: "2026-11-13", round: "N/A", entryValuation: "Uncapped (MFN-only SAFE)", instrument: "SAFE", platform: "YC", driveFolderId: "1VlSG2viDL9xFN6tTNaTIz5JyDOmvhJgO", logo: "/logos/cards/summer-engine.svg", logoTreatment: "inverse", description: "The AI game engine for people and agents.", reviewStatus: "verified", reviewNote: "Uncapped MFN SAFE signed through the YC Investors portal; $25,000 wired to Summer Labs Inc on November 19, 2026 from Chase.", securityAllocation: [{ securityType: "SAFE", share: 1 }] },
   { id: "63-anthropic", chronology: 63, company: "Anthropic", investedCost: 100000, investmentDate: "2026-11-19", round: "Public (Nasdaq: ANT)", entryValuation: "~$2.01T fully diluted at open", instrument: "Public Equity", platform: "Fidelity", driveFolderId: "1x9fZRQlxyiuizI5oMC_vGtGG9I0yyn6u", logo: "/logos/cards/anthropic.svg", description: "Frontier AI research and safety, and the creators of Claude.", reviewStatus: "verified", reviewNote: "Bought on the public market on Anthropic's first trading day: Nasdaq: ANT Class A common stock at $111.50 per share, against the $83.00 IPO price. Cost basis $100,000; 896.86 shares derived from $100,000 / $111.50. Funded by the $51,000 and $49,000 Chase ••2128 wires to Fidelity on November 17, 2026. Unlike the private positions, this position has a daily market price.", securityAllocation: [{ securityType: "Public Equity", share: 1 }] },
   { id: "64-commons-clinic", chronology: 64, company: "Commons Clinic", investedCost: 10000, investmentDate: "2026-05-26", round: "Series B+", entryValuation: "$40M pre-money", instrument: "Equity", platform: "AngelList", driveFolderId: "11v0VsdRI3_ycFmr8aXM00MhqByHrGL9k", logo: "/logos/cards/commons-clinic.png", description: "Transparent-price spine, joint and orthopedic care in Los Angeles.", reviewStatus: "verified", reviewNote: "AngelList Series B+ preferred equity at a $40M pre-money valuation; $10,000 invested May 26, 2026 per the AngelList funding ledger and the Chase ••2128 ACH pulls that day. Added in the November 20, 2026 reconciliation.", securityAllocation: [{ securityType: "Equity", share: 1 }] },
-  { id: "65-t3-code", chronology: 65, company: "T3 Code", investedCost: 25000, investmentDate: "2026-11-27", round: "Series A", entryValuation: "Uncapped MFN SAFE (0% discount)", instrument: "SAFE", platform: "AngelList", driveFolderId: "1bImjwFPTq8n65Y5C9iIgHoxU07oni57K", logo: "/logos/cards/t3-code.svg", logoTreatment: "inverse", description: "The open-source control plane for coding agents.", reviewStatus: "pending", reviewNote: "Owner confirmed the $25,000 position on November 27, 2026 (commitment date; funding pending). T3 Tools Inc. (Ping Labs, YC W22) via the Mispriced syndicate (Mispriced-T3-1119 Fund I, a series of Platform Funds 2026, LP); Platform Advisor, LLC; Series A SAFE, uncapped MFN, 0% discount; estimated expenses 2.9%; 20% gross carry; 0% management fee. The founder expects the upcoming priced round around $250M; that figure is an estimate, not a term of the SAFE, and is not used as a mark. Held at cost ($25,000, 1.00x). Supplied LPA, PPM, and subscription agreement are generic offering documents directed to an electronic signature package; investor-specific execution and GP acceptance are not completed in that packet. No AngelList ledger or bank movement has been evidenced. AngelList cash coverage is unknown (last recorded AngelList cash $696.94; last Chase ••2128 cash $626.32 as of November 20). No cash row created.", fundingPending: true, securityAllocation: [{ securityType: "SAFE", share: 1 }] },
+  { id: "65-t3-code", chronology: 65, company: "T3 Code", investedCost: 25000, investmentDate: "2026-11-27", round: "Series A", entryValuation: "Uncapped MFN SAFE (0% discount)", instrument: "SAFE", platform: "AngelList", driveFolderId: "1bImjwFPTq8n65Y5C9iIgHoxU07oni57K", logo: "/logos/cards/t3-code.svg", logoTreatment: "inverse", description: "The open-source control plane for coding agents.", reviewStatus: "pending", reviewNote: "Owner confirmed the $25,000 position on November 27, 2026 (commitment date; funding not settled). T3 Tools Inc. (Ping Labs, YC W22) via the Mispriced syndicate (Mispriced-T3-1119 Fund I, a series of Platform Funds 2026, LP); Platform Advisor, LLC; Series A SAFE, uncapped MFN, 0% discount; estimated expenses 2.9%; 20% gross carry; 0% management fee. The founder expects the upcoming priced round around $250M; that figure is an estimate, not a term of the SAFE, and is not used as a mark. Held at cost ($25,000, 1.00x). Supplied LPA, PPM, and subscription agreement are generic offering documents directed to an electronic signature package; investor-specific execution and GP acceptance are not completed in that packet. As of November 30, 2026, Chase ••2128 shows a pending AngelList ACH of $24,303.06 dated November 28, which plus last recorded AngelList cash $696.94 equals the $25,000 commitment. The ACH has not posted. Posted Chase cash remains $626.32; Hisham's additional $25,000 contribution recorded November 30 has not posted either. No AngelList ledger row yet.", fundingPending: true, securityAllocation: [{ securityType: "SAFE", share: 1 }] },
 ];
 
 // Valuation inputs used for the LP-facing gross projection. Most inputs are
@@ -255,7 +255,7 @@ export const LP_PROJECTED_VALUATION_MARKS: Record<string, ProjectedValuationMark
 // rows of the bank Transactions ledger (rebuilt from Chase ••2128 on 2026-11-20;
 // Galactic Imperium's first $300,000 arrived as $299,985 + $15, rows 3 and 7). AUM is shown as this total; gifted
 // positions add nothing to it.
-export const LP_CAPITAL_CONTRIBUTIONS: { ledgerRow: number; date: string; amount: number }[] = [
+export const LP_CAPITAL_CONTRIBUTIONS: { ledgerRow: number; date: string; amount: number; pending?: boolean }[] = [
   { ledgerRow: 3, date: "2026-04-10", amount: 300_000 },
   { ledgerRow: 6, date: "2026-04-13", amount: 300_000 },
   { ledgerRow: 63, date: "2026-08-11", amount: 20_000 },
@@ -266,12 +266,20 @@ export const LP_CAPITAL_CONTRIBUTIONS: { ledgerRow: number; date: string; amount
   { ledgerRow: 78, date: "2026-09-14", amount: 50_000 },
   { ledgerRow: 91, date: "2026-11-17", amount: 100_000 },
   { ledgerRow: 94, date: "2026-11-19", amount: 25_000 },
+  // Recorded 2026-11-30 at owner request; not posted to Chase ••2128 as of 2026-11-30.
+  { ledgerRow: 98, date: "2026-11-30", amount: 25_000, pending: true },
 ];
 
 export const LP_CAPITAL_CONTRIBUTED = LP_CAPITAL_CONTRIBUTIONS.reduce(
   (sum, contribution) => sum + contribution.amount,
   0,
 );
+
+export const LP_CAPITAL_PENDING = LP_CAPITAL_CONTRIBUTIONS
+  .filter((contribution) => contribution.pending)
+  .reduce((sum, contribution) => sum + contribution.amount, 0);
+
+export const LP_CAPITAL_RECEIVED = LP_CAPITAL_CONTRIBUTED - LP_CAPITAL_PENDING;
 
 // SOI chronologies kept as $0 audit rows: commitments AngelList refunded before
 // closing (Corgi 2026-06-16, Sourcerer 2026-07-24, Allia Health 2026-09-24).
@@ -283,12 +291,12 @@ export const LP_SNAPSHOT = {
   source: "Machine Spirit Drive · Schedule of Investments",
   sourceId: "18GiV-rADZRhI7nJpCiUv5_RUCC3iiYFfpxaE6pLJ8yo",
   sourceRange: "Sheet1!A2:L66",
-  sourceModifiedAt: "2026-11-29",
+  sourceModifiedAt: "2026-11-30",
   publishedAt: "2026-11-20",
   recordCount: 62,
   investedCostTotal: 989538.74,
   giftedCostTotal: 37188,
   fundCostTotal: 952350.74,
-  capitalContributed: 925000,
-  status: "Reconciled November 20, 2026 to Chase ••2128 (95 transactions, $626.32 balance) and the AngelList, Sydecar, YC, Capital Company and Fidelity records: funded cost $927,350.74 against $925,000 of LP capital plus $4,145 of funds deposited for accounting & expenses (not LP capital); Corgi, Sourcerer and Allia Health were refunded and are excluded; Commons Clinic added; valuation evidence refreshed November 20 (OpenAI $1.25T, Supabase $10.65B, Anthropic $88.91 Nasdaq close). Updated November 27, 2026: T3 Code $25,000 uncapped MFN SAFE committed (funding pending; AngelList cash coverage unknown). SOI fund cost $952,350.74 includes that unfunded commitment; November 20 financial statements and deployed-cash ties stay at the funded $927,350.74. Valuation refresh November 29, 2026: Anthropic re-marked to the $91.88 Nasdaq close of November 27 (was $88.91); no other verifiable valuation events.",
+  capitalContributed: 950000,
+  status: "Reconciled November 20, 2026 to Chase ••2128 (95 transactions, $626.32 balance) and the AngelList, Sydecar, YC, Capital Company and Fidelity records: funded cost $927,350.74 against $925,000 of LP capital plus $4,145 of funds deposited for accounting & expenses (not LP capital); Corgi, Sourcerer and Allia Health were refunded and are excluded; Commons Clinic added; valuation evidence refreshed November 20 (OpenAI $1.25T, Supabase $10.65B, Anthropic $88.91 Nasdaq close). Updated November 27, 2026: T3 Code $25,000 uncapped MFN SAFE committed (funding pending; AngelList cash coverage unknown). SOI fund cost $952,350.74 includes that unfunded commitment; November 20 financial statements and deployed-cash ties stay at the funded $927,350.74. Valuation refresh November 29, 2026: Anthropic re-marked to the $91.88 Nasdaq close of November 27 (was $88.91); no other verifiable valuation events. Updated November 30, 2026: recorded AUM $950,000 including Hisham's additional $25,000 contribution (LPs Tracking; bank ledger row 98), which has not posted to Chase ••2128 (Plaid current still $626.32). T3 Code remains funding pending: a $24,303.06 AngelList ACH dated November 28 is pending on Chase and has not settled; $24,303.06 + AngelList cash $696.94 = $25,000. November 20 financial statements keep posted cash and funded cost; the balance sheet records the $25,000 as a subscription receivable.",
 } as const;
