@@ -2835,7 +2835,7 @@ html[data-site-theme="dark"] .cog-wordmark-name {
 }
 
 .lp-portfolio-section {
-  margin-top: 54px;
+  margin-top: 0;
 }
 
 .lp-table-heading {
@@ -3499,7 +3499,7 @@ html[data-site-theme="light"] .lp-logo--inverse img {
   .lp-summary-grid > div { padding-block: 14px; }
   .lp-summary-grid dd { font-size: 24px; }
   .lp-disclosure { margin-top: 18px; }
-  .lp-portfolio-section { margin-top: 44px; }
+  .lp-portfolio-section { margin-top: 0; }
   .lp-table-wrap { margin-right: calc(var(--mobile-gutter) * -1); width: calc(100% + var(--mobile-gutter)); }
   .lp-portfolio-table { min-width: 820px; }
   .lp-portal-footer { flex-direction: column; }

@@ -118,7 +118,7 @@ export default async function LpPortfolioPage({ searchParams }: LpPortfolioPageP
             <LpMetricLabel
               label="AUM"
               tooltipId="lp-aum-tooltip"
-              description="Capital contributed by LPs: $925,000 cash. Excludes the $4,145 expense deposits and gifted positions."
+              description="Capital contributed by LPs: recorded AUM $950,000, including Hisham's additional $25,000 dated November 30, 2026, which has not posted to Chase ••2128 (current still $626.32). Excludes the $4,145 expense deposits and gifted positions."
             />
           </dt>
           <dd>{currency(LP_AUM)}</dd>
