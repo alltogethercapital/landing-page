@@ -571,6 +571,10 @@ export function AsciiHero() {
         aria-hidden="true"
         tabIndex={-1}
       />
+      <div className="ascii-hero-grain" aria-hidden="true">
+        <span className="ascii-hero-grain-layer ascii-hero-grain-layer--coarse" />
+        <span className="ascii-hero-grain-layer ascii-hero-grain-layer--fine" />
+      </div>
     </section>
   );
 }
