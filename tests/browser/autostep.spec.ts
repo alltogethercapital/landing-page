@@ -15,7 +15,7 @@ test("publishes Autostep across every public portfolio surface", async ({
   await expect(
     companyCard.getByRole("link", { name: "Visit Autostep" }),
   ).toHaveAttribute("href", "https://www.autostep.ai/");
-  await expect(companyCard).toContainText("AUTOSTEP");
+  await expect(companyCard.locator('[data-logo-name="Autostep"]')).toBeVisible();
 
   await page.goto("/founders");
   const founder = page.locator("#aidan-pratt-autostep");

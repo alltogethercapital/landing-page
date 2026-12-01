@@ -18,7 +18,6 @@ const opticalBoosts = {
   Ultrasonium: 1.25,
   "Sunflower Labs": 1.04,
   "Aurelius Systems": 0.96,
-  Valstad: 0.96,
   Atoms: 0.96,
   "Figure AI": 1.03,
   Apptronik: 1.1,
@@ -34,6 +33,17 @@ const opticalBoosts = {
   "Salient Motion": 1.15,
   "Shield AI": 1.05,
   "1X": 1.1,
+  "Standard Bots": 1.12,
+  Atomarine: 1.12,
+  "Summer Engine": 1.1,
+  Positron: 1.1,
+  "Rendezvous Robotics": 1.1,
+  Starcloud: 1.1,
+  "Chef Robotics": 0.9,
+  "Longshot Space": 0.95,
+  "Blue Origin": 0.95,
+  "Weave Robotics": 0.95,
+  Valstad: 0.92,
 };
 const round = (value) => Math.round(value * 1_000_000) / 1_000_000;
 

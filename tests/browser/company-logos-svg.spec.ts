@@ -1,7 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
-import { LP_INVESTMENTS } from "../../src/data/lp-investments";
 import { PORTFOLIO } from "../../src/lib/portfolio";
 
 // Rule: a company logo is never an ellipsis, never truncated, never clipped, and
@@ -11,10 +10,11 @@ const WIDTHS = [375, 768, 1280, 1920];
 const THEMES = ["light", "dark"] as const;
 
 test("every logo source is a pure-vector SVG with a tight viewBox", () => {
-  const sources = new Set<string>([
-    ...PORTFOLIO.map((company) => company.logo),
-    ...LP_INVESTMENTS.map((investment) => investment.logo),
-  ]);
+  // The LP data module is server-only, so read its logo paths from the source.
+  const lpSource = readFileSync(join(process.cwd(), "src/data/lp-investments.ts"), "utf8");
+  const lpLogos = [...lpSource.matchAll(/\blogo: "([^"]+)"/g)].map((match) => match[1]);
+  expect(lpLogos.length).toBeGreaterThan(50);
+  const sources = new Set<string>([...PORTFOLIO.map((company) => company.logo), ...lpLogos]);
   expect(sources.size).toBeGreaterThanOrEqual(PORTFOLIO.length);
 
   for (const src of sources) {
@@ -31,6 +31,13 @@ async function assertLogosNeverTruncate(page: Page, scope: string) {
   const logos = page.locator(`${scope} .company-logo`);
   const count = await logos.count();
   expect(count).toBeGreaterThanOrEqual(PORTFOLIO.length);
+
+  // Images below the fold are lazy: bring each one into view and wait for it.
+  for (let index = 0; index < count; index += 1) {
+    const image = logos.nth(index).locator("img");
+    await image.scrollIntoViewIfNeeded();
+    await expect(image).toHaveJSProperty("complete", true);
+  }
 
   const problems = await page.evaluate((selector) => {
     const found: string[] = [];

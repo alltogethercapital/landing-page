@@ -7,7 +7,7 @@ test("publishes Standard Bots across every authorized public surface", async ({ 
   await page.goto("/companies#standard-bots");
   const companyCard = page.locator("#standard-bots");
   await expect(companyCard.locator("img")).toBeVisible();
-  await expect(companyCard.getByText("Standard Bots", { exact: true })).toBeVisible();
+  await expect(companyCard.locator('[data-logo-name="Standard Bots"]')).toBeVisible();
   await expect(companyCard.getByRole("link", { name: "Visit Standard Bots" })).toHaveAttribute(
     "href",
     "https://standardbots.com/",

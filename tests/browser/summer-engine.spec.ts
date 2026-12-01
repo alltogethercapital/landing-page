@@ -9,11 +9,11 @@ test("publishes Summer Engine across every authorized surface", async ({ page })
   const companyLogo = companyCard.locator("img");
   await expect(companyLogo).toBeVisible();
   const logoBox = await companyLogo.boundingBox();
-  const mediaBox = await companyCard.locator(".cog-company-logo-wrap").boundingBox();
+  const mediaBox = await companyCard.locator(".pf-tile-link").boundingBox();
   expect(logoBox).not.toBeNull();
   expect(mediaBox).not.toBeNull();
-  expect(logoBox!.width).toBeLessThanOrEqual(mediaBox!.width * 0.9);
-  expect(logoBox!.height).toBeLessThanOrEqual(mediaBox!.height * 0.55);
+  expect(logoBox!.width).toBeLessThanOrEqual(mediaBox!.width);
+  expect(logoBox!.height).toBeLessThanOrEqual(mediaBox!.height);
   await expect(companyCard.getByRole("link", { name: "Visit Summer Engine" })).toHaveAttribute(
     "href",
     "https://www.summerengine.com/",

@@ -15,12 +15,15 @@ test("publishes the six-company portfolio intake", async ({ page }) => {
   await expect(page.getByRole("link", { name: /Molagri\./ })).toHaveAttribute("href", "/updates/molagri");
 
   await page.goto("/companies");
-  // Founders Fund-style tiles: logos share one centered row line.
-  const pathLogo = await page.locator("#path-robotics .pf-tile-logo").boundingBox();
-  const molagriLogo = await page.locator("#molagri .pf-tile-logo").boundingBox();
-  expect(pathLogo).not.toBeNull();
-  expect(molagriLogo).not.toBeNull();
-  expect(Math.abs(pathLogo!.y + pathLogo!.height / 2 - (molagriLogo!.y + molagriLogo!.height / 2))).toBeLessThanOrEqual(1);
+  // Each logo is centered in its tile and never clipped.
+  for (const id of ["path-robotics", "molagri"]) {
+    const tile = await page.locator(`#${id} .pf-tile-link`).boundingBox();
+    const logo = await page.locator(`#${id} .pf-tile-logo`).boundingBox();
+    expect(tile).not.toBeNull();
+    expect(logo).not.toBeNull();
+    expect(Math.abs(logo!.x + logo!.width / 2 - (tile!.x + tile!.width / 2))).toBeLessThanOrEqual(2);
+    expect(Math.abs(logo!.y + logo!.height / 2 - (tile!.y + tile!.height / 2))).toBeLessThanOrEqual(2);
+  }
   for (const [name, href] of companies) {
     await expect(page.locator(`#${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`).getByRole("link", { name: `Visit ${name}` })).toHaveAttribute("href", href);
   }

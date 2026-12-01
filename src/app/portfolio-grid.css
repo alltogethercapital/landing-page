@@ -18,7 +18,7 @@
   align-items: center;
   justify-content: center;
   gap: 14px;
-  padding: 16px;
+  padding: 16px 10px;
   color: var(--cog-ink);
   text-decoration: none;
   transition: background-color 200ms ease-in-out;

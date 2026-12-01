@@ -99,7 +99,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 17.27,
     "aspect": 8.736537,
     "tone": "dark",
-    "opticalBoost": 1
+    "opticalBoost": 1.12
   },
   "/logos/svg/atoms.svg": {
     "name": "Atoms",
@@ -131,7 +131,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 247.16,
     "aspect": 3.854871,
     "tone": "dark",
-    "opticalBoost": 1
+    "opticalBoost": 0.95
   },
   "/logos/svg/budbreak.svg": {
     "name": "Bud Break Innovations",
@@ -163,7 +163,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 22.36,
     "aspect": 3.126565,
     "tone": "dark",
-    "opticalBoost": 1
+    "opticalBoost": 0.9
   },
   "/logos/svg/commons-clinic.svg": {
     "name": "Commons Clinic",
@@ -275,7 +275,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 31.93,
     "aspect": 6.28218,
     "tone": "dark",
-    "opticalBoost": 1
+    "opticalBoost": 0.95
   },
   "/logos/svg/mav-unlimited.svg": {
     "name": "MAV Unlimited",
@@ -339,7 +339,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 45.34,
     "aspect": 8.979268,
     "tone": "light",
-    "opticalBoost": 1
+    "opticalBoost": 1.1
   },
   "/logos/svg/quaise.svg": {
     "name": "Quaise Energy",
@@ -379,7 +379,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 96.73,
     "aspect": 4.97064,
     "tone": "dark",
-    "opticalBoost": 1
+    "opticalBoost": 1.1
   },
   "/logos/svg/replit.svg": {
     "name": "Replit",
@@ -419,7 +419,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 29.86,
     "aspect": 8.468185,
     "tone": "dark",
-    "opticalBoost": 1
+    "opticalBoost": 1.12
   },
   "/logos/svg/starcloud-ink.svg": {
     "name": "Starcloud",
@@ -427,7 +427,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 22.34,
     "aspect": 7.503581,
     "tone": "dark",
-    "opticalBoost": 1
+    "opticalBoost": 1.1
   },
   "/logos/svg/summer-engine.svg": {
     "name": "Summer Engine",
@@ -435,7 +435,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 115.11,
     "aspect": 7.095735,
     "tone": "dark",
-    "opticalBoost": 1
+    "opticalBoost": 1.1
   },
   "/logos/svg/sunflower-labs.svg": {
     "name": "Sunflower Labs",
@@ -491,7 +491,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 41.43,
     "aspect": 4.359401,
     "tone": "dark",
-    "opticalBoost": 0.96
+    "opticalBoost": 0.92
   },
   "/logos/svg/volantis.svg": {
     "name": "Volantis",
@@ -507,7 +507,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 33.36,
     "aspect": 4.784472,
     "tone": "dark",
-    "opticalBoost": 1
+    "opticalBoost": 0.95
   }
 };
 

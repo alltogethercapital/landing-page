@@ -23,7 +23,7 @@ export function CompanyLogo({ name, src, size = "mosaic", decorative = false }: 
   // Equal optical area across the grid: wide wordmarks get less height than
   // squarer marks, and no logo exceeds a 132px width at the base scale.
   const { aspect } = metric;
-  const height = Math.min(30, Math.sqrt(2600 / aspect)) * metric.opticalBoost;
+  const height = Math.min(30, Math.sqrt(3000 / aspect)) * metric.opticalBoost;
   const width = Math.min(132, height * aspect);
   const style = {
     "--logo-optical-width": `${width.toFixed(2)}px`,
