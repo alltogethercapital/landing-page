@@ -26,6 +26,31 @@ export type CompanyLogoMetric = {
 };
 
 export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> = {
+  "/logos/cards/abstract.svg": {
+    "name": "Abstract",
+    "intrinsicWidth": 32,
+    "intrinsicHeight": 32,
+    "inkBounds": {
+      "x": 6,
+      "y": 6,
+      "width": 20,
+      "height": 20
+    },
+    "crop": {
+      "left": 0.1875,
+      "top": 0.1875,
+      "width": 0.625,
+      "height": 0.625
+    },
+    "inkAspect": 1,
+    "kind": "icon",
+    "label": "Abstract",
+    "tone": "dark",
+    "meanLuminance": 0,
+    "inkCoverage": 0.640451,
+    "visibleCoverage": 0.250176,
+    "opticalBoost": 1
+  },
   "/logos/cards/t3-code.svg": {
     "name": "T3 Code",
     "intrinsicWidth": 94,

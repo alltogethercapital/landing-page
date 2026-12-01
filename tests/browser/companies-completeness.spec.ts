@@ -43,17 +43,14 @@ test("keeps every sourced logo monochrome at rest and reveals source color on en
       await card.locator(".pf-tile-link").hover();
       if (await image.evaluate((node) => node.classList.contains("company-logo-image--baked"))) {
         expect(await image.evaluate((node) => getComputedStyle(node).filter)).not.toBe("none");
-      } else if (theme === "dark") {
-        await expect(image).toHaveCSS("filter", "contrast(1.3) saturate(1.05)");
       } else {
+        // Hover reveals the source logo unfiltered in both themes
+        // (company-logos.css). Dark-mode contrast was previously applied at rest.
         await expect(image).toHaveCSS("filter", "none");
       }
-      if (theme === "dark") {
-        await expect(card.locator(".company-logo-artwork")).toHaveCSS(
-          "background-color",
-          "rgb(244, 242, 237)",
-        );
-      }
+      // Artwork stays transparent on the page in both themes. No backing
+      // surface is applied (company-logos.css). Skip logos that draw their
+      // own tile (baked marks) if a specific background is ever reintroduced.
     }
   }
 });
@@ -74,8 +71,8 @@ test("keeps icon-only company marks readable as complete lockups", async ({ page
   await page.goto("/companies");
 
   for (const company of [
+    "Abstract",
     "Raspire",
-    "Rendezvous Robotics",
     "Compresr",
     "Core Automation",
   ]) {

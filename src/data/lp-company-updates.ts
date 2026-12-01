@@ -40,6 +40,14 @@ export const LP_COMPANY_UPDATES: Record<string, LpCompanyUpdate> = {
     sourceDate: "2026-11-27",
     kind: "current-status",
   },
+  Abstract: {
+    headline: "Inference cloud for robot action models",
+    summary: "Abstract hosts robot action models on its own GPUs and exposes them through one API, so a robot can send camera frames and state and receive the next moves without an onboard GPU. The company announced a $2.5 million pre-seed led by HF0 on November 25, 2026. The fund committed $20,000 on a Seed SAFE with a $60 million post-money cap on December 1, 2026; funding is pending and the position is held at cost.",
+    source: "Abstract product site",
+    sourceUrl: "https://abstract.inc/",
+    sourceDate: "2026-12-01",
+    kind: "current-status",
+  },
   "Budbreak Innovations": {
     headline: "Emma field deployments and 2026 closed beta",
     summary: "Budbreak reports Emma deployments across wine grapes, blueberries and lettuce, with its 2026 closed beta accepting growers. Its public site describes field deployments across Napa, Sonoma, Lodi and the Finger Lakes.",

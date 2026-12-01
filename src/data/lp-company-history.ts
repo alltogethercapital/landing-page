@@ -776,4 +776,15 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2022-03-03", title: "Joins Y Combinator Winter 2022", source: "T3 Tools", url: "https://t3.tools/blog/yc-announcement" },
     ],
   },
+  Abstract: {
+    sector: "Robotics / AI infrastructure",
+    lastReviewed: R,
+    rounds: [
+      { date: "2026-11-25", round: "Pre-seed", raised: 2.5 * M, lead: "HF0", sourceUrl: "https://theroboticsmedia.com/article/abstract-2-5m-preseed-cloud-ai-robot-gpu" },
+      { date: "2026-12-01", round: "Seed SAFE ($60M post-money cap)", ours: true, sourceUrl: "https://abstract.inc/" },
+    ],
+    news: [
+      { date: "2026-11-25", title: "Announces $2.5M pre-seed led by HF0", source: "The Robotics Media", url: "https://theroboticsmedia.com/article/abstract-2-5m-preseed-cloud-ai-robot-gpu" },
+    ],
+  },
 };
