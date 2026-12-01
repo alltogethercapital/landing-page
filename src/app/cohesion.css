@@ -7,7 +7,7 @@ html .cog-wordmark-tag {
 /* Cohesion pass: inputs and buttons share the nav's type scale and hairlines.
    Loaded last so it settles older per-page sizes. */
 
-/* LP terminal sign-in: full-width hairline field and SEND SIGN-IN LINK button. */
+/* LP terminal sign-in: full-width hairline field and GET SIGN-IN LINK button. */
 html .lp-login-back,
 html .lp-login-prompt,
 html .lp-login-input-row button,

@@ -119,7 +119,7 @@ export function LpLoginForm({
           </p>
         ) : null}
         <button type="submit" disabled={pending}>
-          Send sign-in link
+          Get sign-in link
           <UIIcon name="arrow-right" />
         </button>
       </div>
