@@ -230,7 +230,7 @@ export function SiteNav({ showLogo = false }: { showLogo?: boolean }) {
         className={cn("cog-desktop-nav", condensed && "is-condensed")}
         aria-label="Primary"
       >
-        <Link href="/" aria-label="Machine Spirit home" className="cog-nav-logo">
+        <Link href="/" aria-label="Machine Spirit Capital home" className="cog-nav-logo">
           <LogoMark />
         </Link>
 
@@ -263,7 +263,7 @@ export function SiteNav({ showLogo = false }: { showLogo?: boolean }) {
         <header className="cog-mobile-header">
           <Link
             href="/"
-            aria-label="Machine Spirit home"
+            aria-label="Machine Spirit Capital home"
             className="cog-mobile-logo"
             onClick={() => closeMenu()}
           >

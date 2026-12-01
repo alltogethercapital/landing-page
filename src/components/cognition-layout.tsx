@@ -49,8 +49,13 @@ export function LogoMark({ className }: { className?: string }) {
           className="cog-wordmark-logo cog-wordmark-logo--dark"
         />
       </span>
-      <span className="cog-wordmark-name">
-        <WordmarkLettering />
+      <span className="cog-wordmark-lockup">
+        <span className="cog-wordmark-name">
+          <WordmarkLettering />
+        </span>
+        <span className="cog-wordmark-tag" aria-hidden="true">
+          Capital
+        </span>
       </span>
     </span>
   );

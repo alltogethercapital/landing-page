@@ -1,7 +1,14 @@
+html .cog-wordmark-tag {
+  font-family: var(--cog-mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
 /* Cohesion pass: inputs and buttons share the nav's type scale and hairlines.
    Loaded last so it settles older per-page sizes. */
 
-/* LP terminal sign-in: monospace prompt, hairline field, and a plain "Send link →". */
+/* LP terminal sign-in: monospace prompt, hairline field, and a plain "Login →". */
+html .lp-login-back,
 html .lp-login-prompt,
 html .lp-login-input-row button,
 html .lp-login-error,
