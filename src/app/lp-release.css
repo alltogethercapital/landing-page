@@ -571,6 +571,9 @@ html[data-site-theme="dark"] .lp-portal-page {
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: thin;
+  scrollbar-gutter: stable;
+  padding-inline-end: var(--scrollbar-size, 6px);
+  box-sizing: border-box;
 }
 
 .lp-scroll-area::before,
@@ -610,6 +613,8 @@ html[data-site-theme="dark"] .lp-portal-page {
   .lp-figure-table-wrap,
   .lp-table-wrap {
     overflow-x: hidden;
+    scrollbar-gutter: auto;
+    padding-inline-end: 0;
   }
 
   .lp-figure-table,
@@ -1374,6 +1379,31 @@ html[data-site-theme="dark"] .lp-portal-page {
   border-radius: 50%;
   font: italic 600 8px/1 var(--cog-support, serif);
 }
+.lp-tip--value { display: inline; }
+.lp-tip-trigger--value {
+  display: inline;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-align: inherit;
+  text-transform: inherit;
+  cursor: help;
+  vertical-align: baseline;
+  box-shadow: inset 0 -1px 0 0 color-mix(in srgb, currentColor 40%, transparent);
+}
+.lp-tip-trigger--value:hover,
+.lp-tip-trigger--value:focus-visible,
+.lp-tip.is-open .lp-tip-trigger--value {
+  color: inherit;
+  box-shadow: inset 0 -1px 0 0 currentColor;
+}
 .lp-tip:hover .lp-tip-trigger,
 .lp-tip-trigger:focus-visible,
 .lp-tip.is-open .lp-tip-trigger { color: var(--lp-ink); outline: 0; }
@@ -1405,7 +1435,8 @@ html[data-site-theme="dark"] .lp-portal-page {
 .lp-tip:hover .lp-tip-bubble,
 .lp-tip:focus-within .lp-tip-bubble,
 .lp-tip.is-open .lp-tip-bubble { opacity: 1; visibility: visible; }
-.lp-fin-label { display: inline-block; max-width: calc(100% - 22px); overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
+.lp-fin-label { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
+.lp-tip--value .lp-fin-label { max-width: 100%; }
 .lp-figure-table--marks .lp-tip-bubble { left: auto; right: var(--lp-component-inset); max-width: min(320px, calc(100vw - 72px)); }
 
 /* Performance: Company | Entry | Mark | Cost | Value | Multiple, one line per row. */
@@ -1416,18 +1447,6 @@ html[data-site-theme="dark"] .lp-portal-page {
 .lp-figure-table--perf td.is-number,
 .lp-figure-table--perf th.is-number { padding-left: 4px; }
 .lp-figure-table--perf .lp-perf-narrow { display: none; }
-.lp-figure-table--perf .lp-perf-mark-tip {
-  display: inline-flex;
-  align-items: center;
-  margin-left: 4px;
-  vertical-align: middle;
-}
-.lp-figure-table--perf .lp-perf-mark-tip .lp-tip-trigger {
-  width: 18px;
-  height: 18px;
-  margin: 0;
-  justify-content: center;
-}
 @media (max-width: 639px) {
   .lp-figure-table.lp-figure-table--perf thead th,
   .lp-figure-table.lp-figure-table--perf tbody th,
@@ -1443,12 +1462,12 @@ html[data-site-theme="dark"] .lp-portal-page {
   .lp-figure-table.lp-figure-table--perf .is-number { font-size: 10px; letter-spacing: -0.03em; }
   .lp-figure-table.lp-figure-table--perf thead th { font-size: 9px; letter-spacing: 0.02em; }
   .lp-figure-table--perf tbody th strong { font-size: 10.5px; }
-  .lp-figure-table--perf .lp-perf-mark-tip .lp-tip-trigger { width: 16px; height: 16px; }
+
   .lp-figure-table--perf .lp-perf-wide { display: none; }
   .lp-figure-table--perf .lp-perf-narrow { display: inline; }
   .lp-figure-table--perf .lp-perf-suffix { display: none; }
 }
-.lp-figure-table--perf :is(th, td):last-child .lp-tip-trigger { width: 17px; margin-right: 0; justify-content: flex-end; }
+.lp-figure-table--perf :is(th, td):last-child .lp-tip-trigger--value { display: inline; width: auto; margin: 0; }
 
 /* Company detail drawer ------------------------------------------------------
    Opened from a company name (?company=slug). Side panel on desktop,

@@ -332,6 +332,8 @@ test("protects, authenticates, shows the investment graph, and opens an investme
   await expect(h256AndurilMark.locator("[data-carried]")).toHaveAttribute("title", /\$146,667/);
   const andurilMarkTip = h256AndurilMark.getByRole("button", { name: /About Anduril \(H256\) mark/ });
   await expect(andurilMarkTip).toBeVisible();
+  await expect(andurilMarkTip).toHaveText("$100B");
+  await expect(h256AndurilMark.locator(".lp-tip-dot")).toHaveCount(0);
   await andurilMarkTip.hover();
   await expect(page.getByRole("tooltip").filter({ hasText: /Owner-directed \$100B scenario/ })).toBeVisible();
   await expect(performanceRows.filter({ hasText: "H256 LLC Series 3" })).toHaveCount(0);
