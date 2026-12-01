@@ -10,9 +10,10 @@ import { LpCompanyDetailView } from "@/components/lp-company-detail";
 import { LpCompanyDrawer } from "@/components/lp-company-drawer";
 import { getLpCompanyDetail } from "@/lib/lp-company-detail";
 import { LpSectionTabs } from "@/components/lp-section-tabs";
-import { LpAllocationDonut, type LpAllocationSlice } from "@/components/lp-allocation-donut";
+import { LpAllocationDonut } from "@/components/lp-allocation-donut";
+import { companySlices } from "@/lib/lp-allocation";
 import { LETTER_ALLOCATION } from "@/data/lp-letter-figures";
-import { getLpPortfolio, LP_AUM, type LpInvestmentDto } from "@/lib/lp-data";
+import { getLpPortfolio, LP_AUM } from "@/lib/lp-data";
 import { pageTitle } from "@/lib/page-metadata";
 
 type LpPortfolioPageProps = {
@@ -38,36 +39,6 @@ function currency(value: number) {
     currency: "USD",
     maximumFractionDigits: 0,
   }).format(value);
-}
-
-const TOP_COMPANY_SLICES = 8;
-
-// Invested cost by company. H256 looks through to the amount deployed to Anduril
-// and the balance still being finalized, matching the Investments table.
-function companySlices(investments: LpInvestmentDto[]): LpAllocationSlice[] {
-  const totals = new Map<string, number>();
-  const add = (label: string, amount: number) => totals.set(label, (totals.get(label) ?? 0) + amount);
-  for (const investment of investments) {
-    if (investment.gift) continue;
-    const allocation = investment.vehicleAllocation;
-    if (allocation) {
-      add(allocation.deployedCompany, allocation.deployedAmount);
-      add("Finalizing allocation", allocation.pendingAmount);
-    } else {
-      add(investment.company, investment.investedCost);
-    }
-  }
-  const sorted = [...totals.entries()].sort((left, right) => right[1] - left[1]);
-  const top = sorted.slice(0, TOP_COMPANY_SLICES).map(([label, amount]) => ({ key: label, label, amount }));
-  const rest = sorted.slice(TOP_COMPANY_SLICES);
-  if (rest.length > 0) {
-    top.push({
-      key: "other",
-      label: `Other (${rest.length})`,
-      amount: rest.reduce((sum, [, amount]) => sum + amount, 0),
-    });
-  }
-  return top;
 }
 
 export default async function LpPortfolioPage({ searchParams }: LpPortfolioPageProps) {

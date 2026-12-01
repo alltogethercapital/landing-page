@@ -64,3 +64,23 @@ html .lp-login-error { min-height: 0; margin-top: 8px; font-size: 12px; }
   html .lp-login-input-row input { width: min(240px, 62vw); height: 30px; padding: 0 2px; }
   html .lp-login-input-row button { height: auto; border: 0; font-size: 16px; }
 }
+
+/* LP sign-in method switch: two labels in the field-label type; the active one is ink. */
+html .lp-login-methods {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 4px;
+}
+html .lp-login-methods :is(label, a) {
+  color: var(--lp-muted);
+  font-family: var(--cog-support);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+html .lp-login-methods label { color: var(--lp-ink); }
+html .lp-login-methods a:hover,
+html .lp-login-methods a:focus-visible { color: var(--lp-ink); }
+html .lp-login-input-row input[type="email"] { letter-spacing: 0.04em; }

@@ -1332,7 +1332,8 @@ html[data-site-theme="dark"] .lp-portal-page {
 }
 
 
-.lp-figure-table--marks .lp-gift-label {
+.lp-figure-table--marks .lp-gift-label,
+.lp-figure-table--contrib .lp-gift-label {
   font-size: 10px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1621,3 +1622,6 @@ html[data-site-theme="dark"] .lp-drawer { --lp-gain: #73c99a; }
   .lp-cd-news-date { min-inline-size: 78px; font-size: 11px; }
   .lp-cd-news-source { display: none; }
 }
+
+/* Per-LP contributions: two columns, the pending tag sits after the date. */
+.lp-figure-table--contrib th[scope="row"] .lp-gift-label { margin-left: 8px; }

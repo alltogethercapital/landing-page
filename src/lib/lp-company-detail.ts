@@ -245,6 +245,20 @@ export function assertLpCompanyHistory() {
   }
 }
 
+/** Per-LP view: positions scaled to the LP's look-through share. Caller must hold an LP session. */
+export const getLpCompanyDetailForInvestor = cache(async (slug: string, share: number) => {
+  const detail = allDetails().get(slug);
+  if (!detail) return null;
+  return {
+    ...detail,
+    positions: detail.positions.map((position) => ({
+      ...position,
+      cost: position.cost * share,
+      value: position.value * share,
+    })),
+  };
+});
+
 export const getLpCompanyDetail = cache(async (slug: string) => {
   await requireLpSession();
   return allDetails().get(slug) ?? null;

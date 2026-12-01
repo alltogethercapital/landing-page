@@ -4,6 +4,7 @@ import { CognitionPage, CognitionSection } from "@/components/cognition-layout";
 import { LpLoginForm } from "@/components/lp-login-form";
 import { SiteNav } from "@/components/site-nav";
 import { hasValidLpSession } from "@/lib/lp-auth";
+import { getInvestorPosition } from "@/lib/lp-investor";
 import { pageTitle } from "@/lib/page-metadata";
 
 export const metadata: Metadata = {
@@ -15,10 +16,12 @@ export const metadata: Metadata = {
 export default async function LpLoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; method?: string; sent?: string }>;
 }) {
-  if (await hasValidLpSession()) redirect("/lp");
-  const { error } = await searchParams;
+  const { error, method, sent } = await searchParams;
+  const isEmail = method === "email";
+  if (!isEmail && (await hasValidLpSession())) redirect("/lp");
+  if (isEmail && (await getInvestorPosition())) redirect("/lp/me");
 
   return (
     <CognitionPage className="lp-login-page">
@@ -28,7 +31,7 @@ export default async function LpLoginPage({
         hideTitle
         className="lp-login-section"
       >
-        <LpLoginForm error={error} />
+        <LpLoginForm error={error} method={isEmail ? "email" : "password"} sent={sent === "1"} />
       </CognitionSection>
     </CognitionPage>
   );

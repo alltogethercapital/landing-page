@@ -227,6 +227,9 @@ function toDto(investment: (typeof LP_INVESTMENTS)[number]): LpInvestmentDto {
     valuationWhenInvested: formatLpValuation(entryValuation),
   };
 }
+/** No GP-session check: callers must already hold a verified LP session (per-LP view). */
+export const getLpPortfolioForInvestor = cache(async () => LP_INVESTMENTS.map(toDto));
+
 export const getLpPortfolio = cache(async () => {
   await requireLpSession();
   return LP_INVESTMENTS.map(toDto);
