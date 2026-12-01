@@ -1,0 +1,59 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { UIIcon } from "@/components/icons";
+
+// Finishes an email-link sign-in. token_hash links post once (scanners that
+// prefetch GETs can't burn them); fragment-token links hand the session to the server.
+export function LpMagicConfirm({ tokenHash, type, code }: { tokenHash?: string; type?: string; code?: string }) {
+  const formRef = useRef<HTMLFormElement>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    if (tokenHash || code) {
+      formRef.current?.requestSubmit();
+      return;
+    }
+    const hash = new URLSearchParams(window.location.hash.slice(1));
+    const accessToken = hash.get("access_token");
+    const refreshToken = hash.get("refresh_token");
+    window.history.replaceState(null, "", window.location.pathname);
+    if (!accessToken || !refreshToken) {
+      window.location.replace("/lp-login?method=email&error=expired");
+      return;
+    }
+    fetch("/api/lp/magic/session", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ access_token: accessToken, refresh_token: refreshToken }),
+    })
+      .then((response) => {
+        if (response.ok) window.location.replace("/lp/me");
+        else setFailed(true);
+      })
+      .catch(() => setFailed(true));
+  }, [tokenHash, code]);
+
+  if (failed) {
+    return (
+      <div className="lp-login-form">
+        <p className="lp-login-error" role="alert">That link has expired. Request a new one.</p>
+      </div>
+    );
+  }
+
+  return (
+    <form ref={formRef} className="lp-login-form" action="/api/lp/magic/verify" method="post">
+      <div className="lp-login-methods"><label>Email link</label></div>
+      <input type="hidden" name="token_hash" value={tokenHash ?? ""} />
+      <input type="hidden" name="type" value={type ?? "magiclink"} />
+      {code ? <input type="hidden" name="code" value={code} /> : null}
+      <div className="lp-login-input-row">
+        <button type="submit" disabled={!tokenHash && !code}>
+          Continue
+          <UIIcon name="arrow-right" />
+        </button>
+      </div>
+    </form>
+  );
+}

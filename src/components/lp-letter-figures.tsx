@@ -402,14 +402,26 @@ export function performanceRows(): PerformanceRow[] {
   );
 }
 
-function ValuationEvidence() {
-  const rows = performanceRows();
+/**
+ * Performance table. `share` scales cost and value to one LP's look-through
+ * stake (per-LP view); multiples are unchanged. The per-LP view also drops
+ * GP-only links and fund-level dollar figures from tooltips.
+ */
+export function LpPerformanceTable({ share, base }: { share?: number; base?: string } = {}) {
+  const investor = share !== undefined;
+  const scale = share ?? 1;
+  const rows = performanceRows().map((row) => ({
+    ...row,
+    cost: row.cost * scale,
+    value: row.value * scale,
+    markTip: row.markTip && investor ? "Scenario mark from reported talks; not a closed round." : row.markTip,
+  }));
   const fundCost = rows.reduce((sum, row) => sum + row.cost, 0);
   const fundValue = rows.filter((row) => !row.gift).reduce((sum, row) => sum + row.value, 0);
   const giftValue = rows.filter((row) => row.gift).reduce((sum, row) => sum + row.value, 0);
   const totalValue = Math.round((fundValue + giftValue) * 100) / 100;
   const totalMultiple = totalValue / fundCost;
-  if (Math.abs(fundCost - LETTER_INVESTED_TOTAL) > 0.005) {
+  if (scale > 0 && Math.abs(fundCost / scale - LETTER_INVESTED_TOTAL) > 0.005) {
     throw new Error(`Performance cost ${fundCost} does not tie to fund cost ${LETTER_INVESTED_TOTAL}`);
   }
   const tone = (multiple: number) => multiple > 1.00005 ? " is-gain" : multiple < 0.99995 ? " is-loss" : " is-flat";
@@ -462,7 +474,7 @@ function ValuationEvidence() {
                     ) : row.companyKey ? (
                       <Link
                         className="lp-company-link"
-                        href={lpCompanyHref(row.companyKey, "performance")}
+                        href={lpCompanyHref(row.companyKey, "performance", base)}
                         scroll={false}
                         prefetch={false}
                       >
@@ -508,7 +520,9 @@ function ValuationEvidence() {
                 <LpTip
                   up
                   label="Total multiple"
-                  text={`(Fund ${formatWholeUsd(fundValue)} + gifted ${formatWholeUsd(giftValue)}) ÷ fund cost ${formatWholeUsd(fundCost)} = ${totalMultiple.toFixed(2)}×. Value = Projected.`}
+                  text={investor
+                    ? "Value ÷ cost, gross."
+                    : `(Fund ${formatWholeUsd(fundValue)} + gifted ${formatWholeUsd(giftValue)}) ÷ fund cost ${formatWholeUsd(fundCost)} = ${totalMultiple.toFixed(2)}×. Value = Projected.`}
                 />
               </td>
             </tr>
@@ -535,7 +549,7 @@ export async function LpPortfolioPerformance() {
   await requireLpSession();
   return (
     <div className="lp-figure-suite">
-      <ValuationEvidence />
+      <LpPerformanceTable />
     </div>
   );
 }
