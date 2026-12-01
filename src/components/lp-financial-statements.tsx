@@ -31,10 +31,9 @@ function Label({ row }: { row: LpStatement["rows"][number] }) {
   );
   if (!row.tip) return <>{text}</>;
   return (
-    <>
+    <LpTip text={row.tip} label={row.label}>
       <span className="lp-fin-label">{text}</span>
-      <LpTip text={row.tip} label={row.label} />
-    </>
+    </LpTip>
   );
 }
 

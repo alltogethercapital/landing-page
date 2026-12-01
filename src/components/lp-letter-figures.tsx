@@ -446,13 +446,15 @@ export function LpPerformanceTable({
               <th scope="col" className="is-number" title="Latest verifiable valuation or price; no newer round = entry">Mark</th>
               <th scope="col" className="is-number">Cost</th>
               <th scope="col" className="is-number">
-                Value
-                <LpTip label="Value column" text="Cost × mark ÷ entry. No newer round: mark = entry, value = cost." />
+                <LpTip label="Value column" text="Cost × mark ÷ entry. No newer round: mark = entry, value = cost.">
+                  Value
+                </LpTip>
               </th>
               <th scope="col" className="is-number">
-                <span className="lp-perf-wide">Multiple</span>
-                <span className="lp-perf-narrow">Mult</span>
-                <LpTip label="Multiple column" text="Value ÷ cost. Gifts ($0 cost): mark ÷ entry." />
+                <LpTip label="Multiple column" text="Value ÷ cost. Gifts ($0 cost): mark ÷ entry.">
+                  <span className="lp-perf-wide">Multiple</span>
+                  <span className="lp-perf-narrow">Mult</span>
+                </LpTip>
               </th>
             </tr>
           </thead>
@@ -490,9 +492,10 @@ export function LpPerformanceTable({
                     )}
                   </th>
                   <td className="is-number" title={row.entry.detail}><ValuationText cell={row.entry} /></td>
-                  <td className="is-number" title={row.mark.detail}>
-                    {markContent}
-                    {row.markTip ? <span className="lp-perf-mark-tip"><LpTip label={`${row.company} mark`} text={row.markTip} /></span> : null}
+                  <td className="is-number" title={row.markTip ? undefined : row.mark.detail}>
+                    {row.markTip ? (
+                      <LpTip label={`${row.company} mark`} text={row.markTip}>{markContent}</LpTip>
+                    ) : markContent}
                   </td>
                   <td className="is-number" title={row.gift ? "Gifted: $0 cost to the fund" : formatWholeUsd(row.cost)}>
                     {row.gift ? <span className="lp-gift-label">Gift</span> : formatCompactUsd(row.cost)}
@@ -521,14 +524,15 @@ export function LpPerformanceTable({
                 <span className="lp-perf-narrow">{totalValue >= 1_000_000 ? `$${(totalValue / 1_000_000).toFixed(2)}M` : formatCompactUsd(totalValue)}</span>
               </td>
               <td className={`is-number lp-performance-change${tone(totalMultiple)}`}>
-                {totalMultiple.toFixed(2)}×
                 <LpTip
                   up
                   label="Total multiple"
                   text={investor
                     ? "Value ÷ cost, gross."
                     : `(Fund ${formatWholeUsd(fundValue)} + gifted ${formatWholeUsd(giftValue)}) ÷ fund cost ${formatWholeUsd(fundCost)} = ${totalMultiple.toFixed(2)}×. Value = Projected.`}
-                />
+                >
+                  {totalMultiple.toFixed(2)}×
+                </LpTip>
               </td>
             </tr>
           </tfoot>

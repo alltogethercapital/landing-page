@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { type CSSProperties, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import { SiteSearch } from "@/components/site-search";
 import { SiteAppearance } from "@/components/site-appearance";
 import { buildSearchIndex } from "@/lib/search";
@@ -102,11 +102,6 @@ const SITE_TITLE = pageTitle("Home");
 const SITE_DESCRIPTION =
   "Machine Spirit Capital backs the founders creating and stewarding the hard frontier across AI, defense, energy, robotics, semiconductors, and space—so technology serves human flourishing.";
 
-const hiddenScrollbarStyle: CSSProperties = {
-  msOverflowStyle: "none",
-  scrollbarWidth: "none",
-};
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: SITE_TITLE,
@@ -143,15 +138,11 @@ export default function RootLayout({
       data-site-theme="dark"
       suppressHydrationWarning
       className={`${atlasTypewriter.variable} h-full antialiased`}
-      style={hiddenScrollbarStyle}
     >
       <head>
         <script id="site-theme" dangerouslySetInnerHTML={{ __html: SITE_THEME_SCRIPT }} />
       </head>
-      <body
-        className={`${orbitron.variable} ${chakraPetch.variable} ${sourceSans.variable} min-h-full`}
-        style={hiddenScrollbarStyle}
-      >
+      <body className={`${orbitron.variable} ${chakraPetch.variable} ${sourceSans.variable} min-h-full`}>
         <SiteAppearance />
         <PageTransitions />
         <SiteSearch index={buildSearchIndex()} />

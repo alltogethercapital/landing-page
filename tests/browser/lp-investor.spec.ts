@@ -49,6 +49,27 @@ async function expectThemeFavicons(page: Page, theme: "dark" | "light") {
   expect(hrefs.every((href) => href?.endsWith(`/brand/favicon/${theme}.svg`))).toBe(true);
 }
 
+
+test("the login loader stays centered under the logo", async ({ page }) => {
+  await page.route("**/api/lp/magic", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 30_000));
+    await route.abort();
+  });
+  await page.goto("/lp-login");
+  await page.getByLabel("Email").fill("someone@example.com");
+  await page.getByRole("button", { name: /Get sign-in link/ }).click();
+  const loader = page.getByRole("status", { name: "Sending sign-in link" });
+  await expect(loader).toBeVisible();
+  const logo = page.getByRole("link", { name: "Machine Spirit Capital home" });
+  const logoBox = await logo.boundingBox();
+  const loaderBox = await loader.boundingBox();
+  expect(logoBox).not.toBeNull();
+  expect(loaderBox).not.toBeNull();
+  const logoCenter = logoBox!.x + logoBox!.width / 2;
+  const loaderCenter = loaderBox!.x + loaderBox!.width / 2;
+  expect(Math.abs(loaderCenter - logoCenter)).toBeLessThanOrEqual(2);
+});
+
 test("defaults to dark theme and swaps a matching favicon on toggle", async ({ page }) => {
   await page.goto("/lp-login");
   await expect(page.locator("html")).toHaveAttribute("data-site-theme", "dark");
