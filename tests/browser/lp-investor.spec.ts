@@ -9,7 +9,8 @@ test("my position requires a session", async ({ page }) => {
   }
   await page.goto("/lp-login");
   await expect(page.getByLabel("Email")).toBeVisible();
-  await expect(page.getByRole("button", { name: /Continue/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Send sign-in link/ })).toBeVisible();
+  await expect(page.getByText("We'll email you a one-time link.")).toBeVisible();
   await expect(page.getByRole("link", { name: /back/i })).toHaveAttribute("href", "/");
   await expect(page.getByRole("link", { name: "Access password" })).toHaveCount(0);
   await expect(page.getByLabel("Access password")).toHaveCount(0);
@@ -36,7 +37,7 @@ test("staff fund sessions have no view toggle", async ({ page }) => {
 test("email sign-in never reveals whether an address is an LP", async ({ page }) => {
   await page.goto("/lp-login");
   await page.getByLabel("Email").fill("not-an-lp@example.com");
-  await page.getByRole("button", { name: /Continue/ }).click();
+  await page.getByRole("button", { name: /Send sign-in link/ }).click();
   await expect(page.getByRole("status")).toHaveText("Check your email.");
   await expect(page.getByLabel("Email")).toHaveCount(0);
 });
