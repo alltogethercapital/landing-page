@@ -8,8 +8,12 @@ import { UIIcon } from "@/components/icons";
 export function LpMagicConfirm({ tokenHash, type, code }: { tokenHash?: string; type?: string; code?: string }) {
   const formRef = useRef<HTMLFormElement>(null);
   const [failed, setFailed] = useState(false);
+  const started = useRef(false);
 
   useEffect(() => {
+    // Run once: the fragment is cleared below, so a second (Strict Mode) pass must not read it.
+    if (started.current) return;
+    started.current = true;
     if (tokenHash || code) {
       formRef.current?.requestSubmit();
       return;
@@ -28,7 +32,7 @@ export function LpMagicConfirm({ tokenHash, type, code }: { tokenHash?: string; 
       body: JSON.stringify({ access_token: accessToken, refresh_token: refreshToken }),
     })
       .then((response) => {
-        if (response.ok) window.location.replace("/lp/me");
+        if (response.ok) window.location.replace("/lp");
         else setFailed(true);
       })
       .catch(() => setFailed(true));

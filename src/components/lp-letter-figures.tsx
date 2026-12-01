@@ -407,7 +407,12 @@ export function performanceRows(): PerformanceRow[] {
  * stake (per-LP view); multiples are unchanged. The per-LP view also drops
  * GP-only links and fund-level dollar figures from tooltips.
  */
-export function LpPerformanceTable({ share, base }: { share?: number; base?: string } = {}) {
+export function LpPerformanceTable({
+  share,
+  base,
+  linkSection = "performance",
+  idPrefix = "lp",
+}: { share?: number; base?: string; linkSection?: string; idPrefix?: string } = {}) {
   const investor = share !== undefined;
   const scale = share ?? 1;
   const rows = performanceRows().map((row) => ({
@@ -429,9 +434,9 @@ export function LpPerformanceTable({ share, base }: { share?: number; base?: str
   return (
     <section
       className="lp-figure-section lp-figure-section--standalone"
-      aria-labelledby="lp-performance-section-title"
+      aria-labelledby={`${idPrefix}-performance-section-title`}
     >
-      <h2 id="lp-performance-section-title" className="sr-only">Performance</h2>
+      <h2 id={`${idPrefix}-performance-section-title`} className="sr-only">Performance</h2>
       <LpScrollArea className="lp-figure-table-wrap">
         <table className="lp-figure-table lp-figure-table--marks lp-figure-table--perf msc-table">
           <thead>
@@ -474,7 +479,7 @@ export function LpPerformanceTable({ share, base }: { share?: number; base?: str
                     ) : row.companyKey ? (
                       <Link
                         className="lp-company-link"
-                        href={lpCompanyHref(row.companyKey, "performance", base)}
+                        href={lpCompanyHref(row.companyKey, linkSection, base)}
                         scroll={false}
                         prefetch={false}
                       >

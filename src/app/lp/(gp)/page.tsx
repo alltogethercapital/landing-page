@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { LpMetricLabel } from "@/components/lp-metric-label";
+import { cookies } from "next/headers";
+import { LpMyPosition, myPositionTiles } from "@/components/lp-my-position";
+import { LP_VIEW_COOKIE, LpPortalViews, type LpTile, type LpView } from "@/components/lp-portal-views";
 import {
   LpPortfolioInsights,
   LpPortfolioPerformance,
@@ -8,12 +10,13 @@ import {
 import { LpPortfolioTable } from "@/components/lp-portfolio-table";
 import { LpCompanyDetailView } from "@/components/lp-company-detail";
 import { LpCompanyDrawer } from "@/components/lp-company-drawer";
-import { getLpCompanyDetail } from "@/lib/lp-company-detail";
+import { getLpCompanyDetail, getLpCompanyDetailForInvestor } from "@/lib/lp-company-detail";
 import { LpSectionTabs } from "@/components/lp-section-tabs";
 import { LpAllocationDonut } from "@/components/lp-allocation-donut";
 import { companySlices } from "@/lib/lp-allocation";
 import { LETTER_ALLOCATION } from "@/data/lp-letter-figures";
-import { getLpPortfolio, LP_AUM } from "@/lib/lp-data";
+import { getLpPortfolio, getLpSnapshot, LP_AUM } from "@/lib/lp-data";
+import { getInvestorPosition, getInvestorViewer } from "@/lib/lp-investor";
 import { pageTitle } from "@/lib/page-metadata";
 
 type LpPortfolioPageProps = {
@@ -49,8 +52,26 @@ export default async function LpPortfolioPage({ searchParams }: LpPortfolioPageP
     const statement = value("statement");
     redirect(statement ? `/lp/financials?statement=${encodeURIComponent(statement)}` : "/lp/financials");
   }
+  // Email-link LPs and admins also get My position; password-only sessions see Fund only.
+  const viewer = await getInvestorViewer();
+  const viewAsParam = viewer?.isAdmin ? value("as") : undefined;
+  const position = viewer ? await getInvestorPosition(viewAsParam) : null;
+  const viewParam = value("view");
+  const remembered = (await cookies()).get(LP_VIEW_COOKIE)?.value;
+  const view: LpView = !position
+    ? "fund"
+    : viewParam === "me" || viewParam === "fund"
+      ? viewParam
+      : remembered === "me" || remembered === "fund"
+        ? remembered
+        : viewer?.isAdmin ? "fund" : "me";
+  const meBase = viewer?.isAdmin && position ? `/lp?view=me&as=${position.lpId}` : "/lp?view=me";
   const companySlug = value("company");
-  const companyDetail = companySlug ? await getLpCompanyDetail(companySlug) : null;
+  const companyDetail = companySlug
+    ? view === "me" && position
+      ? await getLpCompanyDetailForInvestor(companySlug, position.ownership)
+      : await getLpCompanyDetail(companySlug)
+    : null;
   const closeParams = new URLSearchParams();
   for (const [key, raw] of Object.entries(params)) {
     if (key !== "company" && typeof raw === "string") closeParams.set(key, raw);
@@ -79,53 +100,53 @@ export default async function LpPortfolioPage({ searchParams }: LpPortfolioPageP
   );
   const totalProjectedValue = fundProjectedValue + giftedValue;
   const currentValueMultiple = totalProjectedValue / investedCost;
+  const fundTiles: LpTile[] = [
+    {
+      key: "aum",
+      tooltipId: "lp-aum-tooltip",
+      label: "AUM",
+      description: "Capital contributed by LPs: recorded AUM $950,000, including a $25,000 contribution dated November 30, 2026, not yet posted to Chase ••2128. Excludes the $4,145 expense deposits and gifted positions.",
+      value: LP_AUM,
+      format: "usd",
+      primary: true,
+    },
+    {
+      key: "projected",
+      tooltipId: "lp-nav-tooltip",
+      label: "Projected",
+      description: `Estimated gross value from latest comparable valuations: fund-purchased ${currency(fundProjectedValue)} + gifted ${currency(giftedValue)} ($0 cost). Positions without one at cost. Gross, not NAV.`,
+      value: totalProjectedValue,
+      format: "usd",
+      primary: true,
+    },
+    {
+      key: "pending",
+      tooltipId: "lp-pending-allocation-tooltip",
+      label: "Pending",
+      description: `${currency(pendingAllocation)} of H256 being finalized between Atoms and Applied Intuition. Held at cost in Projected until deployed.`,
+      value: pendingAllocation,
+      format: "usd",
+    },
+    {
+      key: "multiple",
+      tooltipId: "lp-gross-value-multiple-tooltip",
+      label: "Multiple",
+      description: `Projected ÷ cost basis: (fund-purchased ${currency(fundProjectedValue)} + gifted ${currency(giftedValue)}) ÷ fund cost ${currency(investedCost)}. Gifts at $0 cost; excluded from AUM.`,
+      value: currentValueMultiple,
+      format: "x",
+    },
+  ];
   return (
     <div className="lp-portal-shell">
       <h1 className="sr-only">Portfolio</h1>
 
-      <dl className="lp-summary-grid lp-summary-grid--four" aria-label="Portfolio summary">
-        <div className="lp-summary-metric--primary">
-          <dt>
-            <LpMetricLabel
-              label="AUM"
-              tooltipId="lp-aum-tooltip"
-              description="Capital contributed by LPs: recorded AUM $950,000, including Hisham's additional $25,000 dated November 30, 2026, which has not posted to Chase ••2128 (current still $626.32). Excludes the $4,145 expense deposits and gifted positions."
-            />
-          </dt>
-          <dd>{currency(LP_AUM)}</dd>
-        </div>
-        <div className="lp-summary-metric--primary">
-          <dt>
-            <LpMetricLabel
-              label="Projected"
-              tooltipId="lp-nav-tooltip"
-              description={`Estimated gross value from latest comparable valuations: fund-purchased ${currency(fundProjectedValue)} + gifted ${currency(giftedValue)} ($0 cost). Positions without one at cost. Gross, not NAV.`}
-            />
-          </dt>
-          <dd>{currency(totalProjectedValue)}</dd>
-        </div>
-        <div>
-          <dt>
-            <LpMetricLabel
-              label="Pending"
-              tooltipId="lp-pending-allocation-tooltip"
-              description={`${currency(pendingAllocation)} of H256 being finalized between Atoms and Applied Intuition. Held at cost in Projected until deployed.`}
-            />
-          </dt>
-          <dd>{currency(pendingAllocation)}</dd>
-        </div>
-        <div>
-          <dt>
-            <LpMetricLabel
-              label="Multiple"
-              tooltipId="lp-gross-value-multiple-tooltip"
-              description={`Projected ÷ cost basis: (fund-purchased ${currency(fundProjectedValue)} + gifted ${currency(giftedValue)}) ÷ fund cost ${currency(investedCost)}. Gifts at $0 cost; excluded from AUM.`}
-            />
-          </dt>
-          <dd>{currentValueMultiple.toFixed(2)}×</dd>
-        </div>
-      </dl>
-
+      <LpPortalViews
+        initial={view}
+        fundTiles={fundTiles}
+        meTiles={position ? myPositionTiles(position, totalProjectedValue, getLpSnapshot().projectionAsOf) : undefined}
+        viewAs={viewer?.isAdmin && position ? { lps: viewer.lps, current: position.lpId } : undefined}
+        fund={(
+          <>
       <LpAllocationDonut
         positionCount={fundInvestments.length}
         views={[
@@ -165,6 +186,18 @@ export default async function LpPortfolioPage({ searchParams }: LpPortfolioPageP
             ),
           },
         ]}
+      />
+
+          </>
+        )}
+        me={position ? (
+          <LpMyPosition
+            position={position}
+            investments={investments}
+            section={value("mine") === "contributions" ? "contributions" : "performance"}
+            base={meBase}
+          />
+        ) : undefined}
       />
 
       <footer className="lp-portal-footer">

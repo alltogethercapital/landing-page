@@ -34,9 +34,9 @@ const CASH = {
 // capital: excluded from contributions and AUM, and carried as a liability
 // (an expense-funding deposit held for fund expenses) until applied.
 const EXPENSE_DEPOSITS = [
-  { date: "2026-08-03", source: "Hisham CHK ••6712", amount: 50 },
-  { date: "2026-09-11", source: "Galactic Imperium CHK ••9956", amount: 85 },
-  { date: "2026-09-16", source: "Hisham SAV ••0665", amount: 4_010 },
+  { date: "2026-08-03", source: "Expense deposit", amount: 50 },
+  { date: "2026-09-11", source: "Expense deposit", amount: 85 },
+  { date: "2026-09-16", source: "Expense deposit", amount: 4_010 },
 ];
 
 // Chase bank fees: 14 outgoing wire fees, one $35 wire fee, two incoming wire
@@ -230,14 +230,14 @@ const balanceSheet: LpStatement = {
     { shortLabel: "Gifted positions", label: "Gifted positions, at value", amount: giftFairValue, indent: 1, title: `Contributed in kind at $0 cost; fair value on latest documented rounds; excluded from AUM: ${giftDetail}` },
     { shortLabel: "Total investments", label: "Total investments, at value", amount: investmentsFairValue, kind: "subtotal", indent: 1, title: `Fund-purchased ${exact(fundFairValue)} + gifted ${exact(giftFairValue)} = ${exact(investmentsFairValue)}` },
     { label: "Cash", amount: cashTotal, indent: 1, title: `Chase ••2128 ${exact(CASH.chase)} · AngelList ${exact(CASH.angellist)} · Fidelity ${exact(CASH.fidelity)}` },
-    { shortLabel: "Contribution receivable", label: "Subscriptions receivable", amount: contributionReceivable, indent: 1, title: `Hisham additional $25,000 recorded 2026-11-30; not posted to Chase ••2128 as of 2026-11-30 (Plaid current still $626.32).` },
+    { shortLabel: "Contribution receivable", label: "Subscriptions receivable", amount: contributionReceivable, indent: 1, title: `Additional $25,000 recorded 2026-11-30; not posted to Chase ••2128 as of 2026-11-30.` },
     { label: "Total assets", amount: totalAssets, kind: "total", title: exact(totalAssets) },
     { label: "Liabilities", kind: "heading" },
     {
       label: "Expense deposits",
       amount: expenseDeposits,
       indent: 1,
-      title: `Funds deposited for accounting & expenses, not LP capital: ${EXPENSE_DEPOSITS.map((item) => `${item.source} ${exact(item.amount)}`).join(" · ")}`,
+      title: `Funds deposited for accounting & expenses, not LP capital: ${EXPENSE_DEPOSITS.length} deposits, ${exact(expenseDeposits)}`,
     },
     {
       shortLabel: "Due to manager", label: "Due to manager (Joint Chancellery)",
@@ -247,7 +247,7 @@ const balanceSheet: LpStatement = {
     },
     { label: "Total liabilities", amount: totalLiabilities, kind: "subtotal", title: exact(totalLiabilities) },
     { label: "Partners' capital", kind: "heading" },
-    { label: "Contributed capital", amount: contributions, indent: 1, title: "Recorded LP capital (AUM) $950,000: Galactic Imperium $400,000 · Hisham $450,000 · Paul R Neir $100,000. Includes Hisham\'s additional $25,000 dated 2026-11-30, not yet posted to Chase." },
+    { label: "Contributed capital", amount: contributions, indent: 1, title: "Recorded LP capital (AUM) $950,000. Includes $25,000 dated 2026-11-30, not yet posted to Chase." },
     { shortLabel: "Contributed in kind", label: "Contributed in kind (gifted positions)", amount: GIFT_COST, indent: 1, title: `${giftPositions.length} gifted positions recorded at $0 contributed value; their fair value ${exact(giftFairValue)} is in unrealized appreciation. Not LP capital; excluded from AUM.` },
     { shortLabel: "Net investment loss", label: "Accumulated net investment loss", amount: netInvestmentLoss, indent: 1, title: exact(netInvestmentLoss) },
     { shortLabel: "Unrealized appreciation", label: "Net unrealized appreciation", amount: unrealized, indent: 1, title: `Fund-purchased ${exact(fundFairValue - investmentsCost)} + gifted ${exact(giftFairValue)} = ${exact(unrealized)}` },
@@ -321,7 +321,7 @@ const cashFlow: LpStatement = {
     },
     { shortLabel: "Net cash, operating", label: "Net cash used in operating activities", amount: operatingCash, kind: "subtotal", title: exact(operatingCash) },
     { label: "Financing activities", kind: "heading" },
-    { label: "Capital contributions", amount: contributionsReceived, indent: 1, title: "Cash received $925,000: Galactic Imperium $400,000 · Hisham $425,000 · Paul R Neir $100,000. Excludes the $25,000 recorded 2026-11-30 that has not posted to Chase." },
+    { label: "Capital contributions", amount: contributionsReceived, indent: 1, title: "Cash received $925,000. Excludes the $25,000 recorded 2026-11-30 that has not posted to Chase." },
     { label: "Expense deposits received", amount: expenseDeposits, indent: 1, title: "Funds deposited for accounting & expenses, not LP capital" },
     { shortLabel: "Net cash, financing", label: "Net cash provided by financing activities", amount: financing, kind: "subtotal", title: exact(financing) },
     { label: "Net increase in cash", amount: netChangeInCash, kind: "subtotal", title: exact(netChangeInCash) },
@@ -346,11 +346,11 @@ const TIPS: Record<LpStatement["key"], Record<string, string>> = {
     "Total investments, at value": `Fund-purchased ${w(fundFairValue)} + gifted ${w(giftFairValue)}.`,
     "Cash": `Chase ••2128 ${exact(CASH.chase)} · AngelList ${exact(CASH.angellist)} · Fidelity ${exact(CASH.fidelity)}`,
     "Total assets": `Investments ${w(investmentsFairValue)} + cash ${w(cashTotal)}.`,
-    "Subscriptions receivable": `Hisham additional $25,000 recorded 2026-11-30; not posted to Chase ••2128 as of 2026-11-30.`,
+    "Subscriptions receivable": `Additional $25,000 recorded 2026-11-30; not posted to Chase ••2128 as of 2026-11-30.`,
     "Expense deposits": `For accounting & expenses; not LP capital, not AUM: ${EXPENSE_DEPOSITS.map((item) => `${item.source} ${exact(item.amount)}`).join(" · ")}.`,
     "Due to manager (Joint Chancellery)": `Fee ${exact(managementFee)} (§4.6) + JC fund expenses ${exact(managerPaidExpenses)} (§3.8); unpaid.`,
     "Total liabilities": `Expense deposits ${w(expenseDeposits)} + due to manager ${w(dueToManager)}.`,
-    "Contributed capital": `Recorded AUM $950,000: Galactic Imperium $400,000 · Hisham $450,000 · Paul R Neir $100,000. $25,000 dated 2026-11-30 is a receivable, not yet in Chase.`,
+    "Contributed capital": `Recorded AUM $950,000. $25,000 dated 2026-11-30 is a receivable, not yet in Chase.`,
     "Contributed in kind (gifted positions)": `${giftPositions.length} gifts at $0 contributed value; their ${w(giftFairValue)} fair value is in unrealized. Not AUM.`,
     "Accumulated net investment loss": `Expenses to date: bank fees ${w(bankFees)} + fee ${w(managementFee)} + JC expenses ${w(managerPaidExpenses)}.`,
     "Net unrealized appreciation": `Value ${w(investmentsFairValue)} − cost ${w(investmentsCost)}: fund-purchased ${w(fundFairValue - investmentsCost)} + gifted ${w(giftFairValue)}.`,

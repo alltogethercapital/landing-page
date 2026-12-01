@@ -26,7 +26,9 @@ export function LpSectionTabs<K extends string = LpSectionKey>({
   param = "section",
   label = "Portfolio sections",
   variant,
+  idPrefix = "lp",
 }: {
+  idPrefix?: string;
   tabs: LpSectionTab<K>[];
   initial: K;
   param?: string;
@@ -109,9 +111,9 @@ export function LpSectionTabs<K extends string = LpSectionKey>({
             }}
             type="button"
             role="tab"
-            id={`lp-tab-${tab.key}`}
+            id={`${idPrefix}-tab-${tab.key}`}
             aria-selected={tab.key === active}
-            aria-controls={`lp-panel-${tab.key}`}
+            aria-controls={`${idPrefix}-panel-${tab.key}`}
             tabIndex={tab.key === active ? 0 : -1}
             className="lp-tab"
             onClick={() => select(tab.key)}
@@ -128,9 +130,9 @@ export function LpSectionTabs<K extends string = LpSectionKey>({
       {tabs.map((tab) => (
         <div
           key={tab.key}
-          id={`lp-panel-${tab.key}`}
+          id={`${idPrefix}-panel-${tab.key}`}
           role="tabpanel"
-          aria-labelledby={`lp-tab-${tab.key}`}
+          aria-labelledby={`${idPrefix}-tab-${tab.key}`}
           className="lp-tab-panel"
           hidden={tab.key !== active}
         >

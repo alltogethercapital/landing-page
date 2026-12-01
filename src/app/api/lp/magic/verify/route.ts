@@ -18,11 +18,11 @@ export async function POST(request: NextRequest) {
   const code = String(body?.get("code") ?? "");
   if (code) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
-    return to(error ? "/lp-login?method=email&error=expired" : "/lp/me");
+    return to(error ? "/lp-login?method=email&error=expired" : "/lp");
   }
   const tokenHash = String(body?.get("token_hash") ?? "");
   const type = String(body?.get("type") ?? "magiclink") as EmailOtpType;
   if (!tokenHash || !TYPES.has(type)) return to("/lp-login?method=email&error=expired");
   const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type });
-  return to(error ? "/lp-login?method=email&error=expired" : "/lp/me");
+  return to(error ? "/lp-login?method=email&error=expired" : "/lp");
 }

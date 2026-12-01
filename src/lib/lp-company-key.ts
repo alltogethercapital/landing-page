@@ -16,8 +16,9 @@ export function lpCompanySlug(companyKey: string) {
 
 /** Portal URL that opens the company drawer, keeping the active tab. */
 export function lpCompanyHref(companyKey: string, section?: string, base = "/lp") {
-  const params = new URLSearchParams();
+  const [path, query] = base.split("?");
+  const params = new URLSearchParams(query);
   if (section && section !== "investments") params.set("section", section);
   params.set("company", lpCompanySlug(companyKey));
-  return `${base}?${params.toString()}`;
+  return `${path}?${params.toString()}`;
 }
