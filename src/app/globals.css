@@ -818,23 +818,6 @@ html[data-shader-tone="dark"] .cog-strip--portfolio::before {
   flex: none;
 }
 
-/* Right-aligned to the end of SPIRIT (lettering canvas has 40/2400 side pads). */
-.cog-wordmark-tag {
-  position: absolute;
-  top: 100%;
-  right: 1.67%;
-  margin-top: 3px;
-  color: var(--cog-muted);
-  font-family: var(--cog-mono);
-  font-size: 10px;
-  font-weight: 400;
-  letter-spacing: 0.18em;
-  line-height: 1;
-  text-transform: uppercase;
-  pointer-events: none;
-  white-space: nowrap;
-}
-
 /* Every variant shares a transparent canvas; never stretch or crop lettering. */
 .cog-wordmark-lettering {
   position: static;
@@ -968,11 +951,6 @@ html[data-site-theme="dark"] .cog-wordmark-name {
     width: 142px;
   }
 
-  .cog-wordmark-tag {
-    margin-top: 2px;
-    font-size: 9px;
-  }
-
   .cog-logo-lab-controls {
     right: 12px;
     bottom: 128px;
@@ -1098,12 +1076,12 @@ html[data-site-theme="dark"] .cog-wordmark-name {
   display: block;
   /* The wing hangs in the gutter; lettering shares the links' left edge. */
   margin-left: -53px;
-  margin-bottom: 22px;
+  margin-bottom: 10px;
 }
 
 /* Scrolled: the lettering wipes away toward the symbol, which holds its place. */
 .cog-desktop-nav .cog-wordmark-lockup {
-  clip-path: inset(0 0 -16px 0);
+  clip-path: inset(0);
   transition:
     clip-path 420ms cubic-bezier(0.22, 1, 0.36, 1),
     opacity 300ms ease,
@@ -1111,14 +1089,14 @@ html[data-site-theme="dark"] .cog-wordmark-name {
 }
 
 .cog-desktop-nav.is-condensed .cog-wordmark-lockup {
-  clip-path: inset(0 100% -16px 0);
+  clip-path: inset(0 100% 0 0);
   opacity: 0;
   transform: translateX(-6px);
   transition-duration: 320ms, 220ms, 320ms;
 }
 
 .cog-desktop-nav.is-condensed .cog-nav-logo:is(:hover, :focus-visible) .cog-wordmark-lockup {
-  clip-path: inset(0 0 -16px 0);
+  clip-path: inset(0);
   opacity: 1;
   transform: none;
 }

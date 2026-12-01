@@ -30,10 +30,8 @@ export function BrandDot({ className }: { className?: string }) {
 
 export function LogoMark({
   className,
-  showTag = false,
 }: {
   className?: string;
-  showTag?: boolean;
 }) {
   return (
     <span className={cn("cog-wordmark", "cog-wordmark--live", className)}>
@@ -59,11 +57,6 @@ export function LogoMark({
         <span className="cog-wordmark-name">
           <WordmarkLettering />
         </span>
-        {showTag ? (
-          <span className="cog-wordmark-tag" aria-hidden="true">
-            Capital
-          </span>
-        ) : null}
       </span>
     </span>
   );
