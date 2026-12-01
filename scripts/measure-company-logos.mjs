@@ -1,4 +1,8 @@
-/** Measure the existing portfolio artwork without changing image assets. */
+/**
+ * Measure every portfolio logo SVG (viewBox aspect + ink tone) and write
+ * src/lib/company-logo-metrics.ts. Fails if a logo is not a true vector SVG.
+ * Run: node scripts/measure-company-logos.mjs
+ */
 import fs from "node:fs/promises";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -8,15 +12,12 @@ const require = createRequire(import.meta.url);
 const nextRequire = createRequire(require.resolve("next/package.json"));
 const sharp = nextRequire("sharp");
 const root = process.cwd();
-const ALPHA_THRESHOLD = 16;
-const SAMPLE_LIMIT = 1600;
 
-// Small optical corrections supplement geometry; they never override size caps.
+// Small optical corrections supplement the area rule; they never override size caps.
 const opticalBoosts = {
-  Ultrasonium: 1.06,
+  Ultrasonium: 1.25,
   "Sunflower Labs": 1.04,
   "Aurelius Systems": 0.96,
-  Valstad: 0.96,
   Atoms: 0.96,
   "Figure AI": 1.03,
   Apptronik: 1.1,
@@ -29,17 +30,21 @@ const opticalBoosts = {
   "Maven Robotics": 0.94,
   "Plena Health": 1.06,
   "Core Automation": 1.08,
+  "Salient Motion": 1.15,
+  "Shield AI": 1.05,
+  "1X": 1.1,
+  "Standard Bots": 1.12,
+  Atomarine: 1.12,
+  "Summer Engine": 1.1,
+  Positron: 1.1,
+  "Rendezvous Robotics": 1.1,
+  Starcloud: 1.1,
+  "Chef Robotics": 0.9,
+  "Longshot Space": 0.95,
+  "Blue Origin": 0.95,
+  "Weave Robotics": 0.95,
+  Valstad: 0.92,
 };
-const bakedBackgrounds = {
-  "Standard Bots": "dark-tile",
-  "Chef Robotics": "dark-tile",
-  Atomarine: "dark-tile",
-  Datoric: "light-checkerboard",
-  Autostep: "dark-tile",
-  Compresr: "dark-tile",
-  Higgsfield: "light-tile",
-};
-const stacked = new Set(["Core Automation", "Blue Origin", "Commons Clinic", "MAV Unlimited", "Array Labs"]);
 const round = (value) => Math.round(value * 1_000_000) / 1_000_000;
 
 const source = await fs.readFile(path.join(root, "src/lib/portfolio.ts"), "utf8");
@@ -49,82 +54,57 @@ const { outputText } = ts.transpileModule(source, {
 const portfolioModule = { exports: {} };
 // Evaluate only the repository's local, trusted data module to preserve its order.
 new Function("exports", outputText)(portfolioModule.exports);
+
 const metrics = {};
-for (const company of portfolioModule.exports.PORTFOLIO) {
-  const src = (company.cardLogo ?? company.logo)?.split(/[?#]/, 1)[0];
-  // Companies without artwork render as a text label.
-  if (!src) continue;
-  if (!src.startsWith("/logos/")) throw new Error(`Non-local logo: ${company.name}`);
-  const image = path.join(root, "public", src);
-  const metadata = await sharp(image).metadata();
-  // A reversed variant (official white artwork, or black ink turned white)
-  // replaces the source on dark-mode hover so black logos stay visible.
-  const stem = path.basename(src).replace(/\.[a-z]+$/, "");
-  let darkHover;
-  for (const ext of [".svg", ".png"]) {
-    try { await fs.access(path.join(root, "public/logos/cards/dark", stem + ext)); darkHover = `/logos/cards/dark/${stem}${ext}`; break; } catch {}
+const sources = new Set(portfolioModule.exports.PORTFOLIO.map((company) => [company.name, company.logo]).map(([n, l]) => `${n}\t${l}`));
+const lp = await fs.readFile(path.join(root, "src/data/lp-investments.ts"), "utf8");
+for (const match of lp.matchAll(/company: "([^"]+)"[\s\S]*?logo: "([^"]+)"/g)) sources.add(`${match[1]}\t${match[2]}`);
+
+for (const entry of [...sources].sort()) {
+  const [name, src] = entry.split("\t");
+  if (!/^\/logos\/svg\/[\w-]+\.svg$/.test(src)) throw new Error(`Logo is not a local SVG: ${name} -> ${src}`);
+  if (metrics[src]) continue;
+  const file = path.join(root, "public", src);
+  const svg = await fs.readFile(file, "utf8");
+  for (const forbidden of ["<image", "<text", "<foreignObject", "font-family", "<script"]) {
+    if (svg.includes(forbidden)) throw new Error(`${src} contains ${forbidden}; logos must be pure vector paths`);
   }
-  const { data, info } = await sharp(image)
-    .resize({ width: SAMPLE_LIMIT, height: SAMPLE_LIMIT, fit: "inside", withoutEnlargement: true })
+  const viewBox = svg.match(/<svg[^>]*\sviewBox="([^"]+)"/)?.[1]?.trim().split(/[\s,]+/).map(Number);
+  if (!viewBox || viewBox.length !== 4 || !(viewBox[2] > 0) || !(viewBox[3] > 0)) throw new Error(`${src} needs a viewBox`);
+  const [, , width, height] = viewBox;
+  const { data, info } = await sharp(file, { density: 300 })
+    .resize({ width: 800, height: 800, fit: "inside", withoutEnlargement: false })
     .ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-  let left = info.width;
-  let top = info.height;
-  let right = -1;
-  let bottom = -1;
   let weight = 0;
   let luma = 0;
+  let minX = info.width, minY = info.height, maxX = -1, maxY = -1;
   for (let y = 0; y < info.height; y++) {
     for (let x = 0; x < info.width; x++) {
-      const index = (y * info.width + x) * 4;
-      const alpha = data[index + 3];
-      if (alpha < ALPHA_THRESHOLD) continue;
-      left = Math.min(left, x);
-      top = Math.min(top, y);
-      right = Math.max(right, x);
-      bottom = Math.max(bottom, y);
-      const opacity = alpha / 255;
-      weight += opacity;
-      luma += (data[index] * 0.2126 + data[index + 1] * 0.7152 + data[index + 2] * 0.0722) / 255 * opacity;
+      const i = (y * info.width + x) * 4;
+      const alpha = data[i + 3] / 255;
+      if (alpha < 0.06) continue;
+      minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+      weight += alpha;
+      luma += ((data[i] * 0.2126 + data[i + 1] * 0.7152 + data[i + 2] * 0.0722) / 255) * alpha;
     }
   }
-  if (right < left || bottom < top || !metadata.width || !metadata.height) {
-    throw new Error(`Empty or unmeasurable logo: ${company.name}`);
-  }
-  const width = right - left + 1;
-  const height = bottom - top + 1;
-  const meanLuminance = luma / weight;
-  const kind = company.logoLabel ? "icon" : "wordmark";
+  if (maxX < 0) throw new Error(`${src} renders empty`);
+  // A tight viewBox leaves at most a hair of margin on every side.
+  const slackX = (info.width - (maxX - minX + 1)) / info.width;
+  const slackY = (info.height - (maxY - minY + 1)) / info.height;
+  if (slackX > 0.04 && slackY > 0.04) throw new Error(`${src} viewBox is not tight (${slackX.toFixed(2)}, ${slackY.toFixed(2)})`);
+  const mean = luma / weight;
   metrics[src] = {
-    name: company.name,
-    intrinsicWidth: metadata.width,
-    intrinsicHeight: metadata.height,
-    inkBounds: {
-      x: Math.round(left * metadata.width / info.width),
-      y: Math.round(top * metadata.height / info.height),
-      width: Math.round(width * metadata.width / info.width),
-      height: Math.round(height * metadata.height / info.height),
-    },
-    crop: {
-      left: round(left / info.width),
-      top: round(top / info.height),
-      width: round(width / info.width),
-      height: round(height / info.height),
-    },
-    inkAspect: round(width / height),
-    kind,
-    ...(kind === "icon" ? { label: company.logoLabel } : {}),
-    tone: meanLuminance > 0.7 ? "light" : meanLuminance < 0.35 ? "dark" : "mixed",
-    meanLuminance: round(meanLuminance),
-    inkCoverage: round(weight / (width * height)),
-    visibleCoverage: round(weight / (info.width * info.height)),
-    opticalBoost: opticalBoosts[company.name] ?? 1,
-    ...(stacked.has(company.name) ? { stacked: true } : {}),
-    ...(bakedBackgrounds[company.name] ? { bakedBackground: bakedBackgrounds[company.name] } : {}),
-    ...(darkHover ? { darkHover } : {}),
+    name,
+    width: round(width),
+    height: round(height),
+    aspect: round(width / height),
+    tone: mean > 0.7 ? "light" : mean < 0.35 ? "dark" : "mixed",
+    opticalBoost: opticalBoosts[name] ?? 1,
   };
 }
 
-const header = `// Generated by scripts/measure-company-logos.mjs from the portfolio sources.\n// Bounds use alpha >= ${ALPHA_THRESHOLD}/255 at up to ${SAMPLE_LIMIT}px; original assets are untouched.\n\nexport type CompanyLogoMetric = {\n  name: string;\n  intrinsicWidth: number;\n  intrinsicHeight: number;\n  /** Visible source bounds in intrinsic pixels; opaque tiles include their background. */\n  inkBounds: { x: number; y: number; width: number; height: number };\n  /** Source-space crop fractions, each between zero and one. */\n  crop: { left: number; top: number; width: number; height: number };\n  inkAspect: number;\n  kind: "icon" | "wordmark";\n  label?: string;\n  tone: "dark" | "light" | "mixed";\n  meanLuminance: number;\n  /** Alpha-weighted coverage inside the visible bounds, for optical area sizing. */\n  inkCoverage: number;\n  visibleCoverage: number;\n  opticalBoost: number;\n  stacked?: boolean;\n  /** These sources cannot be recolored using their alpha mask alone. */\n  bakedBackground?: "dark-tile" | "light-tile" | "light-checkerboard";\n  /** Reversed artwork shown on dark-mode hover in place of the source. */\n  darkHover?: string;\n};\n\nexport const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> = `;
+const header = `// Generated by scripts/measure-company-logos.mjs from the portfolio sources.\n// Every logo is a pure-vector SVG with a tight viewBox; aspect comes from that viewBox.\n\nexport type CompanyLogoMetric = {\n  name: string;\n  /** viewBox width and height. */\n  width: number;\n  height: number;\n  aspect: number;\n  /** Mean ink luminance: dark inks are reversed on dark-mode hover. */\n  tone: "dark" | "light" | "mixed";\n  opticalBoost: number;\n};\n\nexport const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> = `;
 const footer = `;\n\nexport function getCompanyLogoMetrics(source: string): CompanyLogoMetric | undefined {\n  const pathname = source.split(/[?#]/, 1)[0];\n  return Object.prototype.hasOwnProperty.call(COMPANY_LOGO_METRICS, pathname)\n    ? COMPANY_LOGO_METRICS[pathname]\n    : undefined;\n}\n`;
 await fs.writeFile(path.join(root, "src/lib/company-logo-metrics.ts"), header + JSON.stringify(metrics, null, 2) + footer);
-console.log(`Measured ${Object.keys(metrics).length} portfolio logo sources.`);
+console.log(`Measured ${Object.keys(metrics).length} logo SVGs.`);

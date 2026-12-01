@@ -7,7 +7,7 @@ test("publishes Atomarine across every authorized public surface", async ({ page
   await page.goto("/companies#atomarine");
   const companyCard = page.locator("#atomarine");
   await expect(companyCard.locator("img")).toBeVisible();
-  await expect(companyCard.getByText("Atomarine", { exact: true })).toBeVisible();
+  await expect(companyCard.locator('[data-logo-name="Atomarine"]')).toBeVisible();
   await expect(companyCard.getByRole("link", { name: "Visit Atomarine" })).toHaveAttribute("href", "https://atomarine.co/");
 
   await page.goto("/founders");

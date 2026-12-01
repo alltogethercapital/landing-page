@@ -80,8 +80,8 @@ function assertLpData() {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(investment.investmentDate)) {
       throw new Error(`Invalid investment date: ${investment.id}`);
     }
-    if (!investment.logo.startsWith("/logos/cards/")) {
-      throw new Error(`Invalid local logo path: ${investment.id}`);
+    if (!/^\/logos\/svg\/[\w-]+\.svg$/.test(investment.logo)) {
+      throw new Error(`Invalid local logo path (must be an SVG): ${investment.id}`);
     }
     if (!investmentsWithoutCompanyWebsite.has(investment.id) && !getCompanyContext(investment.company)?.website) {
       throw new Error(`Missing LP company website: ${investment.id}`);
@@ -251,8 +251,7 @@ export function getCompanyContext(name: string) {
     sectors: company?.sectors || [],
     website,
     description: company?.blurb,
-    logoLabel: company?.logoLabel,
-    cardLogo: company?.cardLogo ?? company?.logo,
+    logo: company?.logo,
   };
 }
 

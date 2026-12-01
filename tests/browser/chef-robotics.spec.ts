@@ -7,7 +7,7 @@ test("publishes Chef Robotics across every authorized public surface", async ({ 
   await page.goto("/companies#chef-robotics");
   const companyCard = page.locator("#chef-robotics");
   await expect(companyCard.locator("img")).toBeVisible();
-  await expect(companyCard.getByText("Chef Robotics", { exact: true })).toBeVisible();
+  await expect(companyCard.locator('[data-logo-name="Chef Robotics"]')).toBeVisible();
   await expect(companyCard.getByRole("link", { name: "Visit Chef Robotics" })).toHaveAttribute(
     "href",
     "https://www.chefrobotics.ai/",

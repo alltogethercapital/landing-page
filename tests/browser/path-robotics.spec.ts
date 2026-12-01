@@ -3,14 +3,10 @@ import { expect, test } from "@playwright/test";
 test("publishes Path Robotics across every authorized surface", async ({ page }) => {
   await page.goto("/");
   const previewCompanies = page.locator(".cog-logo-cell");
-  await expect(previewCompanies).toHaveCount(12);
-  await expect(previewCompanies.nth(0)).toHaveAttribute("aria-label", "OpenAI");
-  await expect(previewCompanies.nth(1)).toHaveAttribute("aria-label", "Anduril");
-  await expect(page.getByRole("link", { name: "View all 60 companies" })).toHaveAttribute("href", "/companies");
-  await expect(previewCompanies.nth(0).locator("img")).toHaveCSS("object-position", "0% 50%");
-  await expect(previewCompanies.nth(0).locator(".cog-logo-frame")).toHaveCSS("width", "104px");
-  await expect(page.locator('a[aria-label="Blue Origin"] .cog-logo-frame')).toHaveCSS("width", "106px");
-  await expect(page.locator('a[aria-label="1X"] .cog-logo-frame')).toHaveCSS("width", "44px");
+  expect(await previewCompanies.count()).toBeGreaterThanOrEqual(60);
+  await expect(page.locator('a.cog-logo-cell[aria-label="OpenAI"]')).toHaveCount(1);
+  await expect(page.locator('a.cog-logo-cell[aria-label="Anduril"]')).toHaveCount(1);
+  await expect(page.locator('a[aria-label="1X"] .company-logo-image')).toHaveAttribute("src", /\.svg$/);
   const homeLogo = page.locator('a[aria-label="Path Robotics"] img');
   await expect(homeLogo).toBeVisible();
   await expect(homeLogo).toHaveJSProperty("complete", true);

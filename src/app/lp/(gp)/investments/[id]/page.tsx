@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CompanyLogo } from "@/components/company-logo";
 import { UIIcon } from "@/components/icons";
 import { LP_COMPANY_REVIEW_AS_OF } from "@/data/lp-company-updates";
 import { getCompanyContext, getLpInvestment, getLpSnapshot } from "@/lib/lp-data";
@@ -57,8 +57,8 @@ export default async function LpInvestmentDetailPage({ params }: PageProps) {
       <Link href="/lp" className="lp-back-link"><UIIcon name="arrow-left" /> Portfolio</Link>
 
       <header className="lp-detail-hero">
-        <div className={`lp-detail-logo${investment.logoTreatment === "inverse" ? " lp-logo--inverse" : ""}`}>
-          <Image src={investment.logo} alt="" width={280} height={100} unoptimized />
+        <div className="lp-detail-logo">
+          <CompanyLogo name={investment.company} src={investment.logo} size="detail" />
         </div>
         <div className="lp-detail-heading">
           <h1 className="sr-only">{investment.company}</h1>

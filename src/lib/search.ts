@@ -21,7 +21,7 @@ function searchableText(parts: Array<string | undefined>) {
 }
 
 function companyLogo(company: Company | undefined) {
-  return company?.cardLogo ?? company?.logo ?? BRAND_SYMBOL.ink;
+  return company?.logo ?? BRAND_SYMBOL.ink;
 }
 
 export function buildSearchIndex(): SearchResult[] {

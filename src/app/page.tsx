@@ -71,7 +71,6 @@ export default function Home() {
       <CognitionSection wide className="cog-logo-section">
         <div className="cog-logo-mosaic" aria-label="Machine Spirit Capital companies">
           {PORTFOLIO.map((company) => {
-            const logo = company.cardLogo ?? company.logo;
             return (
               <a
                 key={company.name}
@@ -81,7 +80,7 @@ export default function Home() {
                 className="cog-logo-cell"
                 aria-label={company.name}
               >
-                <CompanyLogo name={company.name} src={logo} label={company.logoLabel} decorative />
+                <CompanyLogo name={company.name} src={company.logo} decorative />
               </a>
             );
           })}

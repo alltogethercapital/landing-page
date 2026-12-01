@@ -48,11 +48,11 @@ const NEW_INVESTMENT_ARTICLES: Article[] = [
     : slug === "standard-bots"
     ? "/updates/covers/standard-bots.png"
     : ["positron", "matforge", "raspire", "rendezvous-robotics", "compresr"].includes(slug)
-    ? `/logos/cards/${slug}.svg`
+    ? `/logos/svg/${slug === "positron" ? "positron-ai" : slug === "rendezvous-robotics" ? "rendezvous-robotics-ink" : slug}.svg`
     : slug === "chef-robotics"
       ? "/updates/covers/chef-robotics.jpg"
       : slug === "ultrasonium"
-      ? "/logos/cards/ultrasonium.png"
+      ? "/logos/svg/ultrasonium.svg"
       : `/updates/covers/${slug}.${slug === "molagri" || slug === "rasyn" ? "webp" : slug === "atomarine" || slug === "path-robotics" || slug === "astro-mechanica" ? "jpg" : "png"}`,
   sections: [
     { body: [`We invested in ${title}. The company is building ${excerpt}.`, `The work starts from a specific customer problem and carries new technical capability into a product people can use.`] },
