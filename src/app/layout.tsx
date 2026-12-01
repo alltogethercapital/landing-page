@@ -18,6 +18,7 @@ import "./compact.css";
 import "./transitions.css";
 import "./portfolio-grid.css";
 import "./cohesion.css";
+import "./msc-table.css";
 
 const atlasTypewriter = localFont({
   variable: "--font-atlas-typewriter",

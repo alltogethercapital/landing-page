@@ -860,7 +860,7 @@ test("financial statements tab balances and ties to the SOI", async ({ page }) =
     await expect(logo).toBeVisible();
     await expect(logo).toHaveAttribute("href", "/");
     await expect(page.getByText("Outer Rim Ventures LLC · Machine Spirit Capital")).toHaveCount(0);
-    await expect(page.locator(".lp-fin-table thead")).toHaveCount(0);
+    await expect(page.locator("#lp-panel-balance-sheet .lp-fin-table thead th")).toHaveText(["Item", "Amount"]);
     await expect(page.locator("#lp-panel-balance-sheet tbody tr").first()).toHaveText("Assets");
     await expect(page.locator("#lp-panel-balance-sheet .lp-fin-note")).toContainText(/As of Nov 20, 2026 · USD · Unaudited/);
     await expect(page.locator("#lp-panel-operations .lp-fin-note")).toContainText(/Period ended Nov 20, 2026 · USD · Unaudited/);

@@ -18,6 +18,7 @@ import {
   LP_INVESTMENTS,
 } from "@/data/lp-investments";
 import { LpScrollArea } from "@/components/lp-scroll-area";
+import { MscTableHead } from "@/components/msc-table-head";
 import {
   abbreviateLpValuation,
   formatCompactUsd,
@@ -137,6 +138,13 @@ function CompactBars({ title, rows }: { title: string; rows: LetterShare[] }) {
   return (
     <div className="lp-figure-compact">
       <h4>{title}</h4>
+      <MscTableHead
+        className="lp-figure-compact-head"
+        columns={[
+          { label: "Name" },
+          { label: "Share", align: "end" },
+        ]}
+      />
       <dl>
         {rows.map((row) => (
           <div key={row.key}>
@@ -185,6 +193,14 @@ function PortfolioAtAGlance() {
   return (
     <FigureSection id="portfolio-at-a-glance" title="Portfolio at a glance">
       <FigureHeading title="Allocation by category" />
+      <MscTableHead
+        className="lp-figure-bars-head"
+        columns={[
+          { label: "Category" },
+          { label: "Amount", align: "end" },
+          { label: "Share", align: "end" },
+        ]}
+      />
       <div className="lp-figure-bars">
         {LETTER_ALLOCATION.map((row) => (
           <BarRow
@@ -405,7 +421,7 @@ function ValuationEvidence() {
     >
       <h2 id="lp-performance-section-title" className="sr-only">Performance</h2>
       <LpScrollArea className="lp-figure-table-wrap">
-        <table className="lp-figure-table lp-figure-table--marks lp-figure-table--perf">
+        <table className="lp-figure-table lp-figure-table--marks lp-figure-table--perf msc-table">
           <thead>
             <tr>
               <th scope="col">Company</th>

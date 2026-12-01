@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
+import { MscTableHead } from "@/components/msc-table-head";
 import { formatCompactUsd, formatWholeUsd } from "@/lib/lp-format";
 
 export type LpAllocationSlice = {
@@ -113,28 +114,43 @@ export function LpAllocationDonut({ views, positionCount }: { views: LpAllocatio
           </div>
         </div>
 
-        <ol className="lp-allocation-legend">
-          {arcs.map((arc) => (
-            <li
-              key={arc.key}
-              data-active={active === arc.key ? "true" : undefined}
-              onMouseEnter={() => setActive(arc.key)}
-              onMouseLeave={() => setActive(null)}
-              onFocus={() => setActive(arc.key)}
-              onBlur={() => setActive(null)}
-              tabIndex={0}
-            >
-              <span
-                className="lp-allocation-swatch"
-                aria-hidden="true"
-                style={{ "--lp-allocation-tone": `${arc.tone}%` } as CSSProperties}
+        <div className="lp-allocation-legend-wrap">
+          {[arcs.slice(0, Math.ceil(arcs.length / 2)), arcs.slice(Math.ceil(arcs.length / 2))].filter((column) => column.length > 0).map((column, columnIndex) => (
+            <div className="lp-allocation-legend-col" key={columnIndex}>
+              <MscTableHead
+                className="lp-allocation-legend-head"
+                columns={[
+                  { label: "", className: "lp-allocation-swatch-spacer" },
+                  { label: view.key === "sector" ? "Sector" : "Company" },
+                  { label: "Amount", align: "end" },
+                  { label: "Share", align: "end" },
+                ]}
               />
-              <span className="lp-allocation-name" title={arc.label}>{arc.label}</span>
-              <span className="lp-allocation-amount" title={formatWholeUsd(arc.amount)}>{formatCompactUsd(arc.amount)}</span>
-              <span className="lp-allocation-share">{percent(arc.share)}</span>
-            </li>
+              <ol className="lp-allocation-legend" aria-label={columnIndex === 0 ? `${view.key === "sector" ? "Sector" : "Company"} allocation` : undefined}>
+                {column.map((arc) => (
+                  <li
+                    key={arc.key}
+                    data-active={active === arc.key ? "true" : undefined}
+                    onMouseEnter={() => setActive(arc.key)}
+                    onMouseLeave={() => setActive(null)}
+                    onFocus={() => setActive(arc.key)}
+                    onBlur={() => setActive(null)}
+                    tabIndex={0}
+                  >
+                    <span
+                      className="lp-allocation-swatch"
+                      aria-hidden="true"
+                      style={{ "--lp-allocation-tone": `${arc.tone}%` } as CSSProperties}
+                    />
+                    <span className="lp-allocation-name" title={arc.label}>{arc.label}</span>
+                    <span className="lp-allocation-amount" title={formatWholeUsd(arc.amount)}>{formatCompactUsd(arc.amount)}</span>
+                    <span className="lp-allocation-share">{percent(arc.share)}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
           ))}
-        </ol>
+        </div>
       </div>
     </section>
   );

@@ -43,11 +43,17 @@ function Statement({ statement }: { statement: LpStatement }) {
   const dateShort = statement.key === "balance-sheet" ? "As of Nov 20, 2026" : "Period ended Nov 20, 2026";
   return (
     <section className="lp-fin-statement" aria-label={`${statement.title}, ${LP_FIN_ENTITY}`}>
-      <table className="lp-fin-table">
+      <table className="lp-fin-table msc-table">
         <colgroup>
           <col />
           <col className="lp-fin-col-amount" />
         </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">Item</th>
+            <th scope="col" className="is-number">Amount</th>
+          </tr>
+        </thead>
         <tbody>
           {statement.rows.map((row, index) => {
             const kind = row.kind ?? "item";
