@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { LogoMark } from "@/components/cognition-layout";
+import { LpLoginShell } from "@/components/lp-login-shell";
 import { LpMagicConfirm } from "@/components/lp-magic-confirm";
 import { pageTitle } from "@/lib/page-metadata";
 
@@ -17,14 +16,8 @@ export default async function LpMagicConfirmPage({
 }) {
   const { token_hash: tokenHash, type, code } = await searchParams;
   return (
-    <main className="lp-login-page">
-      <div className="lp-login-terminal">
-        <Link href="/" className="lp-login-mark" aria-label="Machine Spirit Capital home">
-          <LogoMark />
-        </Link>
-        <h1 className="sr-only">Investor portal.</h1>
-        <LpMagicConfirm tokenHash={tokenHash} type={type} code={code} />
-      </div>
-    </main>
+    <LpLoginShell>
+      <LpMagicConfirm tokenHash={tokenHash} type={type} code={code} />
+    </LpLoginShell>
   );
 }

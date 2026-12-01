@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { flushSync } from "react-dom";
 import { UIIcon } from "@/components/icons";
 
 type LoginError = "invalid" | "rate" | "request" | "config" | "email" | "expired";
@@ -13,6 +14,23 @@ const ERROR_MESSAGES: Record<LoginError, string> = {
   email: "Enter a valid email.",
   expired: "That link has expired. Request a new one.",
 };
+
+type StartViewTransition = (callback: () => void) => { finished: Promise<void> };
+
+function withViewTransition(update: () => void) {
+  const doc = document as Document & { startViewTransition?: StartViewTransition };
+  if (typeof doc.startViewTransition !== "function" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    update();
+    return;
+  }
+  const root = document.documentElement;
+  root.dataset.navDirection = "same";
+  doc.startViewTransition(() => {
+    flushSync(update);
+  }).finished.finally(() => {
+    delete root.dataset.navDirection;
+  });
+}
 
 export function LpLoginForm({
   error,
@@ -58,8 +76,10 @@ export function LpLoginForm({
         setStatus("form");
         return;
       }
-      setStatus("sent");
-      setMessage("Check your email.");
+      withViewTransition(() => {
+        setStatus("sent");
+        setMessage("Check your email.");
+      });
     } catch {
       setMessage(ERROR_MESSAGES.request);
       setStatus("form");
@@ -94,7 +114,7 @@ export function LpLoginForm({
           aria-describedby={message ? "lp-login-error" : undefined}
         />
         <button type="submit" disabled={pending}>
-          Send link
+          Login
           <UIIcon name="arrow-right" />
         </button>
       </div>

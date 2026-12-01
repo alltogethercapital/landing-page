@@ -634,18 +634,30 @@ test("renders the login, portfolio, and detail views at every supported layout",
     const inputBox = await loginInput.boundingBox();
     expect(inputBox!.height).toBeLessThanOrEqual(32);
     expect(inputBox!.width).toBeLessThanOrEqual(282);
-    const sendLink = page.getByRole("button", { name: /Send link/ });
-    await expect(sendLink).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-    await expect(sendLink).toHaveCSS("font-size", "11px");
-    const sendBox = await sendLink.boundingBox();
+    const login = page.getByRole("button", { name: /Login/ });
+    await expect(login).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    await expect(login).toHaveCSS("font-size", "11px");
+    const sendBox = await login.boundingBox();
     expect(Math.abs(sendBox!.y + sendBox!.height / 2 - (inputBox!.y + inputBox!.height / 2))).toBeLessThanOrEqual(6);
+    const back = page.getByRole("link", { name: /back/i });
+    await expect(back).toHaveAttribute("href", "/");
+    await expect(page.locator(".cog-wordmark-tag")).toHaveText(/capital/i);
     const formBox = await page.locator(".lp-login-form").boundingBox();
+    const markBox = await page.locator(".lp-login-mark").boundingBox();
     const viewportSize = page.viewportSize()!;
     expect(formBox).not.toBeNull();
+    expect(markBox).not.toBeNull();
     expect(formBox!.x + formBox!.width / 2).toBeGreaterThan(viewportSize.width * 0.35);
     expect(formBox!.x + formBox!.width / 2).toBeLessThan(viewportSize.width * 0.65);
-    expect(formBox!.y + formBox!.height / 2).toBeGreaterThan(viewportSize.height * 0.3);
-    expect(formBox!.y + formBox!.height / 2).toBeLessThan(viewportSize.height * 0.75);
+    // Upper third: the cluster starts near 30–35vh on desktop, and stays above mid-page on mobile.
+    if (viewport.width >= 900) {
+      expect(markBox!.y).toBeGreaterThan(viewportSize.height * 0.26);
+      expect(markBox!.y).toBeLessThan(viewportSize.height * 0.38);
+      expect(formBox!.y + formBox!.height / 2).toBeLessThan(viewportSize.height * 0.55);
+    } else {
+      expect(markBox!.y).toBeGreaterThanOrEqual(70);
+      expect(formBox!.y + formBox!.height / 2).toBeLessThan(viewportSize.height * 0.5);
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
     await page.screenshot({
       path: `output/playwright/lp-portal/login-${viewport.name}.png`,

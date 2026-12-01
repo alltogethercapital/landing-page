@@ -774,6 +774,12 @@ html[data-shader-tone="dark"] .cog-strip--portfolio::before {
   object-fit: contain;
 }
 
+.cog-wordmark-lockup {
+  position: relative;
+  display: block;
+  flex: none;
+}
+
 .cog-wordmark-name {
   position: relative;
   display: block;
@@ -781,6 +787,23 @@ html[data-shader-tone="dark"] .cog-strip--portfolio::before {
   width: 160px;
   aspect-ratio: 2400 / 320;
   flex: none;
+}
+
+/* Right-aligned to the end of SPIRIT (lettering canvas has 40/2400 side pads). */
+.cog-wordmark-tag {
+  position: absolute;
+  top: 100%;
+  right: 1.67%;
+  margin-top: 3px;
+  color: var(--cog-muted);
+  font-family: var(--cog-mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  text-transform: uppercase;
+  pointer-events: none;
+  white-space: nowrap;
 }
 
 /* Every variant shares a transparent canvas; never stretch or crop lettering. */
@@ -916,6 +939,11 @@ html[data-site-theme="dark"] .cog-wordmark-name {
     width: 142px;
   }
 
+  .cog-wordmark-tag {
+    margin-top: 2px;
+    font-size: 9px;
+  }
+
   .cog-logo-lab-controls {
     right: 12px;
     bottom: 128px;
@@ -1045,29 +1073,29 @@ html[data-site-theme="dark"] .cog-wordmark-name {
 }
 
 /* Scrolled: the lettering wipes away toward the symbol, which holds its place. */
-.cog-desktop-nav .cog-wordmark-name {
-  clip-path: inset(0 0 0 0);
+.cog-desktop-nav .cog-wordmark-lockup {
+  clip-path: inset(0 0 -16px 0);
   transition:
     clip-path 420ms cubic-bezier(0.22, 1, 0.36, 1),
     opacity 300ms ease,
     transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.cog-desktop-nav.is-condensed .cog-wordmark-name {
-  clip-path: inset(0 100% 0 0);
+.cog-desktop-nav.is-condensed .cog-wordmark-lockup {
+  clip-path: inset(0 100% -16px 0);
   opacity: 0;
   transform: translateX(-6px);
   transition-duration: 320ms, 220ms, 320ms;
 }
 
-.cog-desktop-nav.is-condensed .cog-nav-logo:is(:hover, :focus-visible) .cog-wordmark-name {
-  clip-path: inset(0 0 0 0);
+.cog-desktop-nav.is-condensed .cog-nav-logo:is(:hover, :focus-visible) .cog-wordmark-lockup {
+  clip-path: inset(0 0 -16px 0);
   opacity: 1;
   transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cog-desktop-nav .cog-wordmark-name {
+  .cog-desktop-nav .cog-wordmark-lockup {
     transition: opacity 160ms ease;
   }
 }
@@ -2539,14 +2567,42 @@ html[data-site-theme="dark"] .cog-wordmark-name {
   min-height: 100svh;
 }
 
+.lp-login-back {
+  position: fixed;
+  top: 42px;
+  left: var(--site-control-inset);
+  z-index: 60;
+  display: inline-flex;
+  height: var(--site-control-size);
+  align-items: center;
+  color: var(--cog-muted);
+  font-family: var(--cog-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.lp-login-back:hover,
+.lp-login-back:focus-visible {
+  color: var(--cog-ink);
+}
+
+.lp-login-back:focus-visible {
+  outline: 1px solid var(--cog-ink);
+  outline-offset: 4px;
+}
+
 .lp-login-terminal {
   box-sizing: border-box;
   display: flex;
   min-height: 100svh;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 48px 24px 80px;
+  justify-content: flex-start;
+  padding: max(112px, 32vh) 24px 80px;
 }
 
 .lp-login-mark {
@@ -3520,7 +3576,8 @@ html[data-site-theme="light"] .lp-logo--inverse img {
 }
 
 @media (max-width: 899px) {
-  .lp-login-terminal { padding: 32px 20px 72px; }
+  .lp-login-back { top: 7px; left: 16px; }
+  .lp-login-terminal { padding: max(88px, 24vh) 20px 72px; }
   .lp-login-mark { margin-bottom: 32px; }
   .lp-summary-grid > div { padding-block: 14px; }
   .lp-summary-grid dd { font-size: 24px; }

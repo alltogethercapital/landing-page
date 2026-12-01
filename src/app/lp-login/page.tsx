@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { redirect } from "next/navigation";
-import { LogoMark } from "@/components/cognition-layout";
 import { LpLoginForm } from "@/components/lp-login-form";
+import { LpLoginShell } from "@/components/lp-login-shell";
 import { hasValidLpSession } from "@/lib/lp-auth";
 import { pageTitle } from "@/lib/page-metadata";
 
@@ -21,14 +20,8 @@ export default async function LpLoginPage({
   if (await hasValidLpSession()) redirect("/lp");
 
   return (
-    <main className="lp-login-page">
-      <div className="lp-login-terminal">
-        <Link href="/" className="lp-login-mark" aria-label="Machine Spirit Capital home">
-          <LogoMark />
-        </Link>
-        <h1 className="sr-only">Investor portal.</h1>
-        <LpLoginForm error={error} sent={sent === "1"} />
-      </div>
-    </main>
+    <LpLoginShell>
+      <LpLoginForm error={error} sent={sent === "1"} />
+    </LpLoginShell>
   );
 }

@@ -10,7 +10,8 @@
 }
 
 .cog-nav-logo,
-.lp-portal-nav-logo { view-transition-name: site-logo; }
+.lp-portal-nav-logo,
+.lp-login-mark { view-transition-name: site-logo; }
 
 .cog-desktop-nav,
 .lp-portal-nav { view-transition-name: site-nav; }
@@ -67,4 +68,49 @@ html[data-nav-direction="same"]::view-transition-new(site-nav) {
   ::view-transition-new(*) {
     animation: none !important;
   }
+}
+
+/* Login: the wordmark morphs with the site logo. The field staggers in on
+   the same 180ms ease-out used for every other page, including first paint
+   and the email → "Check your email" swap (same view-transition name). */
+.lp-login-form,
+.lp-login-status { view-transition-name: lp-login-form; }
+
+::view-transition-new(lp-login-form) {
+  animation: page-in-forward var(--page-transition-duration) var(--page-transition-ease) both;
+  animation-delay: 40ms;
+}
+
+html[data-nav-direction="back"]::view-transition-new(lp-login-form) {
+  animation-name: page-in-back;
+}
+
+html[data-nav-direction="same"]::view-transition-new(lp-login-form) {
+  animation-name: page-in-same;
+  animation-delay: 0ms;
+}
+
+::view-transition-old(lp-login-form) {
+  animation: page-out 110ms ease-out both;
+}
+
+.lp-login-mark,
+.lp-login-form,
+.lp-login-status {
+  animation: page-in-forward var(--page-transition-duration) var(--page-transition-ease) both;
+}
+
+.lp-login-form,
+.lp-login-status { animation-delay: 40ms; }
+
+html:active-view-transition .lp-login-mark,
+html:active-view-transition .lp-login-form,
+html:active-view-transition .lp-login-status {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-login-mark,
+  .lp-login-form,
+  .lp-login-status { animation: none; }
 }
