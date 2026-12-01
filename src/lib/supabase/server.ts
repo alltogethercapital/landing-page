@@ -3,6 +3,7 @@ import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { supabaseConfig } from "@/lib/supabase/config";
+import { supabaseCookieOptions } from "@/lib/supabase/cookies";
 
 // Publishable key + the investor's own session only: every read goes through RLS.
 export async function createInvestorClient() {
@@ -10,6 +11,7 @@ export async function createInvestorClient() {
   if (!config) return null;
   const cookieStore = await cookies();
   return createServerClient(config.url, config.key, {
+    cookieOptions: supabaseCookieOptions,
     cookies: {
       getAll: () => cookieStore.getAll(),
       setAll: (items) => {

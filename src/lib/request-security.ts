@@ -30,7 +30,12 @@ export function isSameOriginRequest(request: NextRequest) {
       isLoopback(requestHostname);
 
     if ((!hostnameMatches && !localAliasMatches) || originPort !== normalizedRequestPort) return false;
-    return process.env.NODE_ENV !== "production" || originUrl.protocol === "https:";
+    // Vercel production still requires https. Local `next start` is NODE_ENV=production over http.
+    return (
+      process.env.NODE_ENV !== "production"
+      || originUrl.protocol === "https:"
+      || (!process.env.VERCEL_ENV && isLoopback(originUrl.hostname.toLowerCase()))
+    );
   } catch {
     return false;
   }

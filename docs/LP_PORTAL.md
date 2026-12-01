@@ -2,12 +2,12 @@
 
 ## Current staging boundary
 
-- `/lp-login` accepts a server-side staging password.
-- A successful login creates a signed, eight-hour, HTTP-only, same-site session cookie.
+- `/lp-login` accepts an email address and sends a one-time magic link.
+- Links are issued only for allowlisted LP emails and exact `@machinespirit.com` addresses; the form always answers "Check your email."
 - `/lp` is denied optimistically by the Next proxy and authoritatively by the server layout.
 - Portal responses are private, `no-store`, and `noindex`.
 - Google Drive file and spreadsheet IDs remain server-only and are removed from the DTO passed to client-facing views.
-- Login attempts are rate-limited per forwarded IP in staging.
+- Link requests are rate-limited per forwarded IP and per email.
 
 The portfolio renders a manually published snapshot of the private Google Drive Schedule of Investments. As of October 24, 2026 it includes 59 recorded positions across 57 unique issuers/vehicles. Two positions each belong to 1X and Blue Origin. H256 is one vehicle with a known Anduril slice; it is not counted again as a separate funded company position.
 
@@ -42,4 +42,4 @@ The current Codex Google Drive connector is an operator session and must not be 
 
 ## Production authentication requirements
 
-Before exposing LP-specific statements or documents, replace the shared staging password with invite-only individual accounts, MFA or passkeys, organization and vehicle membership, short-lived signed document URLs, durable rate limiting, append-only access logs, and administrator-backed capital-account entitlements.
+LP-specific figures are shown only after an allowlisted email-link session. Further production hardening still includes short-lived signed document URLs, durable rate limiting, append-only access logs, and administrator-backed entitlements.

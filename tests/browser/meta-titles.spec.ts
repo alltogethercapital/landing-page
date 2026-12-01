@@ -1,11 +1,11 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
+import { signInToFund } from "./helpers/lp-session";
 import { LP_INVESTOR_UPDATES } from "../../src/data/lp-investor-updates";
 import { ARTICLES } from "../../src/lib/articles";
 import { LEGAL_DOCS } from "../../src/lib/legal";
 
-const password = process.env.LP_TEST_PASSWORD || "StagingPortalPassphrase-2026";
 const suffix = " | Machine Spirit Cap";
 
 test("uses the page name and Machine Spirit Cap suffix on every page", async ({ page }) => {
@@ -34,8 +34,8 @@ test("uses the page name and Machine Spirit Cap suffix on every page", async ({ 
 
   await page.goto("/lp-login");
   await expect(page).toHaveTitle(`LP Login${suffix}`);
-  await page.getByLabel("Access password").fill(password);
-  await page.getByRole("button", { name: /Sign in/ }).click();
+  await signInToFund(page);
+  await page.goto("/lp");
   await expect(page).toHaveURL(/\/lp$/);
   await expect(page).toHaveTitle(`Portfolio${suffix}`);
   await page.waitForLoadState("networkidle");

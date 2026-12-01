@@ -2,6 +2,7 @@ import "server-only";
 
 import { cache } from "react";
 import { redirect } from "next/navigation";
+import { isMachineSpiritEmail } from "@/lib/lp-email";
 import { createInvestorClient } from "@/lib/supabase/server";
 
 export type InvestorContribution = {
@@ -20,7 +21,10 @@ export type InvestorPosition = {
 };
 
 export type InvestorViewer = {
+  email: string;
   isAdmin: boolean;
+  /** Exact @machinespirit.com address. Staff see Fund only unless they are also an LP or admin. */
+  isStaff: boolean;
   /** Admins only: every LP for the view-as switcher. */
   lps: { id: string; name: string }[];
 };
@@ -32,11 +36,13 @@ export const getInvestorViewer = cache(async (): Promise<InvestorViewer | null> 
   const supabase = await createInvestorClient();
   if (!supabase) return null;
   const { data: auth } = await supabase.auth.getUser();
-  if (!auth.user) return null;
+  const email = auth.user?.email?.trim() ?? "";
+  if (!email) return null;
+  const isStaff = isMachineSpiritEmail(email);
   const { data: isAdmin } = await supabase.rpc("am_i_admin");
-  if (isAdmin !== true) return { isAdmin: false, lps: [] };
+  if (isAdmin !== true) return { email, isAdmin: false, isStaff, lps: [] };
   const { data: lps } = await supabase.rpc("admin_lp_list");
-  return { isAdmin: true, lps: (lps ?? []) as { id: string; name: string }[] };
+  return { email, isAdmin: true, isStaff, lps: (lps ?? []) as { id: string; name: string }[] };
 });
 
 /**
@@ -76,12 +82,12 @@ export const getInvestorPosition = cache(async (viewAs?: string): Promise<Invest
 
 export const requireInvestorViewer = cache(async () => {
   const viewer = await getInvestorViewer();
-  if (!viewer) redirect("/lp-login?method=email");
+  if (!viewer) redirect("/lp-login");
   return viewer;
 });
 
 export const requireInvestorPosition = cache(async (viewAs?: string) => {
   const position = await getInvestorPosition(viewAs);
-  if (!position) redirect("/lp-login?method=email");
+  if (!position) redirect("/lp-login");
   return position;
 });

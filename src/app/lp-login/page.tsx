@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
-import { CognitionPage, CognitionSection } from "@/components/cognition-layout";
+import { LogoMark } from "@/components/cognition-layout";
 import { LpLoginForm } from "@/components/lp-login-form";
-import { SiteNav } from "@/components/site-nav";
 import { hasValidLpSession } from "@/lib/lp-auth";
-import { getInvestorViewer } from "@/lib/lp-investor";
 import { pageTitle } from "@/lib/page-metadata";
 
 export const metadata: Metadata = {
@@ -18,20 +17,18 @@ export default async function LpLoginPage({
 }: {
   searchParams: Promise<{ error?: string; method?: string; sent?: string }>;
 }) {
-  const { error, method, sent } = await searchParams;
-  const isEmail = method === "email";
-  if (isEmail ? (await getInvestorViewer()) && (await hasValidLpSession()) : await hasValidLpSession()) redirect("/lp");
+  const { error, sent } = await searchParams;
+  if (await hasValidLpSession()) redirect("/lp");
 
   return (
-    <CognitionPage className="lp-login-page">
-      <SiteNav />
-      <CognitionSection
-        title="Investor portal."
-        hideTitle
-        className="lp-login-section"
-      >
-        <LpLoginForm error={error} method={isEmail ? "email" : "password"} sent={sent === "1"} />
-      </CognitionSection>
-    </CognitionPage>
+    <main className="lp-login-page">
+      <div className="lp-login-terminal">
+        <Link href="/" className="lp-login-mark" aria-label="Machine Spirit Capital home">
+          <LogoMark />
+        </Link>
+        <h1 className="sr-only">Investor portal.</h1>
+        <LpLoginForm error={error} sent={sent === "1"} />
+      </div>
+    </main>
   );
 }

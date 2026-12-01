@@ -1,45 +1,32 @@
 import "server-only";
 
-import { createHash, timingSafeEqual } from "node:crypto";
 import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
-export {
-  LP_SESSION_COOKIE,
-  createLpSessionToken,
-  lpSessionCookieOptions,
-  verifyLpSessionToken,
-} from "@/lib/lp-session-token";
-import { LP_SESSION_COOKIE, verifyLpSessionToken } from "@/lib/lp-session-token";
+export { LP_SESSION_COOKIE, lpSessionCookieOptions } from "@/lib/lp-session-token";
+import { LP_SESSION_COOKIE, lpSessionCookieOptions } from "@/lib/lp-session-token";
+import { e2eAuthEnabled, hasE2eSession, LP_E2E_COOKIE, e2eSessionCookieOptions } from "@/lib/lp-e2e";
 import { getInvestorPosition, getInvestorViewer } from "@/lib/lp-investor";
 
-function constantTimeEqual(left: string, right: string) {
-  const leftHash = createHash("sha256").update(left).digest();
-  const rightHash = createHash("sha256").update(right).digest();
-  return timingSafeEqual(leftHash, rightHash);
-}
-
-export function verifyPortalPassword(candidate: string) {
-  const configuredPassword = process.env.LP_PORTAL_PASSWORD;
-  if (!configuredPassword || candidate.length === 0 || candidate.length > 256) return false;
-  return constantTimeEqual(candidate, configuredPassword);
-}
-
-/** Shared-password session (fund view only). */
-export const hasPasswordSession = cache(async () => {
-  const cookieStore = await cookies();
-  return verifyLpSessionToken(cookieStore.get(LP_SESSION_COOKIE)?.value);
-});
-
-/** Portal access: the shared password, or an email-link session that maps to an LP or admin. */
+/** Portal access: a signed-in allowlisted email (LP, admin, or @machinespirit.com). */
 export const hasValidLpSession = cache(async () => {
-  if (await hasPasswordSession()) return true;
+  if (e2eAuthEnabled() && (await hasE2eSession())) return true;
   const viewer = await getInvestorViewer();
   if (!viewer) return false;
-  return viewer.isAdmin || (await getInvestorPosition()) !== null;
+  if (viewer.isAdmin || viewer.isStaff) return true;
+  return (await getInvestorPosition()) !== null;
 });
 
 export const requireLpSession = cache(async () => {
   if (!(await hasValidLpSession())) redirect("/lp-login");
 });
+
+/** Clears leftover shared-password cookies and any local e2e session. */
+export async function clearLegacyLpCookies() {
+  const jar = await cookies();
+  jar.set(LP_SESSION_COOKIE, "", { ...lpSessionCookieOptions, maxAge: 0 });
+  if (e2eAuthEnabled()) {
+    jar.set(LP_E2E_COOKIE, "", { ...e2eSessionCookieOptions, maxAge: 0 });
+  }
+}

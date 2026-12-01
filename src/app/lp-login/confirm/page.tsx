@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { CognitionPage, CognitionSection } from "@/components/cognition-layout";
+import Link from "next/link";
+import { LogoMark } from "@/components/cognition-layout";
 import { LpMagicConfirm } from "@/components/lp-magic-confirm";
-import { SiteNav } from "@/components/site-nav";
 import { pageTitle } from "@/lib/page-metadata";
 
 export const metadata: Metadata = {
@@ -17,11 +17,14 @@ export default async function LpMagicConfirmPage({
 }) {
   const { token_hash: tokenHash, type, code } = await searchParams;
   return (
-    <CognitionPage className="lp-login-page">
-      <SiteNav />
-      <CognitionSection title="Investor portal." hideTitle className="lp-login-section">
+    <main className="lp-login-page">
+      <div className="lp-login-terminal">
+        <Link href="/" className="lp-login-mark" aria-label="Machine Spirit Capital home">
+          <LogoMark />
+        </Link>
+        <h1 className="sr-only">Investor portal.</h1>
         <LpMagicConfirm tokenHash={tokenHash} type={type} code={code} />
-      </CognitionSection>
-    </CognitionPage>
+      </div>
+    </main>
   );
 }

@@ -11,18 +11,18 @@ function to(destination: string) {
 
 // POST-only so mail scanners that prefetch the link cannot burn the token.
 export async function POST(request: NextRequest) {
-  if (!isSameOriginRequest(request)) return to("/lp-login?method=email&error=request");
+  if (!isSameOriginRequest(request)) return to("/lp-login?error=request");
   const supabase = await createInvestorClient();
-  if (!supabase) return to("/lp-login?method=email&error=config");
+  if (!supabase) return to("/lp-login?error=config");
   const body = await request.formData().catch(() => null);
   const code = String(body?.get("code") ?? "");
   if (code) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
-    return to(error ? "/lp-login?method=email&error=expired" : "/lp");
+    return to(error ? "/lp-login?error=expired" : "/lp");
   }
   const tokenHash = String(body?.get("token_hash") ?? "");
   const type = String(body?.get("type") ?? "magiclink") as EmailOtpType;
-  if (!tokenHash || !TYPES.has(type)) return to("/lp-login?method=email&error=expired");
+  if (!tokenHash || !TYPES.has(type)) return to("/lp-login?error=expired");
   const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type });
-  return to(error ? "/lp-login?method=email&error=expired" : "/lp");
+  return to(error ? "/lp-login?error=expired" : "/lp");
 }

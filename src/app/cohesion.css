@@ -1,13 +1,14 @@
 /* Cohesion pass: inputs and buttons share the nav's type scale and hairlines.
    Loaded last so it settles older per-page sizes. */
 
-/* LP sign-in: a slim hairline field and a plain "Sign in →" link-style button
-   on the same baseline, matching the 17px nav links. */
-html .lp-login-form { width: auto; }
-html .lp-login-form > label {
-  margin-bottom: 4px;
-  font-size: 11px;
-  letter-spacing: 0.08em;
+/* LP terminal sign-in: monospace prompt, hairline field, and a plain "Send link →". */
+html .lp-login-prompt,
+html .lp-login-input-row button,
+html .lp-login-error,
+html .lp-login-status {
+  font-family: var(--cog-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 html .lp-login-input-row {
   display: flex;
@@ -17,7 +18,7 @@ html .lp-login-input-row {
   background: transparent;
 }
 html .lp-login-input-row input {
-  width: 280px;
+  width: 240px;
   height: 30px;
   padding: 0 2px;
   /* Site rule: no borders. The hairline is an inset shadow, like LP rows. */
@@ -25,62 +26,23 @@ html .lp-login-input-row input {
   border-radius: 0;
   background: transparent;
   box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--cog-ink) 38%, transparent);
+  font-family: var(--cog-mono);
   font-size: 14px;
-  letter-spacing: 0.14em;
-  transition: box-shadow 150ms ease;
+  letter-spacing: 0.04em;
+  caret-color: var(--lp-ink);
 }
-html .lp-login-input-row input:focus,
-html .lp-login-input-row input:focus-visible {
-  outline: 0;
-  box-shadow: inset 0 -1px 0 var(--lp-ink);
-}
-html .lp-login-input-row.has-error input { box-shadow: inset 0 -1px 0 var(--lp-ink); }
 html .lp-login-input-row button {
-  display: inline-flex;
   height: auto;
-  align-items: center;
-  gap: 6px;
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--lp-muted);
-  font-family: var(--cog-nav);
-  font-size: 17px;
-  line-height: 1.3;
-  cursor: pointer;
-  transition: color 160ms ease;
+  font-size: 11px;
 }
-html .lp-login-input-row button .morphicon { width: 16px; height: 16px; }
-html .lp-login-input-row button:hover:not(:disabled),
-html .lp-login-input-row button:focus-visible {
-  color: var(--lp-ink);
-  text-decoration: none;
-}
-html .lp-login-input-row button:focus-visible { outline: 1px solid var(--cog-ink); outline-offset: 4px; }
-html .lp-login-error { min-height: 0; margin-top: 8px; font-size: 12px; }
+html .lp-login-error,
+html .lp-login-status { min-height: 0; font-size: 12px; letter-spacing: 0.08em; }
 
 @media (max-width: 599px) {
   html .lp-login-input-row { gap: 14px; }
-  html .lp-login-input-row input { width: min(240px, 62vw); height: 30px; padding: 0 2px; }
-  html .lp-login-input-row button { height: auto; border: 0; font-size: 16px; }
+  html .lp-login-input-row input { width: min(240px, 58vw); height: 30px; padding: 0 2px; }
+  html .lp-login-input-row button { height: auto; border: 0; font-size: 11px; }
 }
-
-/* LP sign-in method switch: two labels in the field-label type; the active one is ink. */
-html .lp-login-methods {
-  display: flex;
-  gap: 14px;
-  margin-bottom: 4px;
-}
-html .lp-login-methods :is(label, a) {
-  color: var(--lp-muted);
-  font-family: var(--cog-support);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-decoration: none;
-  transition: color 160ms ease;
-}
-html .lp-login-methods label { color: var(--lp-ink); }
-html .lp-login-methods a:hover,
-html .lp-login-methods a:focus-visible { color: var(--lp-ink); }
-html .lp-login-input-row input[type="email"] { letter-spacing: 0.04em; }

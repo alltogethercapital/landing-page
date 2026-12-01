@@ -1,10 +1,12 @@
-import Link from "next/link";
+"use client";
+
+import { useState, type FormEvent } from "react";
 import { UIIcon } from "@/components/icons";
 
 type LoginError = "invalid" | "rate" | "request" | "config" | "email" | "expired";
 
 const ERROR_MESSAGES: Record<LoginError, string> = {
-  invalid: "That access password is not valid.",
+  invalid: "That link has expired. Request a new one.",
   rate: "Too many attempts. Try again later.",
   request: "We could not process that request. Please try again.",
   config: "Investor access is not configured yet.",
@@ -12,81 +14,92 @@ const ERROR_MESSAGES: Record<LoginError, string> = {
   expired: "That link has expired. Request a new one.",
 };
 
-export type LpLoginMethod = "password" | "email";
-
-function LoginMethods({ method }: { method: LpLoginMethod }) {
-  const id = method === "email" ? "lp-email" : "lp-password";
-  return (
-    <div className="lp-login-methods">
-      {method === "password" ? (
-        <>
-          <label htmlFor={id}>Access password</label>
-          <Link href="/lp-login?method=email" replace>Email link</Link>
-        </>
-      ) : (
-        <>
-          <label htmlFor={id}>Email link</label>
-          <Link href="/lp-login" replace>Access password</Link>
-        </>
-      )}
-    </div>
-  );
-}
-
 export function LpLoginForm({
   error,
-  method = "password",
   sent = false,
 }: {
   error?: string;
-  method?: LpLoginMethod;
   sent?: boolean;
 }) {
-  const message = error && Object.hasOwn(ERROR_MESSAGES, error)
+  const initialMessage = error && Object.hasOwn(ERROR_MESSAGES, error)
     ? ERROR_MESSAGES[error as LoginError]
-    : sent && method === "email"
+    : sent
       ? "Check your email."
       : "";
-  const isError = Boolean(message) && !sent;
-  const isEmail = method === "email";
+  const [status, setStatus] = useState<"form" | "sent">(sent && !error ? "sent" : "form");
+  const [message, setMessage] = useState(initialMessage);
+  const [pending, setPending] = useState(false);
+  const isError = Boolean(message) && status !== "sent";
+
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const email = String(new FormData(form).get("email") ?? "").trim();
+    if (!email) {
+      setMessage(ERROR_MESSAGES.email);
+      return;
+    }
+    setPending(true);
+    setMessage("");
+    try {
+      const response = await fetch("/api/lp/magic", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      const body = (await response.json().catch(() => null)) as { error?: string; ok?: boolean } | null;
+      if (body?.error && Object.hasOwn(ERROR_MESSAGES, body.error)) {
+        setMessage(ERROR_MESSAGES[body.error as LoginError]);
+        setStatus("form");
+        return;
+      }
+      if (!response.ok) {
+        setMessage(ERROR_MESSAGES.request);
+        setStatus("form");
+        return;
+      }
+      setStatus("sent");
+      setMessage("Check your email.");
+    } catch {
+      setMessage(ERROR_MESSAGES.request);
+      setStatus("form");
+    } finally {
+      setPending(false);
+    }
+  }
+
+  if (status === "sent") {
+    return (
+      <p id="lp-login-error" className="lp-login-status" role="status">
+        Check your email.
+      </p>
+    );
+  }
 
   return (
-    <form className="lp-login-form" action={isEmail ? "/api/lp/magic" : "/api/lp/session"} method="post">
-      <LoginMethods method={method} />
+    <form className="lp-login-form" action="/api/lp/magic" method="post" onSubmit={onSubmit}>
+      <label htmlFor="lp-email" className="lp-login-prompt">Email</label>
       <div className={`lp-login-input-row${isError ? " has-error" : ""}`}>
-        {isEmail ? (
-          <input
-            id="lp-email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            inputMode="email"
-            autoFocus
-            required
-            maxLength={320}
-            aria-invalid={isError}
-            aria-describedby={message ? "lp-login-error" : undefined}
-          />
-        ) : (
-          <input
-            id="lp-password"
-            name="password"
-            type="password"
-            autoComplete="current-password"
-            autoFocus
-            required
-            maxLength={256}
-            aria-invalid={isError}
-            aria-describedby={message ? "lp-login-error" : undefined}
-          />
-        )}
-        <button type="submit">
-          {isEmail ? "Send link" : "Sign in"}
+        <input
+          id="lp-email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          inputMode="email"
+          autoFocus
+          required
+          maxLength={320}
+          spellCheck={false}
+          aria-invalid={isError}
+          aria-describedby={message ? "lp-login-error" : undefined}
+        />
+        <button type="submit" disabled={pending}>
+          Send link
           <UIIcon name="arrow-right" />
         </button>
       </div>
       {message ? (
-        <p id="lp-login-error" className="lp-login-error" role={isError ? "alert" : "status"}>
+        <p id="lp-login-error" className="lp-login-error" role="alert">
           {message}
         </p>
       ) : null}

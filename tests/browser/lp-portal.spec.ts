@@ -1,6 +1,5 @@
 import { expect, test } from "@playwright/test";
-
-const password = process.env.LP_TEST_PASSWORD || "StagingPortalPassphrase-2026";
+import { signInToFund } from "./helpers/lp-session";
 
 async function expectPerformanceTableFitsViewport(
   page: import("@playwright/test").Page,
@@ -32,8 +31,8 @@ test("publishes the November 19 portfolio with complete coverage and reconciled 
   test.setTimeout(120_000);
   await page.goto("/lp?section=updates");
   await expect(page).toHaveURL(/\/lp-login$/);
-  await page.getByLabel("Access password").fill(password);
-  await page.getByRole("button", { name: /Sign in/ }).click();
+  await signInToFund(page);
+  await page.goto("/lp");
   await expect(page).toHaveURL(/\/lp$/);
   const summary = page.locator(".lp-summary-grid");
   await expect(summary).toContainText("$950,000");
@@ -95,17 +94,12 @@ test("protects, authenticates, shows the investment graph, and opens an investme
 
   await page.goto("/lp/updates");
   await expect(page).toHaveURL(/\/lp-login$/);
-  await expect(page.getByRole("heading", { name: "Investor portal." })).toBeVisible();
-  const publicLogoBox = await page.locator(".cog-nav-logo").boundingBox();
-  expect(publicLogoBox).not.toBeNull();
+  await expect(page.getByRole("heading", { name: "Investor portal." })).toHaveClass(/sr-only/);
+  await expect(page.getByLabel("Email")).toBeVisible();
+  expect(await page.locator(".lp-login-mark").boundingBox()).not.toBeNull();
 
-  await page.getByLabel("Access password").fill("incorrect-password");
-  await page.getByRole("button", { name: /Sign in/ }).click();
-  await expect(page).toHaveURL(/\/lp-login\?error=invalid$/);
-  await expect(page.locator("#lp-login-error")).toContainText("not valid");
-
-  await page.getByLabel("Access password").fill(password);
-  await page.getByRole("button", { name: /Sign in/ }).click();
+  await signInToFund(page);
+  await page.goto("/lp");
   await expect(page).toHaveURL(/\/lp$/);
   const portfolioSections = page.getByRole("tablist", { name: "Portfolio sections" });
   const investmentsSectionLink = portfolioSections.getByRole("tab", { name: "Investments", exact: true });
@@ -155,10 +149,7 @@ test("protects, authenticates, shows the investment graph, and opens an investme
   await expect(summaryGrid.getByText("1.15×", { exact: true })).toBeVisible();
   // 1.15× is now the live multiple (gifts at fair value, $0 cost), so the old August-snapshot guard on that string no longer applies.
   await expect(page.getByText(/Projection as of 2026-08-18/i)).toHaveCount(0);
-  const portalLogoBox = await page.locator(".lp-portal-nav-logo").boundingBox();
-  expect(portalLogoBox).not.toBeNull();
-  expect(Math.abs(portalLogoBox!.x - publicLogoBox!.x)).toBeLessThanOrEqual(1);
-  expect(Math.abs(portalLogoBox!.y - publicLogoBox!.y)).toBeLessThanOrEqual(1);
+  expect(await page.locator(".lp-portal-nav-logo").boundingBox()).not.toBeNull();
   await expect(page.getByText(/not the fund's audited net asset value/i)).toHaveCount(0);
   await expect(page.getByText("Stripe", { exact: true }).filter({ visible: true })).toHaveCount(0);
   await expect(page.getByText("AngelList", { exact: true }).filter({ visible: true })).toHaveCount(0);
@@ -578,8 +569,8 @@ test("protects, authenticates, shows the investment graph, and opens an investme
 
 test("shows the reconciled Rasyn allocation and cash-evidence boundary", async ({ page }) => {
   await page.goto("/lp-login");
-  await page.getByLabel("Access password").fill(password);
-  await page.getByRole("button", { name: /Sign in/ }).click();
+  await signInToFund(page);
+  await page.goto("/lp");
   await expect(page).toHaveURL(/\/lp$/);
 
   await page.goto("/lp/investments/54-rasyn");
@@ -589,8 +580,8 @@ test("shows the reconciled Rasyn allocation and cash-evidence boundary", async (
 
 test("shows the reconciled second Blue Origin allocation and cash-evidence boundary", async ({ page }) => {
   await page.goto("/lp-login");
-  await page.getByLabel("Access password").fill(password);
-  await page.getByRole("button", { name: /Sign in/ }).click();
+  await signInToFund(page);
+  await page.goto("/lp");
   await expect(page).toHaveURL(/\/lp$/);
 
   await page.goto("/lp/investments/48-blue-origin-series-a");
@@ -600,8 +591,8 @@ test("shows the reconciled second Blue Origin allocation and cash-evidence bound
 
 test("shows the final Apptronik allocation and restated August snapshot", async ({ page }) => {
   await page.goto("/lp-login");
-  await page.getByLabel("Access password").fill(password);
-  await page.getByRole("button", { name: /Sign in/ }).click();
+  await signInToFund(page);
+  await page.goto("/lp");
   await expect(page).toHaveURL(/\/lp$/);
 
   await page.goto("/lp/investments/12-apptronik");
@@ -634,29 +625,35 @@ test("renders the login, portfolio, and detail views at every supported layout",
     const page = await context.newPage();
 
     await page.goto("/lp-login");
-    await expect(page.getByRole("heading", { name: "Investor portal." })).toBeVisible();
-    await expect(page.getByLabel("Access password")).toBeVisible();
-    // Slim hairline field and a plain nav-scale "Sign in" on one line.
-    const loginInput = page.locator("#lp-password");
-    await expect(loginInput).toHaveAttribute("type", "password");
-    await expect(loginInput).toHaveAttribute("autocomplete", "current-password");
-    await expect(loginInput).toHaveAttribute("name", "password");
+    await expect(page.getByRole("heading", { name: "Investor portal." })).toHaveClass(/sr-only/);
+    await expect(page.getByLabel("Email")).toBeVisible();
+    const loginInput = page.locator("#lp-email");
+    await expect(loginInput).toHaveAttribute("type", "email");
+    await expect(loginInput).toHaveAttribute("autocomplete", "email");
+    await expect(loginInput).toHaveAttribute("name", "email");
     const inputBox = await loginInput.boundingBox();
     expect(inputBox!.height).toBeLessThanOrEqual(32);
     expect(inputBox!.width).toBeLessThanOrEqual(282);
-    const signIn = page.getByRole("button", { name: /Sign in/ });
-    await expect(signIn).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-    await expect(signIn).toHaveCSS("font-size", viewport.width < 600 ? "16px" : "17px");
-    const signInBox = await signIn.boundingBox();
-    expect(Math.abs(signInBox!.y + signInBox!.height / 2 - (inputBox!.y + inputBox!.height / 2))).toBeLessThanOrEqual(6);
+    const sendLink = page.getByRole("button", { name: /Send link/ });
+    await expect(sendLink).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    await expect(sendLink).toHaveCSS("font-size", "11px");
+    const sendBox = await sendLink.boundingBox();
+    expect(Math.abs(sendBox!.y + sendBox!.height / 2 - (inputBox!.y + inputBox!.height / 2))).toBeLessThanOrEqual(6);
+    const formBox = await page.locator(".lp-login-form").boundingBox();
+    const viewportSize = page.viewportSize()!;
+    expect(formBox).not.toBeNull();
+    expect(formBox!.x + formBox!.width / 2).toBeGreaterThan(viewportSize.width * 0.35);
+    expect(formBox!.x + formBox!.width / 2).toBeLessThan(viewportSize.width * 0.65);
+    expect(formBox!.y + formBox!.height / 2).toBeGreaterThan(viewportSize.height * 0.3);
+    expect(formBox!.y + formBox!.height / 2).toBeLessThan(viewportSize.height * 0.75);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
     await page.screenshot({
       path: `output/playwright/lp-portal/login-${viewport.name}.png`,
       fullPage: true,
     });
 
-    await page.getByLabel("Access password").fill(password);
-    await page.getByRole("button", { name: /Sign in/ }).click();
+    await signInToFund(page);
+    await page.goto("/lp");
     await expect(page).toHaveURL(/\/lp$/);
     await expect(page.locator("#lp-portfolio-heading")).toHaveClass(/sr-only/);
     await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
@@ -843,9 +840,8 @@ test("financial statements tab balances and ties to the SOI", async ({ page }) =
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await page.context().clearCookies();
-    await page.goto("/lp-login");
-    await page.getByLabel("Access password").fill(password);
-    await page.getByRole("button", { name: /Sign in/ }).click();
+    await signInToFund(page);
+    await page.goto("/lp");
     await expect(page).toHaveURL(/\/lp$/);
     await page.waitForLoadState("networkidle");
     await expect(page.getByRole("tab", { name: "Financials" })).toHaveCount(0);
