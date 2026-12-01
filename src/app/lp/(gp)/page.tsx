@@ -64,7 +64,7 @@ export default async function LpPortfolioPage({ searchParams }: LpPortfolioPageP
       ? viewParam
       : remembered === "me" || remembered === "fund"
         ? remembered
-        : viewer?.isAdmin ? "fund" : "me";
+        : "me";
   const meBase = viewer?.isAdmin && position ? `/lp?view=me&as=${position.lpId}` : "/lp?view=me";
   const companySlug = value("company");
   const companyDetail = companySlug

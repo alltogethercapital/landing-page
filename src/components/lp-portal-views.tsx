@@ -93,7 +93,8 @@ export function LpPortalViews({
   useEffect(() => {
     if (!canToggle) return;
     const onPopState = () => {
-      const next = new URLSearchParams(window.location.search).get("view") === "me" ? "me" : "fund";
+      const param = new URLSearchParams(window.location.search).get("view");
+      const next = param === "fund" ? "fund" : "me";
       setView(next);
       writeView(next);
     };
@@ -116,8 +117,8 @@ export function LpPortalViews({
       {canToggle ? (
         <div className="lp-view-bar">
           <div className="lp-allocation-toggle lp-view-toggle" role="group" aria-label="Portfolio view">
-            <button type="button" aria-pressed={view === "fund"} onClick={() => select("fund")}>Fund</button>
             <button type="button" aria-pressed={view === "me"} onClick={() => select("me")}>My position</button>
+            <button type="button" aria-pressed={view === "fund"} onClick={() => select("fund")}>Fund</button>
           </div>
           {viewAs && viewAs.lps.length > 0 ? (
             <label className="lp-view-as" data-active={view === "me" ? "true" : undefined}>

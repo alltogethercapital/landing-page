@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { flushSync } from "react-dom";
 import { UIIcon } from "@/components/icons";
+import { SiteLoader } from "@/components/site-loader";
 
 type LoginError = "invalid" | "rate" | "request" | "config" | "email" | "expired";
 
@@ -113,15 +114,23 @@ export function LpLoginForm({
           aria-invalid={isError}
           aria-describedby={message ? "lp-login-error" : undefined}
         />
-        {message ? (
-          <p id="lp-login-error" className="lp-login-error" role="alert">
-            {message}
-          </p>
-        ) : null}
-        <button type="submit" disabled={pending}>
-          Get sign-in link
-          <UIIcon name="arrow-right" />
+        <button type="submit" disabled={pending} aria-busy={pending}>
+          {pending ? (
+            <SiteLoader label="Sending sign-in link" />
+          ) : (
+            <>
+              Get sign-in link
+              <UIIcon name="arrow-right" />
+            </>
+          )}
         </button>
+        <div className="lp-login-feedback">
+          {message ? (
+            <p id="lp-login-error" className="lp-login-error" role="alert">
+              {message}
+            </p>
+          ) : null}
+        </div>
       </div>
     </form>
   );
