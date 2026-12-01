@@ -78,7 +78,11 @@ export async function POST(request: NextRequest) {
   const supabase = createClient(config.url, config.key, {
     auth: { flowType: "implicit", persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
   });
-  const origin = request.headers.get("origin") ?? request.nextUrl.origin;
+  // Production links must land on machinespirit.com, never the dashboard default
+  // (localhost) or a preview origin. Previews still use their own origin.
+  const origin = process.env.VERCEL_ENV === "production"
+    ? "https://machinespirit.com"
+    : (request.headers.get("origin") ?? request.nextUrl.origin);
   await supabase.auth.signInWithOtp({
     email,
     options: { shouldCreateUser: true, emailRedirectTo: `${origin}/lp-login/confirm` },

@@ -119,7 +119,7 @@ export function LpLoginForm({
           </p>
         ) : null}
         <button type="submit" disabled={pending}>
-          Login
+          Continue
           <UIIcon name="arrow-right" />
         </button>
       </div>
