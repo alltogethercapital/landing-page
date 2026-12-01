@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { isMachineSpiritEmail } from "../../src/lib/lp-email";
 import { signInToFund } from "./helpers/lp-session";
 
@@ -10,6 +10,14 @@ test("my position requires a session", async ({ page }) => {
   await page.goto("/lp-login");
   await expect(page.getByLabel("Email")).toBeVisible();
   await expect(page.getByRole("button", { name: /Get sign-in link/ })).toBeVisible();
+  const buttonBefore = await page.getByRole("button", { name: /Get sign-in link/ }).boundingBox();
+  await page.locator("#lp-email").evaluate((el) => el.removeAttribute("required"));
+  await page.getByRole("button", { name: /Get sign-in link/ }).click();
+  await expect(page.locator("#lp-login-error")).toHaveText("Enter a valid email.");
+  const buttonAfter = await page.getByRole("button", { name: /Get sign-in link/ }).boundingBox();
+  expect(buttonBefore).not.toBeNull();
+  expect(buttonAfter).not.toBeNull();
+  expect(Math.abs(buttonAfter!.y - buttonBefore!.y)).toBeLessThanOrEqual(1);
   await expect(page.getByRole("link", { name: /back/i })).toHaveAttribute("href", "/");
   await expect(page.getByRole("link", { name: "Access password" })).toHaveCount(0);
   await expect(page.getByLabel("Access password")).toHaveCount(0);
@@ -31,6 +39,26 @@ test("staff fund sessions have no view toggle", async ({ page }) => {
   await expect(page.getByRole("group", { name: "Portfolio view" })).toHaveCount(0);
   await expect(page.getByLabel("Viewing as")).toHaveCount(0);
   await expect(page.getByRole("definition").first()).toHaveText("$950,000");
+});
+
+async function expectThemeFavicons(page: Page, theme: "dark" | "light") {
+  const hrefs = await page.locator('link[rel="icon"][type="image/svg+xml"]').evaluateAll((elements) => (
+    elements.map((element) => element.getAttribute("href"))
+  ));
+  expect(hrefs.length).toBeGreaterThan(0);
+  expect(hrefs.every((href) => href?.endsWith(`/brand/favicon/${theme}.svg`))).toBe(true);
+}
+
+test("defaults to dark theme and swaps a matching favicon on toggle", async ({ page }) => {
+  await page.goto("/lp-login");
+  await expect(page.locator("html")).toHaveAttribute("data-site-theme", "dark");
+  await expectThemeFavicons(page, "dark");
+  await page.getByRole("button", { name: /Switch to light mode/ }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-site-theme", "light");
+  await expectThemeFavicons(page, "light");
+  await page.getByRole("button", { name: /Switch to dark mode/ }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-site-theme", "dark");
+  await expectThemeFavicons(page, "dark");
 });
 
 test("email sign-in never reveals whether an address is an LP", async ({ page }) => {

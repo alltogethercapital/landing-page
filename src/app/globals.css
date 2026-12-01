@@ -166,19 +166,19 @@ body::-webkit-scrollbar {
 
 /* One reading face throughout; Atlas is reserved for glyphs and machine data. */
 :root {
-  color-scheme: light;
-  --cog-bg: #e3e5e0;
-  --cog-field: #f9f9f4;
-  --cog-edge: #cbd1c6;
-  --cog-static-fine: 0.07;
-  --cog-static-coarse: 0.032;
-  --cog-ink: #1e251c;
-  --cog-muted: #384332;
-  --cog-line: rgba(25, 25, 25, 0.17);
-  --cog-hover: rgba(25, 25, 25, 0.045);
-  --cog-logo-filter: grayscale(1) contrast(1.2);
+  color-scheme: dark;
+  --cog-bg: #141714;
+  --cog-field: #20241f;
+  --cog-edge: #0d100d;
+  --cog-static-fine: 0.12;
+  --cog-static-coarse: 0.08;
+  --cog-ink: #fcfdf7;
+  --cog-muted: #eef1e8;
+  --cog-line: rgba(247, 246, 243, 0.2);
+  --cog-hover: rgba(247, 246, 243, 0.055);
+  --cog-logo-filter: grayscale(1) invert(1) contrast(1.15);
   --cog-accent: var(--cog-ink);
-  --cog-dark: var(--cog-ink);
+  --cog-dark: #fcfdf7;
   --cog-mono: var(--font-atlas-typewriter), ui-monospace, "SF Mono", Menlo, monospace;
   --site-max: 1520px;
   --site-control-inset: 32px;
@@ -2721,7 +2721,7 @@ html[data-site-theme="dark"] .cog-wordmark-name {
 
 .lp-login-error,
 .lp-login-status {
-  margin: 16px 0 0;
+  margin: 0;
   color: var(--lp-ink);
   font-family: var(--cog-mono);
   font-size: 12px;
@@ -2731,9 +2731,56 @@ html[data-site-theme="dark"] .cog-wordmark-name {
   text-transform: uppercase;
 }
 
-.lp-login-error { margin-top: 10px; text-align: left; }
+/* Reserved so an error never shifts the field or button. */
+.lp-login-feedback {
+  min-height: calc(12px * 1.4 * 2);
+  margin: 0;
+}
+
+.lp-login-error { text-align: left; }
 
 .lp-login-status { margin: 0; }
+
+/* Shared loader: a thin, slow monochrome hairline sweep. */
+.site-loader {
+  display: inline-flex;
+  width: 56px;
+  height: 8px;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  animation: site-loader-in 140ms ease-out forwards;
+}
+.site-loader-track {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 1px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--cog-ink) 20%, transparent);
+}
+.site-loader-track::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 32%;
+  background: color-mix(in srgb, var(--cog-ink) 62%, transparent);
+  animation: site-loader-sweep 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes site-loader-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes site-loader-sweep {
+  0% { transform: translateX(-140%); }
+  100% { transform: translateX(420%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-loader { animation: none; opacity: 1; }
+  .site-loader-track::after { display: none; }
+}
 
 .lp-portal-page {
   --lp-page-gutter: 64px;

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { UIIcon } from "@/components/icons";
+import { SiteLoader } from "@/components/site-loader";
 
 // Finishes an email-link sign-in. token_hash links post once (scanners that
 // prefetch GETs can't burn them); fragment-token links hand the session to the server.
@@ -41,22 +41,23 @@ export function LpMagicConfirm({ tokenHash, type, code }: { tokenHash?: string; 
   if (failed) {
     return (
       <div className="lp-login-form">
-        <p className="lp-login-error" role="alert">That link has expired. Request a new one.</p>
+        <div className="lp-login-feedback">
+          <p className="lp-login-error" role="alert">
+            That link has expired. <a href="/lp-login">Request a new one</a>.
+          </p>
+        </div>
       </div>
     );
   }
 
   return (
     <form ref={formRef} className="lp-login-form" action="/api/lp/magic/verify" method="post">
-      <p className="lp-login-prompt">Signing in</p>
       <input type="hidden" name="token_hash" value={tokenHash ?? ""} />
       <input type="hidden" name="type" value={type ?? "magiclink"} />
       {code ? <input type="hidden" name="code" value={code} /> : null}
       <div className="lp-login-input-row">
-        <button type="submit" disabled={!tokenHash && !code}>
-          Continue
-          <UIIcon name="arrow-right" />
-        </button>
+        <SiteLoader label="Signing in" />
+        <button type="submit" className="sr-only" disabled={!tokenHash && !code}>Continue</button>
       </div>
     </form>
   );

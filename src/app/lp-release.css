@@ -1334,8 +1334,11 @@ html[data-site-theme="dark"] .lp-portal-page {
 
 .lp-figure-table--marks .lp-gift-label,
 .lp-figure-table--contrib .lp-gift-label {
-  font-size: 10px;
-  letter-spacing: 0.04em;
+  font-family: var(--cog-mono);
+  font-size: var(--lp-data);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: inherit;
   text-transform: uppercase;
   color: var(--lp-muted);
 }
@@ -1413,6 +1416,18 @@ html[data-site-theme="dark"] .lp-portal-page {
 .lp-figure-table--perf td.is-number,
 .lp-figure-table--perf th.is-number { padding-left: 4px; }
 .lp-figure-table--perf .lp-perf-narrow { display: none; }
+.lp-figure-table--perf .lp-perf-mark-tip {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+.lp-figure-table--perf .lp-perf-mark-tip .lp-tip-trigger {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  justify-content: center;
+}
 @media (max-width: 639px) {
   .lp-figure-table.lp-figure-table--perf thead th,
   .lp-figure-table.lp-figure-table--perf tbody th,
@@ -1428,7 +1443,7 @@ html[data-site-theme="dark"] .lp-portal-page {
   .lp-figure-table.lp-figure-table--perf .is-number { font-size: 10px; letter-spacing: -0.03em; }
   .lp-figure-table.lp-figure-table--perf thead th { font-size: 9px; letter-spacing: 0.02em; }
   .lp-figure-table--perf tbody th strong { font-size: 10.5px; }
-  .lp-figure-table--perf .lp-perf-mark-tip { display: none; }
+  .lp-figure-table--perf .lp-perf-mark-tip .lp-tip-trigger { width: 16px; height: 16px; }
   .lp-figure-table--perf .lp-perf-wide { display: none; }
   .lp-figure-table--perf .lp-perf-narrow { display: inline; }
   .lp-figure-table--perf .lp-perf-suffix { display: none; }

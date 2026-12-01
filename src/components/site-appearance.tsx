@@ -2,10 +2,9 @@
 
 import { useEffect, useId, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
-import { SITE_THEME_STORAGE_KEY } from "@/lib/site-theme";
+import { applySiteFavicons, SITE_THEME_STORAGE_KEY, type SiteTheme } from "@/lib/site-theme";
 import { UIIcon } from "@/components/icons";
 
-type SiteTheme = "light" | "dark";
 const STORAGE_KEY = SITE_THEME_STORAGE_KEY;
 const CHANGE_EVENT = "machine-spirit-theme-change";
 let sessionTheme: SiteTheme | null = null;
@@ -18,9 +17,9 @@ function getTheme(): SiteTheme {
     const stored = window.sessionStorage.getItem(STORAGE_KEY);
     if (stored === "light" || stored === "dark") return stored;
   } catch {
-    // Light remains the default when storage is disabled.
+    // Dark remains the default when storage is disabled.
   }
-  return "light";
+  return "dark";
 }
 
 function subscribe(onChange: () => void) {
@@ -40,12 +39,13 @@ function subscribe(onChange: () => void) {
 }
 
 function getServerTheme(): SiteTheme {
-  return "light";
+  return "dark";
 }
 
 export function setSiteTheme(nextTheme: SiteTheme) {
   sessionTheme = nextTheme;
   document.documentElement.dataset.siteTheme = nextTheme;
+  applySiteFavicons(nextTheme);
   try {
     window.sessionStorage.setItem(STORAGE_KEY, nextTheme);
   } catch {
@@ -146,6 +146,7 @@ export function SiteThemeToggle() {
     const selectedTheme = getTheme();
     sessionTheme = selectedTheme;
     document.documentElement.dataset.siteTheme = selectedTheme;
+    applySiteFavicons(selectedTheme);
   }, [pathname, theme]);
 
   function toggleTheme() {

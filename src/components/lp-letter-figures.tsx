@@ -495,7 +495,7 @@ export function LpPerformanceTable({
                     {row.markTip ? <span className="lp-perf-mark-tip"><LpTip label={`${row.company} mark`} text={row.markTip} /></span> : null}
                   </td>
                   <td className="is-number" title={row.gift ? "Gifted: $0 cost to the fund" : formatWholeUsd(row.cost)}>
-                    {row.gift ? <small className="lp-gift-label">Gift</small> : formatCompactUsd(row.cost)}
+                    {row.gift ? <span className="lp-gift-label">Gift</span> : formatCompactUsd(row.cost)}
                   </td>
                   <td className="is-number" title={formatWholeUsd(row.value)} data-carried={Math.round(row.value * 100)}>
                     {formatCompactUsd(row.value)}

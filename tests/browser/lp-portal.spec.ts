@@ -330,12 +330,18 @@ test("protects, authenticates, shows the investment graph, and opens an investme
   await expect(h256AndurilMark.locator(".lp-performance-change")).toHaveClass(/is-gain/);
   await expect(h256AndurilMark.getByRole("cell").first()).toHaveAttribute("title", /entry valuation/i);
   await expect(h256AndurilMark.locator("[data-carried]")).toHaveAttribute("title", /\$146,667/);
+  const andurilMarkTip = h256AndurilMark.getByRole("button", { name: /About Anduril \(H256\) mark/ });
+  await expect(andurilMarkTip).toBeVisible();
+  await andurilMarkTip.hover();
+  await expect(page.getByRole("tooltip").filter({ hasText: /Owner-directed \$100B scenario/ })).toBeVisible();
   await expect(performanceRows.filter({ hasText: "H256 LLC Series 3" })).toHaveCount(0);
   // Gifted positions: $0 cost, carried at fair value, tagged Gift.
   await expect(performanceRows.filter({ hasText: "1X" })).toHaveCount(2);
   await expect(page.locator(".lp-figure-table--marks tbody tr.is-gift")).toHaveCount(3);
   const figureGift = page.locator(".lp-figure-table--marks tbody tr.is-gift").filter({ hasText: "Figure AI" });
   await expect(figureGift).toContainText("Gift");
+  await expect(figureGift.locator(".lp-gift-label")).toHaveCSS("font-size", "12px");
+  await expect(figureGift.locator(".lp-gift-label")).toHaveCSS("font-family", /AtlasTypewriter|monospace/i);
   await expect(figureGift.locator("[data-carried]")).toHaveAttribute("data-carried", "1698840");
   const valuationRows = page.locator(".lp-figure-table--marks tbody tr.has-gain");
   await expect(valuationRows).toHaveCount(6);

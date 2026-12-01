@@ -4,7 +4,7 @@ import { type CSSProperties, type ReactNode } from "react";
 import { SiteSearch } from "@/components/site-search";
 import { SiteAppearance } from "@/components/site-appearance";
 import { buildSearchIndex } from "@/lib/search";
-import { SITE_THEME_SCRIPT } from "@/lib/site-theme";
+import { SITE_FAVICONS, SITE_THEME_SCRIPT } from "@/lib/site-theme";
 import { pageTitle } from "@/lib/page-metadata";
 import { PageTransitions } from "@/components/page-transitions";
 import "./globals.css";
@@ -123,6 +123,13 @@ export const metadata: Metadata = {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
+  icons: {
+    icon: [
+      { url: SITE_FAVICONS.dark.svg, type: "image/svg+xml" },
+      { url: SITE_FAVICONS.dark.png, sizes: "32x32", type: "image/png" },
+    ],
+    apple: { url: SITE_FAVICONS.dark.apple, sizes: "180x180" },
+  },
 };
 
 export default function RootLayout({
@@ -133,7 +140,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-site-theme="light"
+      data-site-theme="dark"
       suppressHydrationWarning
       className={`${atlasTypewriter.variable} h-full antialiased`}
       style={hiddenScrollbarStyle}
