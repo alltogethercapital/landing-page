@@ -83,9 +83,25 @@ export async function POST(request: NextRequest) {
   const origin = process.env.VERCEL_ENV === "production"
     ? "https://machinespirit.com"
     : (request.headers.get("origin") ?? request.nextUrl.origin);
-  await supabase.auth.signInWithOtp({
+  const { error } = await supabase.auth.signInWithOtp({
     email,
     options: { shouldCreateUser: true, emailRedirectTo: `${origin}/lp-login/confirm` },
   });
+  if (error) {
+    const status = "status" in error ? Number(error.status) : undefined;
+    const code = "code" in error && typeof error.code === "string" ? error.code : "";
+    const message = (error.message ?? "").toLowerCase();
+    const isRate =
+      status === 429 ||
+      code === "over_email_send_rate_limit" ||
+      message.includes("rate limit");
+    // Do not log the address. The form still does not reveal allowlist membership.
+    console.error("lp-magic: signInWithOtp failed", { status, code, isRate });
+    return to(
+      request,
+      isRate ? "/lp-login?error=rate" : "/lp-login?error=request",
+      { error: isRate ? "rate" : "request" },
+    );
+  }
   return to(request, "/lp-login?sent=1", { ok: true });
 }
