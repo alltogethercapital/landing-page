@@ -177,7 +177,7 @@ export function LpCompanyDetailView({
 
       <section className="lp-cd-section" aria-label="Funding rounds">
         <h3>Rounds</h3>
-        <table className="lp-cd-table lp-cd-rounds">
+        <table className="lp-cd-table lp-cd-rounds msc-table">
           <thead>
             <tr>
               <th scope="col">Date</th>
@@ -208,6 +208,10 @@ export function LpCompanyDetailView({
       {detail.news.length ? (
         <section className="lp-cd-section" aria-label="Recent news">
           <h3>News</h3>
+          <div className="lp-cd-news-head msc-table-head" aria-hidden="true">
+            <span>Date</span>
+            <span>Title</span>
+          </div>
           <ul className="lp-cd-news">
             {detail.news.map((item) => (
               <li key={item.url + item.title}>

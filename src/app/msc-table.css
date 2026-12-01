@@ -1,0 +1,331 @@
+/* One table language for the whole site. Source: the LP Performance tab.
+   Loaded last so headers, row hairlines, the shaded name column, and
+   monospace numerals stay identical in light and dark mode. Site rails
+   zero border-width, so hairlines are inset box-shadows. */
+
+:is(
+  .msc-table,
+  .lp-figure-table,
+  .lp-fin-table,
+  .lp-cd-table
+) {
+  inline-size: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+/* ---- Headers: identical typography everywhere ---- */
+.msc-table-head,
+.lp-company-allocation-head,
+.lp-allocation-legend-head,
+.lp-figure-bars-head,
+.lp-figure-compact-head,
+.lp-update-head,
+.lp-cd-news-head,
+:is(.msc-table, .lp-figure-table, .lp-fin-table, .lp-cd-table) thead th,
+.lp-cd-stats dt,
+.lp-detail-facts dt,
+.lp-performance dt {
+  color: var(--lp-muted, var(--cog-muted));
+  font-family: var(--cog-mono);
+  font-size: var(--lp-micro, 11px);
+  font-weight: 400;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.msc-table-head,
+.lp-company-allocation-head,
+.lp-allocation-legend-head,
+.lp-figure-bars-head,
+.lp-figure-compact-head,
+.lp-update-head,
+.lp-cd-news-head,
+:is(.msc-table, .lp-figure-table, .lp-fin-table, .lp-cd-table) thead th {
+  padding: 0 12px 8px 0;
+}
+
+:is(.msc-table, .lp-figure-table, .lp-fin-table, .lp-cd-table) thead th:last-child,
+.msc-table-head > .is-number:last-child,
+.lp-company-allocation-head span:last-child,
+.lp-allocation-legend-head > .is-number:last-child,
+.lp-figure-bars-head > .is-number:last-child,
+.lp-figure-compact-head > .is-number:last-child,
+.lp-update-head > :last-child,
+.lp-cd-news-head > :last-child {
+  padding-right: 0;
+  text-align: right;
+}
+
+:is(.msc-table, .lp-figure-table, .lp-fin-table, .lp-cd-table) thead th.is-number,
+.msc-table-head > .is-number,
+.lp-company-allocation-head span:not(:first-child) {
+  text-align: right;
+}
+
+/* One continuous ink hairline under the header row, not under each cell. */
+.msc-table-head,
+.lp-company-allocation-head,
+.lp-allocation-legend-head,
+.lp-figure-bars-head,
+.lp-figure-compact-head,
+.lp-update-head,
+.lp-cd-news-head,
+:is(.msc-table, .lp-figure-table, .lp-fin-table, .lp-cd-table) thead {
+  box-shadow: inset 0 -1px 0 var(--lp-ink, var(--cog-ink));
+}
+
+:is(.msc-table, .lp-figure-table, .lp-fin-table, .lp-cd-table) thead th {
+  box-shadow: none;
+  border-bottom: 0;
+  background: transparent;
+}
+
+/* ---- Rows ---- */
+:is(.msc-table, .lp-figure-table, .lp-fin-table, .lp-cd-table) tbody th,
+:is(.msc-table, .lp-figure-table, .lp-fin-table, .lp-cd-table) tbody td,
+.lp-figure-bar-row,
+.lp-allocation-legend li,
+.lp-figure-compact dl > div,
+.lp-update-rows a,
+.lp-cd-news li {
+  box-shadow: inset 0 -1px 0 var(--lp-line, var(--cog-line));
+  white-space: nowrap;
+}
+
+:is(.msc-table, .lp-figure-table, .lp-fin-table, .lp-cd-table) tbody th,
+:is(.msc-table, .lp-figure-table, .lp-fin-table, .lp-cd-table) tbody td {
+  padding-top: 7px;
+  padding-bottom: 7px;
+  font-size: 13px;
+  line-height: 1.35;
+  vertical-align: middle;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Bold, slightly shaded name column (Performance company column). */
+:is(.msc-table, .lp-figure-table, .lp-fin-table, .lp-cd-table) tbody th:first-child,
+:is(.msc-table, .lp-figure-table, .lp-fin-table, .lp-cd-table) tbody td:first-child,
+:is(.msc-table, .lp-figure-table, .lp-fin-table, .lp-cd-table) tfoot th:first-child,
+.lp-figure-bar-label,
+.lp-allocation-name,
+.lp-figure-compact dt,
+.lp-update-row-title,
+.lp-cd-news a,
+.lp-fin-row--item th {
+  font-weight: 600;
+}
+
+:is(.msc-table, .lp-figure-table, .lp-fin-table, .lp-cd-table) tbody th:first-child,
+:is(.msc-table, .lp-figure-table, .lp-fin-table, .lp-cd-table) tbody td:first-child,
+:is(.msc-table, .lp-figure-table, .lp-fin-table, .lp-cd-table) tfoot th:first-child {
+  background: color-mix(in srgb, var(--lp-ink, var(--cog-ink)) 4%, var(--lp-paper, var(--cog-bg)));
+}
+
+/* Performance name column is sticky with a paper background; keep the shade
+   and leave the hairline on the scrolling cells, as in the source table. */
+.lp-figure-table--marks tbody th:first-child,
+.lp-figure-table--marks tfoot th:first-child {
+  background: color-mix(in srgb, var(--lp-ink, var(--cog-ink)) 4%, var(--lp-paper, var(--cog-bg)));
+  box-shadow: none;
+}
+.lp-figure-table--marks tbody tr.has-gain th:first-child {
+  background: color-mix(in srgb, var(--lp-gain) 5%, var(--lp-paper, var(--cog-bg)));
+}
+
+.lp-figure-bar-row,
+.lp-allocation-legend li,
+.lp-figure-compact dl > div,
+.lp-update-rows a {
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--lp-ink, var(--cog-ink)) 4%, var(--lp-paper, var(--cog-bg))),
+    color-mix(in srgb, var(--lp-ink, var(--cog-ink)) 4%, var(--lp-paper, var(--cog-bg)))
+  );
+  background-repeat: no-repeat;
+}
+
+/* Shade only the leading label column of list rows (not the number columns). */
+.lp-company-allocation-view .lp-figure-bar-row,
+.lp-figure-section .lp-figure-bar-row {
+  background-size: 210px 100%;
+}
+
+.lp-allocation-legend li {
+  background-size: calc(10px + 10px + 40%) 100%;
+}
+
+.lp-figure-compact dl > div {
+  background-size: 60% 100%;
+}
+
+.lp-update-rows a {
+  background-size: 0 0;
+}
+
+.lp-update-row-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---- Numerals ---- */
+:is(.msc-table, .lp-figure-table, .lp-fin-table, .lp-cd-table) .is-number,
+.lp-figure-bar-amount,
+.lp-figure-bar-value,
+.lp-allocation-amount,
+.lp-allocation-share,
+.lp-figure-compact-value,
+.lp-cd-stats dd,
+.lp-detail-facts dd,
+.lp-fin-table td {
+  font-family: var(--cog-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--lp-data, 12px);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.lp-cd-stats dd,
+.lp-detail-facts dd {
+  text-align: left;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Gains stay green above 1×, in both themes. */
+.lp-performance-change.is-gain,
+.lp-performance-change.is-gain small {
+  color: var(--lp-gain);
+}
+
+/* List header grids — match the row template of each list. */
+.msc-table-head,
+.lp-company-allocation-head,
+.lp-figure-bars-head {
+  display: grid;
+  align-items: end;
+  gap: 18px;
+}
+
+.lp-company-allocation-head,
+.lp-figure-bars-head,
+.lp-company-allocation-view .msc-table-head {
+  grid-template-columns: 210px minmax(0, 1fr) 54px;
+}
+
+.lp-allocation-legend-head {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto 48px;
+  align-items: end;
+  gap: 10px;
+  margin-bottom: 0;
+  padding-bottom: 8px;
+}
+
+.lp-figure-compact-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 2px;
+}
+
+.lp-update-head,
+.lp-cd-news-head {
+  display: grid;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 0;
+  padding-bottom: 8px;
+}
+
+.lp-update-head {
+  grid-template-columns: 52px 104px minmax(0, 1fr) 16px;
+  padding-inline: var(--lp-component-inset, 16px);
+}
+
+.lp-update-rows a {
+  grid-template-columns: 52px 104px minmax(0, 1fr) 16px;
+}
+
+.lp-cd-news-head {
+  grid-template-columns: 86px minmax(0, 1fr);
+}
+
+.lp-cd-stats dt,
+.lp-performance dt {
+  padding: 0 0 6px;
+  box-shadow: inset 0 -1px 0 var(--lp-ink, var(--cog-ink));
+  margin-bottom: 6px;
+}
+
+@media (max-width: 1023px) {
+  .lp-company-allocation-head,
+  .lp-figure-bars-head,
+  .lp-company-allocation-view .msc-table-head,
+  .lp-company-allocation-view .lp-figure-bar-row,
+  .lp-figure-section .lp-figure-bar-row {
+    grid-template-columns: 160px minmax(0, 1fr) 48px;
+    gap: 12px;
+  }
+
+  .lp-company-allocation-view .lp-figure-bar-row,
+  .lp-figure-section .lp-figure-bar-row {
+    background-size: 160px 100%;
+  }
+}
+
+@media (max-width: 639px) {
+  .lp-update-head,
+  .lp-update-rows a {
+    grid-template-columns: 48px 88px minmax(0, 1fr) 14px;
+    gap: 8px;
+  }
+}
+
+/* Financials: section headings and italic labels are not name rows. */
+.lp-fin-table .lp-fin-row--heading th,
+.lp-fin-table .lp-fin-row--label th {
+  background: transparent;
+  font-weight: 600;
+}
+.lp-fin-table .lp-fin-row--label th {
+  font-weight: 400;
+  font-style: italic;
+  color: var(--lp-muted);
+}
+
+.lp-allocation-legend-head > .lp-allocation-swatch-spacer {
+  padding: 0;
+  min-height: 0;
+}
+
+/* Allocation legend is two headed columns, not one header over CSS columns. */
+.lp-allocation-legend-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 32px;
+  min-width: 0;
+  width: 100%;
+}
+.lp-allocation-legend-col {
+  min-width: 0;
+}
+.lp-allocation-legend-wrap .lp-allocation-legend {
+  columns: 1;
+  width: 100%;
+}
+@media (max-width: 899px) {
+  .lp-allocation-legend-wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .lp-allocation-legend-wrap .lp-allocation-legend-col + .lp-allocation-legend-col .lp-allocation-legend-head {
+    display: none;
+  }
+}

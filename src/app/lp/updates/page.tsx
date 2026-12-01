@@ -29,6 +29,12 @@ export default async function LpInvestorUpdatesPage() {
         <h1 className="sr-only">Investor Updates</h1>
       </header>
 
+      <div className="lp-update-head msc-table-head" aria-hidden="true">
+        <span>Issue</span>
+        <span>Date</span>
+        <span>Title</span>
+        <span />
+      </div>
       <ol className="lp-update-rows" aria-label="Investor updates, newest first">
         {updates.map((update) => (
           <li key={update.slug}>
