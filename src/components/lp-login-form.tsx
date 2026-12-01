@@ -111,7 +111,7 @@ export function LpLoginForm({
           maxLength={320}
           spellCheck={false}
           aria-invalid={isError}
-          aria-describedby={message ? "lp-login-error" : undefined}
+          aria-describedby={message ? "lp-login-error lp-login-hint" : "lp-login-hint"}
         />
         {message ? (
           <p id="lp-login-error" className="lp-login-error" role="alert">
@@ -119,9 +119,12 @@ export function LpLoginForm({
           </p>
         ) : null}
         <button type="submit" disabled={pending}>
-          Continue
+          Send sign-in link
           <UIIcon name="arrow-right" />
         </button>
+        <p id="lp-login-hint" className="lp-login-hint">
+          We'll email you a one-time link.
+        </p>
       </div>
     </form>
   );
