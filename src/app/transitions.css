@@ -10,8 +10,7 @@
 }
 
 .cog-nav-logo,
-.lp-portal-nav-logo,
-.lp-login-mark { view-transition-name: site-logo; }
+.lp-portal-nav-logo { view-transition-name: site-logo; }
 
 .cog-desktop-nav,
 .lp-portal-nav { view-transition-name: site-nav; }
@@ -70,9 +69,10 @@ html[data-nav-direction="same"]::view-transition-new(site-nav) {
   }
 }
 
-/* Login: the wordmark morphs with the site logo. The field staggers in on
-   the same 180ms ease-out used for every other page, including first paint
-   and the email → "Check your email" swap (same view-transition name). */
+/* Login: the field staggers in on the same 180ms ease-out used for every
+   other page, including first paint and the email → "Check your email" swap.
+   The login wordmark is not a shared element, so BACK to Home is a standard
+   page fade rather than a morph into the nav logo. */
 .lp-login-form,
 .lp-login-status { view-transition-name: lp-login-form; }
 

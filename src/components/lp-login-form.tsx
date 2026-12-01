@@ -113,16 +113,16 @@ export function LpLoginForm({
           aria-invalid={isError}
           aria-describedby={message ? "lp-login-error" : undefined}
         />
+        {message ? (
+          <p id="lp-login-error" className="lp-login-error" role="alert">
+            {message}
+          </p>
+        ) : null}
         <button type="submit" disabled={pending}>
           Login
           <UIIcon name="arrow-right" />
         </button>
       </div>
-      {message ? (
-        <p id="lp-login-error" className="lp-login-error" role="alert">
-          {message}
-        </p>
-      ) : null}
     </form>
   );
 }

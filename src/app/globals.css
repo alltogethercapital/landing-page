@@ -2635,13 +2635,14 @@ html[data-site-theme="dark"] .cog-wordmark-name {
 
 .lp-login-input-row {
   display: flex;
-  align-items: baseline;
-  gap: 20px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
   background: transparent;
 }
 
 .lp-login-input-row input {
-  flex: 1;
+  width: 100%;
   min-width: 0;
   height: 30px;
   padding: 0 2px;
@@ -2669,35 +2670,48 @@ html[data-site-theme="dark"] .cog-wordmark-name {
 
 .lp-login-input-row button {
   display: inline-flex;
-  height: auto;
+  width: 100%;
+  height: 40px;
   flex: none;
   align-items: center;
-  gap: 6px;
-  padding: 0;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px;
   border: 0;
+  border-radius: 0;
   background: transparent;
-  color: var(--lp-muted);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cog-ink) 38%, transparent);
+  color: var(--lp-ink);
   font-family: var(--cog-mono);
   font-size: 11px;
   font-weight: 400;
   letter-spacing: 0.16em;
-  line-height: 1.3;
+  line-height: 1;
   text-transform: uppercase;
   cursor: pointer;
-  transition: color 160ms ease;
+  transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
 }
 
 .lp-login-input-row button .morphicon { width: 14px; height: 14px; }
 
 .lp-login-input-row button:hover:not(:disabled),
 .lp-login-input-row button:focus-visible {
-  color: var(--lp-ink);
+  background: var(--cog-ink);
+  color: var(--cog-bg);
+  box-shadow: inset 0 0 0 1px var(--cog-ink);
   text-decoration: none;
 }
 
 .lp-login-input-row button:focus-visible {
   outline: 1px solid var(--cog-ink);
-  outline-offset: 4px;
+  outline-offset: 3px;
+}
+
+.lp-login-input-row button:active:not(:disabled) {
+  background: var(--cog-ink);
+  color: var(--cog-bg);
+  box-shadow: inset 0 0 0 1px var(--cog-ink);
+  opacity: 0.88;
 }
 
 .lp-login-input-row button:disabled {
@@ -3816,7 +3830,8 @@ html[data-site-theme="light"] .lp-logo--inverse img {
   .lp-login-form,
   .lp-login-status { width: min(100%, 320px); }
   .lp-login-input-row { gap: 14px; }
-  .lp-login-input-row input { width: min(240px, 62vw); }
+  .lp-login-input-row input,
+  .lp-login-input-row button { width: 100%; }
 
   .cog-article-grid,
   .cog-person-grid,

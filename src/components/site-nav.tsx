@@ -231,7 +231,7 @@ export function SiteNav({ showLogo = false }: { showLogo?: boolean }) {
         aria-label="Primary"
       >
         <Link href="/" aria-label="Machine Spirit Capital home" className="cog-nav-logo">
-          <LogoMark />
+          <LogoMark showTag />
         </Link>
 
         <nav className="cog-nav-links" aria-label="Primary">
@@ -267,7 +267,7 @@ export function SiteNav({ showLogo = false }: { showLogo?: boolean }) {
             className="cog-mobile-logo"
             onClick={() => closeMenu()}
           >
-            <LogoMark />
+            <LogoMark showTag />
           </Link>
           <button
             ref={menuButtonRef}

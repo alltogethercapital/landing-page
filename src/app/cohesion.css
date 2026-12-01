@@ -7,7 +7,7 @@ html .cog-wordmark-tag {
 /* Cohesion pass: inputs and buttons share the nav's type scale and hairlines.
    Loaded last so it settles older per-page sizes. */
 
-/* LP terminal sign-in: monospace prompt, hairline field, and a plain "Login →". */
+/* LP terminal sign-in: full-width hairline field, LOGIN button underneath. */
 html .lp-login-back,
 html .lp-login-prompt,
 html .lp-login-input-row button,
@@ -19,13 +19,14 @@ html .lp-login-status {
 }
 html .lp-login-input-row {
   display: flex;
-  align-items: baseline;
-  gap: 20px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
   border: 0;
   background: transparent;
 }
 html .lp-login-input-row input {
-  width: 240px;
+  width: 100%;
   height: 30px;
   padding: 0 2px;
   /* Site rule: no borders. The hairline is an inset shadow, like LP rows. */
@@ -39,10 +40,13 @@ html .lp-login-input-row input {
   caret-color: var(--lp-ink);
 }
 html .lp-login-input-row button {
-  height: auto;
-  padding: 0;
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
   border: 0;
+  border-radius: 0;
   background: transparent;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cog-ink) 38%, transparent);
   font-size: 11px;
 }
 html .lp-login-error,
@@ -50,6 +54,6 @@ html .lp-login-status { min-height: 0; font-size: 12px; letter-spacing: 0.08em; 
 
 @media (max-width: 599px) {
   html .lp-login-input-row { gap: 14px; }
-  html .lp-login-input-row input { width: min(240px, 58vw); height: 30px; padding: 0 2px; }
-  html .lp-login-input-row button { height: auto; border: 0; font-size: 11px; }
+  html .lp-login-input-row input { width: 100%; height: 30px; padding: 0 2px; }
+  html .lp-login-input-row button { width: 100%; height: 40px; border: 0; font-size: 11px; }
 }
