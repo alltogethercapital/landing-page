@@ -16,8 +16,6 @@ export const metadata = pageMetadata(
 
 // Founders Fund-style index: open tiles, logo only. Name and phrase live in the hover title.
 function CompanyTile({ company }: { company: Company }) {
-  const logo = company.cardLogo ?? company.logo;
-
   return (
     <article id={slugify(company.name)} className="pf-tile">
       <a
@@ -29,7 +27,7 @@ function CompanyTile({ company }: { company: Company }) {
         title={company.blurb ? `${company.name} · ${company.blurb}` : company.name}
       >
         <span className="pf-tile-logo">
-          <CompanyLogo name={company.name} src={logo} label={company.logoLabel} size="card" decorative />
+          <CompanyLogo name={company.name} src={company.logo} size="card" decorative />
         </span>
       </a>
     </article>

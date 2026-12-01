@@ -3165,24 +3165,11 @@ html[data-site-theme="dark"] .cog-wordmark-name {
   overflow: hidden;
 }
 
-.lp-company-logo img,
-.lp-detail-logo img {
+.lp-company-logo img {
   width: 50px;
   height: 25px;
   object-fit: contain;
   filter: var(--cog-logo-filter);
-}
-
-.lp-logo--inverse {
-  background: transparent;
-}
-
-.lp-logo--inverse img {
-  filter: grayscale(1);
-}
-
-html[data-site-theme="light"] .lp-logo--inverse img {
-  filter: grayscale(1) invert(1);
 }
 
 .lp-company-name {
@@ -3281,10 +3268,9 @@ html[data-site-theme="light"] .lp-logo--inverse img {
   background: transparent;
 }
 
-.lp-detail-logo img {
+.lp-detail-logo .company-logo {
   width: 118px;
   height: 58px;
-  object-fit: contain;
 }
 
 .lp-detail-heading h1 {
@@ -3669,7 +3655,7 @@ html[data-site-theme="light"] .lp-logo--inverse img {
   .lp-back-link { margin-bottom: 32px; }
   .lp-detail-hero { display: block; padding: 26px 0 34px; }
   .lp-detail-logo { width: 150px; height: 100px; margin-bottom: 28px; }
-  .lp-detail-logo img { width: 112px; height: 50px; }
+  .lp-detail-logo .company-logo { width: 112px; height: 50px; }
   .lp-detail-actions { margin-top: 24px; }
   .lp-detail-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 40px; }
   .lp-detail-facts > div { padding: 18px 12px 20px 0; }

@@ -14,7 +14,7 @@ test("publishes Anthropic as name plus phrase on /companies, with no listing pil
   await page.goto("/companies#anthropic");
   const card = page.locator("#anthropic");
   await expect(card.getByRole("link", { name: "Visit Anthropic" })).toHaveAttribute("href", "https://www.anthropic.com/");
-  await expect(card.locator(".company-logo-image--transparent")).toBeVisible();
+  await expect(card.locator(".company-logo-image")).toBeVisible();
   await expect(page.locator(".market-tag, .public-listing-mark")).toHaveCount(0);
   await expect(page.locator(".company-public-pill")).toHaveCount(0);
   await expect(card.locator(".pf-tile-phrase")).toHaveCount(0);
