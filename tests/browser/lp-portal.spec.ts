@@ -636,7 +636,7 @@ test("renders the login, portfolio, and detail views at every supported layout",
     expect(formBox).not.toBeNull();
     expect(inputBox!.height).toBeLessThanOrEqual(32);
     expect(Math.abs(inputBox!.width - formBox!.width)).toBeLessThanOrEqual(2);
-    const login = page.getByRole("button", { name: /Login/ });
+    const login = page.getByRole("button", { name: /Continue/ });
     await expect(login).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     await expect(login).toHaveCSS("font-size", "11px");
     const sendBox = await login.boundingBox();
