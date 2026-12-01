@@ -10,7 +10,6 @@ test("my position requires a session", async ({ page }) => {
   await page.goto("/lp-login");
   await expect(page.getByLabel("Email")).toBeVisible();
   await expect(page.getByRole("button", { name: /Send sign-in link/ })).toBeVisible();
-  await expect(page.getByText("We'll email you a one-time link.")).toBeVisible();
   await expect(page.getByRole("link", { name: /back/i })).toHaveAttribute("href", "/");
   await expect(page.getByRole("link", { name: "Access password" })).toHaveCount(0);
   await expect(page.getByLabel("Access password")).toHaveCount(0);

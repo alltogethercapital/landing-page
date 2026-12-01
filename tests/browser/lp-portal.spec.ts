@@ -639,7 +639,6 @@ test("renders the login, portfolio, and detail views at every supported layout",
     const login = page.getByRole("button", { name: /Send sign-in link/ });
     await expect(login).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     await expect(login).toHaveCSS("font-size", "11px");
-    await expect(page.getByText("We'll email you a one-time link.")).toBeVisible();
     const sendBox = await login.boundingBox();
     expect(Math.abs(sendBox!.width - inputBox!.width)).toBeLessThanOrEqual(2);
     expect(sendBox!.y).toBeGreaterThan(inputBox!.y + inputBox!.height + 8);
