@@ -88,6 +88,18 @@ test("uses the Sequoia font families in their intended roles", async ({ page }) 
   expect(portalTypography.action).toContain(portalTypography.typewriter);
 });
 
+test("omits the Capital subword from the site lockup", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/");
+  await expect(page.locator(".cog-wordmark-tag")).toHaveCount(0);
+  await expect(page.locator(".cog-desktop-nav .cog-wordmark-name")).toBeVisible();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.reload();
+  await expect(page.locator(".cog-wordmark-tag")).toHaveCount(0);
+  await expect(page.locator(".cog-mobile-header .cog-wordmark-name")).toBeVisible();
+});
+
 test("keeps navigation hover feedback snappy", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/");
