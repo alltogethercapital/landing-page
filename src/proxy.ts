@@ -1,27 +1,21 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { createServerClient } from "@supabase/ssr";
-import {
-  createLpSessionToken,
-  LP_SESSION_COOKIE,
-  LP_SESSION_REFRESH_AFTER_SECONDS,
-  LP_SESSION_TTL_SECONDS,
-  lpSessionCookieOptions,
-  readLpSessionToken,
-} from "@/lib/lp-session-token";
+import { e2eAuthEnabled, LP_E2E_COOKIE, verifyE2eSessionToken } from "@/lib/lp-e2e";
 import { supabaseConfig } from "@/lib/supabase/config";
+import { supabaseCookieOptions } from "@/lib/supabase/cookies";
 
 function hasSupabaseCookie(request: NextRequest) {
   return request.cookies.getAll().some((cookie) => cookie.name.startsWith("sb-") && cookie.name.includes("-auth-token"));
 }
 
-// Email-link session: refresh it here so Server Components always read a live
-// access token. Returns null when there is no signed-in user.
+// Refresh the email-link session so Server Components always read a live access token.
 async function emailSession(request: NextRequest) {
   const config = supabaseConfig();
   if (!config || !hasSupabaseCookie(request)) return null;
   let response = NextResponse.next({ request });
   const supabase = createServerClient(config.url, config.key, {
+    cookieOptions: supabaseCookieOptions,
     cookies: {
       getAll: () => request.cookies.getAll(),
       setAll: (items) => {
@@ -40,28 +34,22 @@ async function emailSession(request: NextRequest) {
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const isPortal = pathname === "/lp" || pathname.startsWith("/lp/");
-  const session = readLpSessionToken(request.cookies.get(LP_SESSION_COOKIE)?.value);
+  const isLogin = pathname === "/lp-login" || pathname.startsWith("/lp-login/");
+  if (!isPortal && !isLogin) return NextResponse.next();
 
-  if (!session) {
-    if (!isPortal) return NextResponse.next();
-    // The layout still checks the email maps to an LP or admin in the database.
-    return (await emailSession(request)) ?? NextResponse.redirect(new URL("/lp-login", request.url));
+  const session = await emailSession(request);
+  if (isPortal && !session) {
+    // Local Playwright can pass a short-lived e2e cookie; it is ignored in production.
+    if (e2eAuthEnabled() && verifyE2eSessionToken(request.cookies.get(LP_E2E_COOKIE)?.value)) {
+      return NextResponse.next();
+    }
+    // The layout still checks the email maps to an LP, admin, or @machinespirit.com.
+    // A leftover shared-password cookie is ignored.
+    return NextResponse.redirect(new URL("/lp-login", request.url));
   }
-
-  // A signed-in device skips the password screen (the email-link screen stays reachable).
-  const response = pathname === "/lp-login" && request.nextUrl.searchParams.get("method") !== "email"
-    ? NextResponse.redirect(new URL("/lp", request.url))
-    : (isPortal ? ((await emailSession(request)) ?? NextResponse.next()) : NextResponse.next());
-
-  // Rolling refresh: each visit (at most once a day) restarts the one-year window.
-  const now = Math.floor(Date.now() / 1000);
-  const isLegacy = session.exp - session.iat !== LP_SESSION_TTL_SECONDS;
-  if (isLegacy || now - session.iat >= LP_SESSION_REFRESH_AFTER_SECONDS) {
-    response.cookies.set(LP_SESSION_COOKIE, createLpSessionToken(), lpSessionCookieOptions);
-  }
-  return response;
+  return session ?? NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/lp", "/lp/:path*", "/lp-login"],
+  matcher: ["/lp", "/lp/:path*", "/lp-login", "/lp-login/:path*"],
 };

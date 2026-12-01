@@ -78,17 +78,14 @@ test("uses the Sequoia font families in their intended roles", async ({ page }) 
       getComputedStyle(document.querySelector<HTMLElement>(selector)!).fontFamily;
 
     return {
-      rosart: primaryFamily("--font-rosart"),
-      pitch: primaryFamily("--font-pitch-sans"),
-      heading: familyOf(".cog-title"),
+      typewriter: primaryFamily("--font-atlas-typewriter"),
       label: familyOf(".lp-login-form > label"),
       action: familyOf(".lp-login-input-row button"),
     };
   });
 
-  expect(portalTypography.heading).toContain(portalTypography.rosart);
-  expect(portalTypography.label).toContain(portalTypography.pitch);
-  expect(portalTypography.action).toContain(portalTypography.pitch);
+  expect(portalTypography.label).toContain(portalTypography.typewriter);
+  expect(portalTypography.action).toContain(portalTypography.typewriter);
 });
 
 test("keeps navigation hover feedback snappy", async ({ page }) => {

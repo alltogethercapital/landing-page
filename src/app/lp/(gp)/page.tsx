@@ -52,7 +52,7 @@ export default async function LpPortfolioPage({ searchParams }: LpPortfolioPageP
     const statement = value("statement");
     redirect(statement ? `/lp/financials?statement=${encodeURIComponent(statement)}` : "/lp/financials");
   }
-  // Email-link LPs and admins also get My position; password-only sessions see Fund only.
+  // LPs and admins also get My position; @machinespirit.com staff without a position see Fund only.
   const viewer = await getInvestorViewer();
   const viewAsParam = viewer?.isAdmin ? value("as") : undefined;
   const position = viewer ? await getInvestorPosition(viewAsParam) : null;

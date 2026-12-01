@@ -23,7 +23,7 @@ export function LpMagicConfirm({ tokenHash, type, code }: { tokenHash?: string; 
     const refreshToken = hash.get("refresh_token");
     window.history.replaceState(null, "", window.location.pathname);
     if (!accessToken || !refreshToken) {
-      window.location.replace("/lp-login?method=email&error=expired");
+      window.location.replace("/lp-login?error=expired");
       return;
     }
     fetch("/api/lp/magic/session", {
@@ -48,7 +48,7 @@ export function LpMagicConfirm({ tokenHash, type, code }: { tokenHash?: string; 
 
   return (
     <form ref={formRef} className="lp-login-form" action="/api/lp/magic/verify" method="post">
-      <div className="lp-login-methods"><label>Email link</label></div>
+      <p className="lp-login-prompt">Signing in</p>
       <input type="hidden" name="token_hash" value={tokenHash ?? ""} />
       <input type="hidden" name="type" value={type ?? "magiclink"} />
       {code ? <input type="hidden" name="code" value={code} /> : null}

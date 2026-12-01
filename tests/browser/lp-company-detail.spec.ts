@@ -1,11 +1,9 @@
 import { expect, test } from "@playwright/test";
-
-const password = process.env.LP_TEST_PASSWORD || "StagingPortalPassphrase-2026";
+import { signInToFund } from "./helpers/lp-session";
 
 async function signIn(page: import("@playwright/test").Page) {
+  await signInToFund(page);
   await page.goto("/lp");
-  await page.getByLabel("Access password").fill(password);
-  await page.getByRole("button", { name: /Sign in/ }).click();
   await expect(page).toHaveURL(/\/lp$/);
 }
 

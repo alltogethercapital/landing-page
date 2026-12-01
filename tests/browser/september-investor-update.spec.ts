@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
+import { signInToFund } from "./helpers/lp-session";
 
 test("publishes the September investor update with a dated portfolio snapshot", async ({ page }) => {
-  await page.goto("/lp-login");
-  await page.getByLabel("Access password").fill(process.env.LP_TEST_PASSWORD || "");
-  await page.getByRole("button", { name: /Sign in/ }).click();
+  await signInToFund(page);
+  await page.goto("/lp");
   await expect(page).toHaveURL(/\/lp$/);
 
   await page.goto("/lp/updates");

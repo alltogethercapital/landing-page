@@ -1,6 +1,9 @@
+import { createHash } from "node:crypto";
 import type { NextRequest } from "next/server";
-import { isSameOriginRequest } from "@/lib/request-security";
 import { createClient } from "@supabase/supabase-js";
+import { emailIsAllowed } from "@/lib/lp-allowlist";
+import { normalizeEmail } from "@/lib/lp-email";
+import { isSameOriginRequest } from "@/lib/request-security";
 import { supabaseConfig } from "@/lib/supabase/config";
 
 type Window = { count: number; resetAt: number };
@@ -12,8 +15,19 @@ const WINDOW_MS = 15 * 60 * 1000;
 const MAX_REQUESTS = 5;
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,}$/;
 
-function to(destination: string) {
+function json(body: Record<string, unknown>, status = 200) {
+  return Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
+}
+
+function to(request: NextRequest, destination: string, body: Record<string, unknown>) {
+  if (wantsJson(request)) return json(body);
   return new Response(null, { status: 303, headers: { Location: destination, "Cache-Control": "no-store" } });
+}
+
+function wantsJson(request: NextRequest) {
+  const accept = request.headers.get("accept") ?? "";
+  const type = request.headers.get("content-type") ?? "";
+  return accept.includes("application/json") || type.includes("application/json");
 }
 
 function limited(key: string, now: number) {
@@ -26,37 +40,48 @@ function limited(key: string, now: number) {
   return current.count > MAX_REQUESTS;
 }
 
-// Always answers the same way, so the form never reveals which emails are LPs.
-// Unknown emails are refused by the database allowlist (auth.users trigger).
+// Always answers the same way for allowed and unknown emails, so the form
+// never reveals who is on the allowlist. Unknown addresses are refused
+// before calling Supabase when the allowlist check is available.
 export async function POST(request: NextRequest) {
-  if (!isSameOriginRequest(request)) return to("/lp-login?method=email&error=request");
+  if (!isSameOriginRequest(request)) return to(request, "/lp-login?error=request", { error: "request" });
   const config = supabaseConfig();
-  if (!config) return to("/lp-login?method=email&error=config");
-  // Implicit flow (no PKCE verifier cookie): the link works on any device,
-  // not only the browser that asked for it.
-  const supabase = createClient(config.url, config.key, {
-    auth: { flowType: "implicit", persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
-  });
+  if (!config) return to(request, "/lp-login?error=config", { error: "config" });
 
   let email = "";
   try {
-    const body = await request.formData();
-    email = String(body.get("email") ?? "").trim().toLowerCase();
+    if ((request.headers.get("content-type") ?? "").includes("application/json")) {
+      const body = (await request.json()) as { email?: unknown };
+      email = typeof body.email === "string" ? normalizeEmail(body.email) : "";
+    } else {
+      const body = await request.formData();
+      email = normalizeEmail(String(body.get("email") ?? ""));
+    }
   } catch {
-    return to("/lp-login?method=email&error=request");
+    return to(request, "/lp-login?error=request", { error: "request" });
   }
-  if (!EMAIL.test(email) || email.length > 320) return to("/lp-login?method=email&error=email");
+  if (!EMAIL.test(email) || email.length > 320) return to(request, "/lp-login?error=email", { error: "email" });
 
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   const now = Date.now();
   if (limited(`ip:${ip}`, now) || limited(`email:${email}`, now)) {
-    return to("/lp-login?method=email&error=rate");
+    return to(request, "/lp-login?error=rate", { error: "rate" });
   }
 
+  const allowed = await emailIsAllowed(email);
+  if (allowed === false) {
+    // Same response as a successful send, including timing-ish delay.
+    await new Promise((resolve) => setTimeout(resolve, 200 + createHash("sha256").update(email).digest()[0] % 200));
+    return to(request, "/lp-login?sent=1", { ok: true });
+  }
+
+  const supabase = createClient(config.url, config.key, {
+    auth: { flowType: "implicit", persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+  });
   const origin = request.headers.get("origin") ?? request.nextUrl.origin;
   await supabase.auth.signInWithOtp({
     email,
     options: { shouldCreateUser: true, emailRedirectTo: `${origin}/lp-login/confirm` },
   });
-  return to("/lp-login?method=email&sent=1");
+  return to(request, "/lp-login?sent=1", { ok: true });
 }
