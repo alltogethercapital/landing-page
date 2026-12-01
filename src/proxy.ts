@@ -11,12 +11,15 @@ import {
 } from "@/lib/lp-session-token";
 import { supabaseConfig } from "@/lib/supabase/config";
 
-// Per-LP view: Supabase magic-link session, refreshed here so Server
-// Components always read a live access token.
-async function investorProxy(request: NextRequest) {
+function hasSupabaseCookie(request: NextRequest) {
+  return request.cookies.getAll().some((cookie) => cookie.name.startsWith("sb-") && cookie.name.includes("-auth-token"));
+}
+
+// Email-link session: refresh it here so Server Components always read a live
+// access token. Returns null when there is no signed-in user.
+async function emailSession(request: NextRequest) {
   const config = supabaseConfig();
-  const signIn = NextResponse.redirect(new URL("/lp-login?method=email", request.url));
-  if (!config) return signIn;
+  if (!config || !hasSupabaseCookie(request)) return null;
   let response = NextResponse.next({ request });
   const supabase = createServerClient(config.url, config.key, {
     cookies: {
@@ -29,26 +32,26 @@ async function investorProxy(request: NextRequest) {
     },
   });
   const { data } = await supabase.auth.getUser();
-  if (!data.user) return signIn;
+  if (!data.user) return null;
   response.headers.set("Cache-Control", "no-store, private");
   return response;
 }
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  if (pathname === "/lp/me" || pathname.startsWith("/lp/me/")) return investorProxy(request);
-
   const isPortal = pathname === "/lp" || pathname.startsWith("/lp/");
   const session = readLpSessionToken(request.cookies.get(LP_SESSION_COOKIE)?.value);
 
   if (!session) {
-    return isPortal ? NextResponse.redirect(new URL("/lp-login", request.url)) : NextResponse.next();
+    if (!isPortal) return NextResponse.next();
+    // The layout still checks the email maps to an LP or admin in the database.
+    return (await emailSession(request)) ?? NextResponse.redirect(new URL("/lp-login", request.url));
   }
 
   // A signed-in device skips the password screen (the email-link screen stays reachable).
   const response = pathname === "/lp-login" && request.nextUrl.searchParams.get("method") !== "email"
     ? NextResponse.redirect(new URL("/lp", request.url))
-    : NextResponse.next();
+    : (isPortal ? ((await emailSession(request)) ?? NextResponse.next()) : NextResponse.next());
 
   // Rolling refresh: each visit (at most once a day) restarts the one-year window.
   const now = Math.floor(Date.now() / 1000);

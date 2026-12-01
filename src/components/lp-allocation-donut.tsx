@@ -31,7 +31,7 @@ function shade(index: number, count: number) {
   return Math.round(82 - (index / (count - 1)) * 66);
 }
 
-export function LpAllocationDonut({ views, positionCount }: { views: LpAllocationView[]; positionCount: number }) {
+export function LpAllocationDonut({ views, positionCount, idPrefix = "lp" }: { views: LpAllocationView[]; positionCount: number; idPrefix?: string }) {
   const [viewKey, setViewKey] = useState(views[0]?.key);
   const [active, setActive] = useState<string | null>(null);
   const view = views.find((item) => item.key === viewKey) ?? views[0];
@@ -49,9 +49,9 @@ export function LpAllocationDonut({ views, positionCount }: { views: LpAllocatio
   }));
 
   return (
-    <section className="lp-allocation" aria-labelledby="lp-allocation-heading">
+    <section className="lp-allocation" aria-labelledby={`${idPrefix}-allocation-heading`}>
       <header className="lp-allocation-head">
-        <h2 id="lp-allocation-heading">Allocation</h2>
+        <h2 id={`${idPrefix}-allocation-heading`}>Allocation</h2>
         {views.length > 1 && (
           <div className="lp-allocation-toggle" role="group" aria-label="Allocation view">
             {views.map((item) => (

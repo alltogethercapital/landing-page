@@ -12,44 +12,76 @@ export type InvestorContribution = {
 };
 
 export type InvestorPosition = {
+  lpId: string;
   name: string;
   contributed: number;
   ownership: number;
   contributions: InvestorContribution[];
 };
 
-/** The signed-in LP's own rows (RLS-scoped), or null when not an LP. */
-export const getInvestorPosition = cache(async (): Promise<InvestorPosition | null> => {
+export type InvestorViewer = {
+  isAdmin: boolean;
+  /** Admins only: every LP for the view-as switcher. */
+  lps: { id: string; name: string }[];
+};
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Signed-in viewer: admin status and switcher list come from the database, never the client. */
+export const getInvestorViewer = cache(async (): Promise<InvestorViewer | null> => {
   const supabase = await createInvestorClient();
   if (!supabase) return null;
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) return null;
+  const { data: isAdmin } = await supabase.rpc("am_i_admin");
+  if (isAdmin !== true) return { isAdmin: false, lps: [] };
+  const { data: lps } = await supabase.rpc("admin_lp_list");
+  return { isAdmin: true, lps: (lps ?? []) as { id: string; name: string }[] };
+});
+
+/**
+ * The LP rows to render. Normal LPs always get their own (view_as is ignored and
+ * never sent). Admins pass view_as; the SQL functions refuse it for anyone else.
+ */
+export const getInvestorPosition = cache(async (viewAs?: string): Promise<InvestorPosition | null> => {
+  const viewer = await getInvestorViewer();
+  if (!viewer) return null;
+  const supabase = await createInvestorClient();
+  if (!supabase) return null;
+  const target = viewer.isAdmin
+    ? (viewAs && UUID.test(viewAs) && viewer.lps.some((lp) => lp.id === viewAs) ? viewAs : viewer.lps[0]?.id)
+    : undefined;
+  if (viewer.isAdmin && !target) return null;
+  const args = target ? { view_as: target } : {};
 
   const [position, contributions] = await Promise.all([
-    supabase.rpc("my_lp_position").maybeSingle<{ name: string; contributed: string; ownership: string }>(),
-    supabase
-      .from("capital_contributions")
-      .select("id, contributed_on, amount, status")
-      .eq("kind", "capital")
-      .order("contributed_on", { ascending: false }),
+    supabase.rpc("my_lp_position", args).maybeSingle<{ lp_id: string; name: string; contributed: string; ownership: string }>(),
+    supabase.rpc("lp_contributions", args),
   ]);
   if (position.error || !position.data || contributions.error) return null;
 
   return {
+    lpId: position.data.lp_id,
     name: position.data.name,
     contributed: Number(position.data.contributed),
     ownership: Number(position.data.ownership),
-    contributions: (contributions.data ?? []).map((row) => ({
-      id: row.id as string,
-      contributedOn: row.contributed_on as string,
+    contributions: ((contributions.data ?? []) as { id: string; contributed_on: string; amount: string; status: string }[]).map((row) => ({
+      id: row.id,
+      contributedOn: row.contributed_on,
       amount: Number(row.amount),
       status: row.status as "posted" | "pending",
     })),
   };
 });
 
-export const requireInvestorPosition = cache(async () => {
-  const position = await getInvestorPosition();
+export const requireInvestorViewer = cache(async () => {
+  const viewer = await getInvestorViewer();
+  if (!viewer) redirect("/lp-login?method=email");
+  return viewer;
+});
+
+export const requireInvestorPosition = cache(async (viewAs?: string) => {
+  const position = await getInvestorPosition(viewAs);
   if (!position) redirect("/lp-login?method=email");
   return position;
 });

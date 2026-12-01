@@ -12,6 +12,7 @@ export {
   verifyLpSessionToken,
 } from "@/lib/lp-session-token";
 import { LP_SESSION_COOKIE, verifyLpSessionToken } from "@/lib/lp-session-token";
+import { getInvestorPosition, getInvestorViewer } from "@/lib/lp-investor";
 
 function constantTimeEqual(left: string, right: string) {
   const leftHash = createHash("sha256").update(left).digest();
@@ -25,9 +26,18 @@ export function verifyPortalPassword(candidate: string) {
   return constantTimeEqual(candidate, configuredPassword);
 }
 
-export const hasValidLpSession = cache(async () => {
+/** Shared-password session (fund view only). */
+export const hasPasswordSession = cache(async () => {
   const cookieStore = await cookies();
   return verifyLpSessionToken(cookieStore.get(LP_SESSION_COOKIE)?.value);
+});
+
+/** Portal access: the shared password, or an email-link session that maps to an LP or admin. */
+export const hasValidLpSession = cache(async () => {
+  if (await hasPasswordSession()) return true;
+  const viewer = await getInvestorViewer();
+  if (!viewer) return false;
+  return viewer.isAdmin || (await getInvestorPosition()) !== null;
 });
 
 export const requireLpSession = cache(async () => {
