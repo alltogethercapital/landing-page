@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { LpMetricLabel } from "@/components/lp-metric-label";
+import { LpViewAsPicker } from "@/components/lp-view-as-picker";
 
 export type LpView = "fund" | "me";
 
@@ -71,6 +72,7 @@ export function LpPortalViews({
   fund,
   me,
   viewAs,
+  onViewAs,
 }: {
   initial: LpView;
   fundTiles: LpTile[];
@@ -78,6 +80,7 @@ export function LpPortalViews({
   fund: ReactNode;
   me?: ReactNode;
   viewAs?: { lps: { id: string; name: string }[]; current: string };
+  onViewAs?: (id: string) => void;
 }) {
   const router = useRouter();
   const canToggle = Boolean(me && meTiles);
@@ -121,18 +124,19 @@ export function LpPortalViews({
             <button type="button" aria-pressed={view === "fund"} onClick={() => select("fund")}>Fund</button>
           </div>
           {viewAs && viewAs.lps.length > 0 ? (
-            <label className="lp-view-as" data-active={view === "me" ? "true" : undefined}>
-              <span>Viewing as</span>
-              <select
-                value={viewAs.current}
-                onChange={(event) => {
-                  writeView("me");
-                  router.push(`/lp?view=me&as=${encodeURIComponent(event.target.value)}`, { scroll: false });
-                }}
-              >
-                {viewAs.lps.map((lp) => <option key={lp.id} value={lp.id}>{lp.name}</option>)}
-              </select>
-            </label>
+            <LpViewAsPicker
+              lps={viewAs.lps}
+              current={viewAs.current}
+              active={view === "me"}
+              onSelect={(id) => {
+                if (onViewAs) {
+                  onViewAs(id);
+                  return;
+                }
+                writeView("me");
+                router.push(`/lp?view=me&as=${encodeURIComponent(id)}`, { scroll: false });
+              }}
+            />
           ) : null}
         </div>
       ) : null}
