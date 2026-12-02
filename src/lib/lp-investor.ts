@@ -31,18 +31,60 @@ export type InvestorViewer = {
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-/** Signed-in viewer: admin status and switcher list come from the database, never the client. */
-export const getInvestorViewer = cache(async (): Promise<InvestorViewer | null> => {
+type RpcRow<T> = { data: T | null; error: unknown };
+type PositionRow = { lp_id: string; name: string; contributed: string; ownership: string };
+type ContributionRow = { id: string; contributed_on: string; amount: string; status: string };
+
+function toPosition(position: PositionRow, contributions: ContributionRow[]): InvestorPosition {
+  return {
+    lpId: position.lp_id,
+    name: position.name,
+    contributed: Number(position.contributed),
+    ownership: Number(position.ownership),
+    contributions: contributions.map((row) => ({
+      id: row.id,
+      contributedOn: row.contributed_on,
+      amount: Number(row.amount),
+      status: row.status as "posted" | "pending",
+    })),
+  };
+}
+
+/**
+ * One round trip per request. The session email comes from the verified JWT claims
+ * (checked locally, no auth-server call; the proxy already refreshed the session),
+ * and the four portal RPCs run in parallel. For a normal LP that is everything the
+ * portal needs. Only an admin picking someone to view as needs a second call.
+ * Cached per request only, so nothing is ever shared between users.
+ */
+const loadInvestorBase = cache(async () => {
   const supabase = await createInvestorClient();
   if (!supabase) return null;
-  const { data: auth } = await supabase.auth.getUser();
-  const email = auth.user?.email?.trim() ?? "";
+  const { data: claims } = await supabase.auth.getClaims();
+  const email = typeof claims?.claims?.email === "string" ? claims.claims.email.trim() : "";
   if (!email) return null;
-  const isStaff = isMachineSpiritEmail(email);
-  const { data: isAdmin } = await supabase.rpc("am_i_admin");
-  if (isAdmin !== true) return { email, isAdmin: false, isStaff, lps: [] };
-  const { data: lps } = await supabase.rpc("admin_lp_list");
-  return { email, isAdmin: true, isStaff, lps: (lps ?? []) as { id: string; name: string }[] };
+  const [admin, list, position, contributions] = await Promise.all([
+    supabase.rpc("am_i_admin") as unknown as PromiseLike<RpcRow<boolean>>,
+    supabase.rpc("admin_lp_list") as unknown as PromiseLike<RpcRow<{ id: string; name: string }[]>>,
+    supabase.rpc("my_lp_position", {}).maybeSingle<PositionRow>() as unknown as PromiseLike<RpcRow<PositionRow>>,
+    supabase.rpc("lp_contributions", {}) as unknown as PromiseLike<RpcRow<ContributionRow[]>>,
+  ]);
+  const isAdmin = admin.data === true;
+  const viewer: InvestorViewer = {
+    email,
+    isAdmin,
+    isStaff: isMachineSpiritEmail(email),
+    lps: isAdmin ? (list.data ?? []) : [],
+  };
+  const own = !isAdmin && !position.error && position.data && !contributions.error
+    ? toPosition(position.data, contributions.data ?? [])
+    : null;
+  return { supabase, viewer, own };
+});
+
+/** Signed-in viewer: admin status and switcher list come from the database, never the client. */
+export const getInvestorViewer = cache(async (): Promise<InvestorViewer | null> => {
+  return (await loadInvestorBase())?.viewer ?? null;
 });
 
 /**
@@ -50,34 +92,20 @@ export const getInvestorViewer = cache(async (): Promise<InvestorViewer | null> 
  * never sent). Admins pass view_as; the SQL functions refuse it for anyone else.
  */
 export const getInvestorPosition = cache(async (viewAs?: string): Promise<InvestorPosition | null> => {
-  const viewer = await getInvestorViewer();
-  if (!viewer) return null;
-  const supabase = await createInvestorClient();
-  if (!supabase) return null;
-  const target = viewer.isAdmin
-    ? (viewAs && UUID.test(viewAs) && viewer.lps.some((lp) => lp.id === viewAs) ? viewAs : viewer.lps[0]?.id)
-    : undefined;
-  if (viewer.isAdmin && !target) return null;
-  const args = target ? { view_as: target } : {};
+  const base = await loadInvestorBase();
+  if (!base) return null;
+  const { supabase, viewer, own } = base;
+  if (!viewer.isAdmin) return own;
+  const target = viewAs && UUID.test(viewAs) && viewer.lps.some((lp) => lp.id === viewAs) ? viewAs : viewer.lps[0]?.id;
+  if (!target) return null;
+  const args = { view_as: target };
 
   const [position, contributions] = await Promise.all([
-    supabase.rpc("my_lp_position", args).maybeSingle<{ lp_id: string; name: string; contributed: string; ownership: string }>(),
+    supabase.rpc("my_lp_position", args).maybeSingle<PositionRow>(),
     supabase.rpc("lp_contributions", args),
   ]);
   if (position.error || !position.data || contributions.error) return null;
-
-  return {
-    lpId: position.data.lp_id,
-    name: position.data.name,
-    contributed: Number(position.data.contributed),
-    ownership: Number(position.data.ownership),
-    contributions: ((contributions.data ?? []) as { id: string; contributed_on: string; amount: string; status: string }[]).map((row) => ({
-      id: row.id,
-      contributedOn: row.contributed_on,
-      amount: Number(row.amount),
-      status: row.status as "posted" | "pending",
-    })),
-  };
+  return toPosition(position.data, (contributions.data ?? []) as ContributionRow[]);
 });
 
 export const requireInvestorViewer = cache(async () => {
