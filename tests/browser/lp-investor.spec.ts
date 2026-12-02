@@ -70,16 +70,16 @@ test("the login loader stays centered under the logo", async ({ page }) => {
   expect(Math.abs(loaderCenter - logoCenter)).toBeLessThanOrEqual(2);
 });
 
-test("defaults to dark theme and swaps a matching favicon on toggle", async ({ page }) => {
+test("defaults to light theme and swaps a matching favicon on toggle", async ({ page }) => {
   await page.goto("/lp-login");
-  await expect(page.locator("html")).toHaveAttribute("data-site-theme", "dark");
-  await expectThemeFavicons(page, "dark");
-  await page.getByRole("button", { name: /Switch to light mode/ }).click();
   await expect(page.locator("html")).toHaveAttribute("data-site-theme", "light");
   await expectThemeFavicons(page, "light");
   await page.getByRole("button", { name: /Switch to dark mode/ }).click();
   await expect(page.locator("html")).toHaveAttribute("data-site-theme", "dark");
   await expectThemeFavicons(page, "dark");
+  await page.getByRole("button", { name: /Switch to light mode/ }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-site-theme", "light");
+  await expectThemeFavicons(page, "light");
 });
 
 test("email sign-in never reveals whether an address is an LP", async ({ page }) => {

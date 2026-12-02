@@ -17,9 +17,9 @@ function getTheme(): SiteTheme {
     const stored = window.sessionStorage.getItem(STORAGE_KEY);
     if (stored === "light" || stored === "dark") return stored;
   } catch {
-    // Dark remains the default when storage is disabled.
+    // Light remains the default when storage is disabled.
   }
-  return "dark";
+  return "light";
 }
 
 function subscribe(onChange: () => void) {
@@ -39,7 +39,7 @@ function subscribe(onChange: () => void) {
 }
 
 function getServerTheme(): SiteTheme {
-  return "dark";
+  return "light";
 }
 
 export function setSiteTheme(nextTheme: SiteTheme) {
