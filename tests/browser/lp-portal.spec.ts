@@ -481,11 +481,12 @@ test("protects, authenticates, shows the investment graph, and opens an investme
   await expect(page.getByRole("heading", { name: "Checked and held flat" })).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Basis of preparation" })).toHaveCount(0);
   await expect(page.locator(".lp-figure-index")).toHaveCount(0);
-  // Company names in the letter are linked to their websites (new tab).
+  // First mentions of portfolio companies in the letter link to the company drawer.
   // The copy otherwise stays unadorned prose; figures live below the letter.
-  const updateCompanyLinks = page.locator(".lp-update-article-copy a");
+  const updateCompanyLinks = page.locator(".lp-update-article-copy a.lp-company-mention");
   await expect(updateCompanyLinks).not.toHaveCount(0);
-  await expect(updateCompanyLinks.first()).toHaveAttribute("target", "_blank");
+  await expect(updateCompanyLinks.first()).toHaveAttribute("href", /\/lp\?company=/);
+  await expect(updateCompanyLinks.first()).not.toHaveAttribute("target");
   await expect(page.locator(".lp-update-article-copy figure")).toHaveCount(0);
   await expect(page.locator(".lp-update-article-copy aside")).toHaveCount(0);
   await expect(

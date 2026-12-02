@@ -3,8 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { UIIcon } from "@/components/icons";
 import { requireLpSession } from "@/lib/lp-auth";
+import { LinkPortfolioMentions } from "@/components/link-portfolio-mentions";
 import { pageTitle } from "@/lib/page-metadata";
-import { PORTFOLIO } from "@/lib/portfolio";
 import {
   LP_AUGUST_2026_FUND_SNAPSHOT,
   LP_AUGUST_2026_PORTFOLIO_AS_OF,
@@ -36,25 +36,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-function companyWebsite(name: string) {
-  const compact = name.toLocaleLowerCase().replace(/\s+/g, "");
-  const company = PORTFOLIO.find(
-    (entry) => entry.name.toLocaleLowerCase().replace(/\s+/g, "") === compact,
-  );
-  if (!company?.href.startsWith("https://")) {
-    throw new Error(`Missing company website for investor update link: ${name}`);
-  }
-  return company.href;
-}
-
-function CompanyLink({ name }: { name: string }) {
-  return (
-    <a href={companyWebsite(name)} target="_blank" rel="noreferrer">
-      {name}
-    </a>
-  );
-}
-
 function currency(value: number) {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
@@ -68,7 +49,7 @@ function OctoberUpdateCopy() {
   const snapshot = LP_OCTOBER_2026_FUND_SNAPSHOT;
 
   return (
-    <>
+    <LinkPortfolioMentions>
       <p>To our investors,</p>
 
       <p>
@@ -87,7 +68,7 @@ function OctoberUpdateCopy() {
       </p>
 
       <p>
-        <strong>We invested in <CompanyLink name="Chef Robotics" />.</strong> The company builds flexible AI-enabled robotic systems
+        <strong>We invested in Chef Robotics.</strong> The company builds flexible AI-enabled robotic systems
         for food production. Its robots are designed to portion, assemble, and package meals across changing
         menus and ingredients, bringing automation to production work that has historically resisted rigid,
         single-purpose machinery.
@@ -110,8 +91,8 @@ function OctoberUpdateCopy() {
       </p>
 
       <p>
-        The investment extends an existing portfolio theme rather than opening a new one. <CompanyLink name="Apptronik" />, <CompanyLink name="1X" />,
-        {" "}<CompanyLink name="Figure AI" />, <CompanyLink name="Path Robotics" />, <CompanyLink name="Aformic" />, <CompanyLink name="Weave Robotics" />, Chef Robotics, and <CompanyLink name="Standard Bots" /> approach different labor and
+        The investment extends an existing portfolio theme rather than opening a new one. Apptronik, 1X,
+        Figure AI, Path Robotics, Aformic, Weave Robotics, Chef Robotics, and Standard Bots approach different labor and
         production problems, but the underwriting question is consistent: does the company control a
         deployment loop that becomes more valuable and harder to replace as the intelligence improves?
       </p>
@@ -139,7 +120,7 @@ function OctoberUpdateCopy() {
       </p>
 
       <p>
-        <strong>Restated Nov 16, 2026:</strong> <CompanyLink name="Atomarine" /> allocation reduced to $9,303.06 after the SPV was
+        <strong>Restated Nov 16, 2026:</strong> Atomarine allocation reduced to $9,303.06 after the SPV was
         oversubscribed; $696.94 was returned to cash.
       </p>
 
@@ -154,7 +135,7 @@ function OctoberUpdateCopy() {
 
       <p>
         This estimate remains deliberately simple. It applies sourced company-level comparisons to a limited
-        set of positions, keeps the rest at cost, and includes one clearly labeled <CompanyLink name="Anduril" /> scenario
+        set of positions, keeps the rest at cost, and includes one clearly labeled Anduril scenario
         assumption. It is not audited NAV, does not forecast returns, and does not incorporate fees, carry,
         taxes, future dilution, liquidity, or the detailed terms of each instrument.
       </p>
@@ -168,7 +149,7 @@ function OctoberUpdateCopy() {
       <p>Thank you for building this with us.</p>
 
       <p className="lp-update-article-signature">Robert and Hisham</p>
-    </>
+    </LinkPortfolioMentions>
   );
 }
 
@@ -176,7 +157,7 @@ function SeptemberUpdateCopy() {
   const snapshot = LP_SEPTEMBER_2026_FUND_SNAPSHOT;
 
   return (
-    <>
+    <LinkPortfolioMentions>
       <p>To our investors,</p>
 
       <p>
@@ -204,7 +185,7 @@ function SeptemberUpdateCopy() {
       </p>
 
       <p>
-        <CompanyLink name="Higgsfield" /> is the clearest example of an application becoming a production system. We invested again
+        Higgsfield is the clearest example of an application becoming a production system. We invested again
         as the company expanded from AI video generation into an integrated workspace for images, video,
         audio, reusable assets, direction, editing, and multi-step creative work. The models beneath that
         workspace will change. The durable opportunity is the environment in which a creator or enterprise
@@ -212,7 +193,7 @@ function SeptemberUpdateCopy() {
       </p>
 
       <p>
-        <CompanyLink name="Autostep" /> attacks the same transition from inside the enterprise. As companies add agents, the scarce
+        Autostep attacks the same transition from inside the enterprise. As companies add agents, the scarce
         layer becomes measurement: which work consumes time, which workflow should be removed or redesigned,
         where an agent actually returns capacity, and whether the intervention improved an economic outcome.
         Autostep is building a current map of organizational work and a scorecard for what changes it. In a
@@ -220,25 +201,25 @@ function SeptemberUpdateCopy() {
       </p>
 
       <p>
-        Several additions apply that operating-system idea to specific industries. <CompanyLink name="CarSignal" /> connects intake,
-        diagnosis, estimates, scheduling, payments, and follow-up for independent auto shops. <CompanyLink name="TryNearby" /> coordinates local creators and local businesses as a recurring distribution
+        Several additions apply that operating-system idea to specific industries. CarSignal connects intake,
+        diagnosis, estimates, scheduling, payments, and follow-up for independent auto shops. TryNearby coordinates local creators and local businesses as a recurring distribution
         network. These are attractive when the product becomes the place where the job is completed, not a
         feature a system of record can absorb without consequence.
       </p>
 
       <p>
-        The data layer is also becoming more specialized. <CompanyLink name="Datoric" /> is building licensed, traceable multimodal
+        The data layer is also becoming more specialized. Datoric is building licensed, traceable multimodal
         datasets for robotics, world models, and voice systems, where provenance and consent have to travel
-        with the data. <CompanyLink name="Familiar Labs" /> is treating dubbing as preservation of a performance across languages,
-        not merely translation. <CompanyLink name="Rasyn" /> combines computational candidate generation with experimental
+        with the data. Familiar Labs is treating dubbing as preservation of a performance across languages,
+        not merely translation. Rasyn combines computational candidate generation with experimental
         validation for chemical discovery. In each case, the moat depends on the production process and
         feedback loop around the data, not the existence of a model endpoint.
       </p>
 
       <p>
-        <strong>Physical systems remain central.</strong> <CompanyLink name="Path Robotics" /> is building adaptive autonomous welding
-        around a purpose-built foundation model. <CompanyLink name="Ultrasonium" /> is pursuing a new metals-manufacturing process.
-        {" "}<CompanyLink name="Molagri" /> is engineering precise biological crop protection. We also added a second <CompanyLink name="Blue Origin" /> position
+        <strong>Physical systems remain central.</strong> Path Robotics is building adaptive autonomous welding
+        around a purpose-built foundation model. Ultrasonium is pursuing a new metals-manufacturing process.
+        Molagri is engineering precise biological crop protection. We also added a second Blue Origin position
         through a separate vehicle, increasing our exposure to reusable launch, engines, lunar systems, and
         space infrastructure. These companies face slower iteration, manufacturing risk, regulation, and
         capital intensity. Those constraints are real, but they can also create durable advantage once a
@@ -277,7 +258,7 @@ function SeptemberUpdateCopy() {
       </p>
 
       <p>
-        <strong>Restated October 19, 2026.</strong> AngelList previously confirmed that the <CompanyLink name="Apptronik" /> SPV was
+        <strong>Restated October 19, 2026.</strong> AngelList previously confirmed that the Apptronik SPV was
         oversubscribed, reducing our $30,000.00 allocation to $29,222.00 and crediting $778.00 to our AngelList
         Investor Account. The owner has now confirmed the final allocation is $20,766.24. We reduced recorded
         cost by another $8,455.76 and updated the directional value estimate proportionally. The original
@@ -295,21 +276,21 @@ function SeptemberUpdateCopy() {
       </p>
 
       <p>
-        <strong>Restated Nov 16, 2026:</strong> <CompanyLink name="Atomarine" /> allocation reduced to $9,303.06 after the SPV was
+        <strong>Restated Nov 16, 2026:</strong> Atomarine allocation reduced to $9,303.06 after the SPV was
         oversubscribed; $696.94 was returned to cash.
       </p>
 
       <p>
         The change from the August letter includes {currency(snapshot.newInvestedCostSinceAugust)} across the
         fourteen additions and a {currency(snapshot.reconciliationAdjustmentSinceAugust)}{" "}correction to
-        {" "}<CompanyLink name="Positron" />&apos;s recorded cost. Those additions and the correction remain at cost in the current estimate.
+        Positron&apos;s recorded cost. Those additions and the correction remain at cost in the current estimate.
         That is why gross value increased while the current value multiple moved from 1.12× to 1.10×: the
         denominator grew, not because an existing mark was reduced.
       </p>
 
       <p>
         The estimate remains deliberately simple. It applies sourced company-level comparisons to a limited
-        set of positions, keeps the rest at cost, and includes one clearly labeled <CompanyLink name="Anduril" /> scenario assumption.
+        set of positions, keeps the rest at cost, and includes one clearly labeled Anduril scenario assumption.
         It is not audited NAV, does not forecast returns, and does not incorporate fees, carry, taxes, future
         dilution, liquidity, or the detailed terms of each instrument.
       </p>
@@ -331,7 +312,7 @@ function SeptemberUpdateCopy() {
       <p>Thank you for building this with us.</p>
 
       <p className="lp-update-article-signature">Robert and Hisham</p>
-    </>
+    </LinkPortfolioMentions>
   );
 }
 
@@ -359,7 +340,7 @@ export default async function LpInvestorUpdatePage({ params }: PageProps) {
       </header>
 
       <div className="lp-update-article-copy">
-        {slug === "october-2026" ? <OctoberUpdateCopy /> : slug === "september-2026" ? <SeptemberUpdateCopy /> : <>
+        {slug === "october-2026" ? <OctoberUpdateCopy /> : slug === "september-2026" ? <SeptemberUpdateCopy /> : <LinkPortfolioMentions>
         <p>To our investors,</p>
 
         <p>
@@ -398,25 +379,25 @@ export default async function LpInvestorUpdatePage({ params }: PageProps) {
         </p>
 
         <p>
-          The portfolio reflects that test. <CompanyLink name="OpenAI" /> gives us exposure to the frontier model layer. <CompanyLink name="Starcloud" /> is
+          The portfolio reflects that test. OpenAI gives us exposure to the frontier model layer. Starcloud is
           trying to move data centers into orbit, where power and the physical environment become part of the
-          compute system. <CompanyLink name="Anduril" /> combines autonomy, software, and manufacturing into defense products that
+          compute system. Anduril combines autonomy, software, and manufacturing into defense products that
           must work outside a demo. These companies operate at different layers, but each controls more than an
           application interface.
         </p>
 
         <p>
-          Robotics is the clearest expression of the thesis. Our positions in <CompanyLink name="1X" />, <CompanyLink name="Figure AI" />, <CompanyLink name="Apptronik" />, and
-          {" "}<CompanyLink name="Weave Robotics" /> are competing approaches to turning models into useful physical work. <CompanyLink name="Aformic" /> in
-          logistics and <CompanyLink name="Budbreak Innovations" /> in agriculture apply the same idea to narrower jobs. The value is
+          Robotics is the clearest expression of the thesis. Our positions in 1X, Figure AI, Apptronik, and
+          Weave Robotics are competing approaches to turning models into useful physical work. Aformic in
+          logistics and Budbreak Innovations in agriculture apply the same idea to narrower jobs. The value is
           not the demo. It is the deployed hardware, manufacturing, field data, workflow integration, and
           customer trust accumulated over time.
         </p>
 
         <p>
-          AI systems and automation need large amounts of reliable power. <CompanyLink name="Aalo Atomics" /> and <CompanyLink name="Apollo Atomics" /> are
-          working to make nuclear power repeatable and factory-built. <CompanyLink name="Quaise Energy" /> is pursuing superhot
-          geothermal, while <CompanyLink name="Exowatt" /> is building modular power and storage. We do not own them simply because
+          AI systems and automation need large amounts of reliable power. Aalo Atomics and Apollo Atomics are
+          working to make nuclear power repeatable and factory-built. Quaise Energy is pursuing superhot
+          geothermal, while Exowatt is building modular power and storage. We do not own them simply because
           energy demand is rising. Each still has to prove a credible technical path, the ability to build, and
           economics that can support a durable company.
         </p>
@@ -460,7 +441,7 @@ export default async function LpInvestorUpdatePage({ params }: PageProps) {
         <p>Thank you for building this with us.</p>
 
         <p className="lp-update-article-signature">Robert and Hisham</p>
-        </>}
+        </LinkPortfolioMentions>}
       </div>
 
       <footer className="lp-update-article-footer">
