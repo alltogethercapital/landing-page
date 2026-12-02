@@ -650,7 +650,13 @@ test("renders the login, portfolio, and detail views at every supported layout",
     const formBox = await page.locator(".lp-login-form").boundingBox();
     const inputBox = await loginInput.boundingBox();
     expect(formBox).not.toBeNull();
-    expect(inputBox!.height).toBeLessThanOrEqual(32);
+    if (viewport.width <= 768) {
+      // Touch layouts: thumb-sized field; 16px type so iOS never zooms on focus.
+      expect(inputBox!.height).toBeGreaterThanOrEqual(44);
+      expect(await loginInput.evaluate((el) => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(16);
+    } else {
+      expect(inputBox!.height).toBeLessThanOrEqual(32);
+    }
     expect(Math.abs(inputBox!.width - formBox!.width)).toBeLessThanOrEqual(2);
     const login = page.getByRole("button", { name: /Get sign-in link/ });
     await expect(login).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
@@ -711,7 +717,7 @@ test("renders the login, portfolio, and detail views at every supported layout",
 
     const navBox = await page.locator(".lp-portal-nav").boundingBox();
     expect(navBox).not.toBeNull();
-    if (viewport.width <= 719) {
+    if (viewport.width <= 899) {
       expect(navBox!.height).toBeLessThanOrEqual(110);
     } else {
       expect(navBox!.height).toBeGreaterThan(120);
@@ -731,7 +737,7 @@ test("renders the login, portfolio, and detail views at every supported layout",
     await expect(page.locator(".lp-company-allocation-view .lp-figure-bar-row")).toHaveCount(62);
     await expect(page.locator(".lp-company-allocation-view .pf-tile")).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
-    if (viewport.name === "phone") {
+    if (viewport.width <= 768) {
       await page.screenshot({
         path: "output/playwright/lp-portal/company-allocation-phone.png",
         fullPage: true,
