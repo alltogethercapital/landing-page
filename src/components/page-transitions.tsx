@@ -15,7 +15,7 @@ import { useEffect, useRef } from "react";
  * The browser holds the old frame only until the new route commits, capped at
  * MAX_HOLD_MS, so a slow server render never blocks navigation behind the animation.
  */
-const MAX_HOLD_MS = 300;
+const MAX_HOLD_MS = 150;
 
 type Direction = "forward" | "back" | "same";
 

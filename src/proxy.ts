@@ -25,8 +25,10 @@ async function emailSession(request: NextRequest) {
       },
     },
   });
-  const { data } = await supabase.auth.getUser();
-  if (!data.user) return null;
+  // Verifies the JWT locally against the project's signing keys (no auth-server round
+  // trip on every navigation) and still refreshes an expired session.
+  const { data } = await supabase.auth.getClaims();
+  if (!data?.claims?.sub) return null;
   response.headers.set("Cache-Control", "no-store, private");
   return response;
 }

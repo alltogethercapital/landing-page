@@ -17,6 +17,9 @@ const legacyHosts = [
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1"],
+  // Revisiting a portal tab within 30s reuses its page instead of asking the server again.
+  // The router cache lives in the browser tab, never shared, and a sign-out is a full page load.
+  experimental: { staleTimes: { dynamic: 30 } },
   images: {
     qualities: [90],
     formats: ["image/avif", "image/webp"],
