@@ -192,22 +192,22 @@ body {
 
 /* One reading face throughout; Atlas is reserved for glyphs and machine data. */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   --scrollbar-size: 6px;
   --scrollbar-thumb: color-mix(in srgb, var(--cog-ink) 28%, transparent);
   --scrollbar-thumb-hover: color-mix(in srgb, var(--cog-ink) 46%, transparent);
-  --cog-bg: #141714;
-  --cog-field: #20241f;
-  --cog-edge: #0d100d;
-  --cog-static-fine: 0.12;
-  --cog-static-coarse: 0.08;
-  --cog-ink: #fcfdf7;
-  --cog-muted: #eef1e8;
-  --cog-line: rgba(247, 246, 243, 0.2);
-  --cog-hover: rgba(247, 246, 243, 0.055);
-  --cog-logo-filter: grayscale(1) invert(1) contrast(1.15);
+  --cog-bg: #e3e5e0;
+  --cog-field: #f9f9f4;
+  --cog-edge: #cbd1c6;
+  --cog-static-fine: 0.07;
+  --cog-static-coarse: 0.032;
+  --cog-ink: #1e251c;
+  --cog-muted: #384332;
+  --cog-line: rgba(25, 25, 25, 0.17);
+  --cog-hover: rgba(25, 25, 25, 0.045);
+  --cog-logo-filter: grayscale(1) contrast(1.2);
   --cog-accent: var(--cog-ink);
-  --cog-dark: #fcfdf7;
+  --cog-dark: #1e251c;
   --cog-mono: var(--font-atlas-typewriter), ui-monospace, "SF Mono", Menlo, monospace;
   --site-max: 1520px;
   --site-control-inset: 32px;

@@ -57,7 +57,7 @@ export function applySiteFavicons(theme: SiteTheme) {
   upsert("apple-touch-icon", pack.apple, undefined, "180x180");
 }
 
-// New sessions start dark. An explicit choice persists for this tab.
+// New sessions start light. An explicit choice persists for this tab.
 // Favicons are pointed at the matching mark in the same tick, and again if
 // the framework injects its own <link rel=icon>, so the tab icon matches first paint.
 export const SITE_THEME_SCRIPT = `(() => {
@@ -67,7 +67,7 @@ export const SITE_THEME_SCRIPT = `(() => {
     try { theme = sessionStorage.getItem('${SITE_THEME_STORAGE_KEY}'); } catch {}
   }
   if (theme !== 'light' && theme !== 'dark') {
-    theme = 'dark';
+    theme = 'light';
   }
   document.documentElement.dataset.siteTheme = theme;
   const packs = {
