@@ -3530,6 +3530,19 @@ html[data-site-theme="dark"] .cog-wordmark-name {
   text-underline-offset: 3px;
 }
 
+.lp-update-article-copy a.lp-company-mention {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--lp-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 160ms ease;
+}
+
+.lp-update-article-copy a.lp-company-mention:hover {
+  text-decoration-color: currentColor;
+}
+
 .lp-update-article-signature {
   margin-top: 44px !important;
 }
