@@ -329,3 +329,86 @@
     display: none;
   }
 }
+
+/* ---- No overlap, no truncation in portal tables ----
+   Name columns are sized for their longest label ("Finalizing allocation",
+   "Robotics and industrial systems"), so text never reaches the next column
+   and never needs an ellipsis. */
+.lp-allocation { container-type: inline-size; }
+
+.lp-allocation-name,
+.lp-figure-bar-label,
+.lp-figure-bar-label > a,
+.lp-figure-bar-label small {
+  overflow: visible;
+  text-overflow: clip;
+}
+
+.lp-figure-bar-label > a,
+.lp-figure-bar-label small { flex: none; }
+
+/* Allocation legend: fixed numeric columns, the shaded name column fills the rest. */
+.lp-allocation-legend li {
+  grid-template-columns: 10px minmax(0, 1fr) 64px 48px;
+  background-size: calc(100% - 127px) 100%;
+}
+.lp-allocation-legend-head { grid-template-columns: 10px minmax(0, 1fr) 64px 48px; }
+
+/* Two legend columns only when each has room for a full name. */
+@container (max-width: 859px) {
+  .lp-allocation-legend-wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .lp-allocation-legend-wrap .lp-allocation-legend-col + .lp-allocation-legend-col .lp-allocation-legend-head {
+    display: none;
+  }
+}
+
+/* Company-name column for bar lists (investments, insights). Phones keep the
+   stacked layout from lp-release.css. */
+:root { --lp-bar-name-col: 232px; }
+@media (min-width: 640px) {
+  .lp-company-allocation-head,
+  .lp-figure-bars-head,
+  .lp-company-allocation-view .msc-table-head,
+  .lp-company-allocation-view .lp-figure-bar-row,
+  .lp-figure-section .lp-figure-bar-row { grid-template-columns: var(--lp-bar-name-col) minmax(0, 1fr) 64px; }
+  .lp-company-allocation-view .lp-figure-bar-row,
+  .lp-figure-section .lp-figure-bar-row { background-size: var(--lp-bar-name-col) 100%; }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  :root { --lp-bar-name-col: 224px; }
+  .lp-company-allocation-head,
+  .lp-figure-bars-head,
+  .lp-company-allocation-view .msc-table-head,
+  .lp-company-allocation-view .lp-figure-bar-row,
+  .lp-figure-section .lp-figure-bar-row { gap: 12px; }
+}
+
+.lp-figure-compact dt,
+.lp-figure-compact dd { overflow: visible; text-overflow: clip; }
+
+/* Two-up compact tables need ~290px each; below that they stack. */
+@media (max-width: 899px) {
+  .lp-figure-quad { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+}
+
+/* Update titles are prose, not figures: on very narrow phones they wrap
+   instead of being cut off. */
+.lp-update-row-title { overflow: visible; text-overflow: clip; }
+@media (max-width: 419px) {
+  .lp-update-row-title { white-space: normal; }
+}
+
+@media (max-width: 359px) {
+  .lp-allocation-legend li,
+  .lp-allocation-legend-head { grid-template-columns: 8px minmax(0, 1fr) 56px 44px; gap: 8px; }
+  .lp-allocation-legend li { background-size: calc(100% - 104px) 100%; }
+}
+
+@media (min-width: 640px) and (max-width: 899px) {
+  .lp-update-head,
+  .lp-update-rows a { grid-template-columns: 40px 96px minmax(0, 1fr) 16px; gap: 10px; }
+}
