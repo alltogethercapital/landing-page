@@ -105,7 +105,7 @@ export default async function LpPortfolioPage({ searchParams }: LpPortfolioPageP
       key: "aum",
       tooltipId: "lp-aum-tooltip",
       label: "AUM",
-      description: "Capital contributed by LPs: recorded AUM $950,000, including a $25,000 contribution dated November 30, 2026, not yet posted to Chase ••2128. Excludes the $4,145 expense deposits and gifted positions.",
+      description: "Capital contributed by LPs: recorded AUM $1,100,000, including $175,000 of contributions dated November 30 and December 1, 2026, not yet posted to Chase ••2128. Excludes the $4,145 expense deposits and gifted positions.",
       value: LP_AUM,
       format: "usd",
       primary: true,

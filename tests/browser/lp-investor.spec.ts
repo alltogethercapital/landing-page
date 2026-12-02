@@ -38,7 +38,7 @@ test("staff fund sessions have no view toggle", async ({ page }) => {
   await page.goto("/lp?view=me&as=00000000-0000-4000-8000-000000000000");
   await expect(page.getByRole("group", { name: "Portfolio view" })).toHaveCount(0);
   await expect(page.getByLabel("Viewing as")).toHaveCount(0);
-  await expect(page.getByRole("definition").first()).toHaveText("$950,000");
+  await expect(page.getByRole("definition").first()).toHaveText("$1,100,000");
 });
 
 async function expectThemeFavicons(page: Page, theme: "dark" | "light") {
