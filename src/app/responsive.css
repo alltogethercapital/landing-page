@@ -1,0 +1,504 @@
+/* Responsive tiers. Loaded last. Each tier is built for its device, not stretched:
+     phone            ≤ 599   top bar + thumb-reach controls, bottom tabs in the portal
+     tablet portrait  600–899 one fixed top bar, wide single column
+     tablet landscape 900–1199 compact sidebar layout (existing)
+     desktop          ≥ 1200  unchanged
+   Hit areas are 44px on touch; visual density stays compact. */
+
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --bar-height: 56px;
+  --bar-fill: color-mix(in srgb, var(--cog-bg) 93%, transparent);
+}
+
+html { -webkit-text-size-adjust: 100%; }
+
+/* ---------- Touch behaviour (every touch device) ---------- */
+@media (hover: none) and (pointer: coarse) {
+  a, button, [role="button"], [role="tab"], [role="option"], summary, label, input, select, textarea {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Inputs stay ≥16px so iOS never zooms on focus. */
+  input, select, textarea { font-size: 16px !important; }
+}
+
+/* ---------- Phone + tablet portrait: one fixed, blurred top bar ---------- */
+@media (max-width: 899px) {
+  :root { --mobile-header-height: calc(var(--bar-height) + var(--safe-top)); }
+
+  .cog-mobile-header {
+    position: fixed;
+    height: calc(var(--bar-height) + var(--safe-top));
+    padding: var(--safe-top) calc(var(--mobile-gutter) + var(--safe-right)) 0 calc(var(--mobile-gutter) + var(--safe-left));
+    background: var(--bar-fill);
+    -webkit-backdrop-filter: blur(14px) saturate(1.15);
+    backdrop-filter: blur(14px) saturate(1.15);
+    border-bottom: 0;
+    box-shadow: inset 0 -1px 0 var(--cog-line);
+  }
+  .cog-mobile-nav[aria-modal="true"] .cog-mobile-header { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+
+  .cog-search-trigger:not(.cog-search-trigger--portal),
+  .site-theme-toggle:not(.site-theme-toggle--portal) {
+    position: fixed;
+    top: calc(6px + var(--safe-top));
+    z-index: 55;
+    width: 44px;
+    height: 44px;
+  }
+  .cog-mobile-menu-button { top: calc(6px + var(--safe-top)); width: 44px; height: 44px; }
+}
+
+.lp-nav-short { display: none; }
+
+/* ---------- LP portal · tablet portrait: top bar with inline tabs ---------- */
+@media (min-width: 600px) and (max-width: 899px) {
+  .lp-portal-page { --mobile-gutter: 32px; --lp-rail-end: 0px; }
+  html .lp-portal-page .lp-portal-shell { margin-left: 0; }
+  html .lp-portal-page .lp-portal-nav {
+    flex-direction: row;
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 80;
+    width: auto;
+    height: calc(var(--bar-height) + var(--safe-top));
+    margin: 0;
+    padding: var(--safe-top) calc(var(--mobile-gutter) + 100px + var(--safe-right)) 0 calc(var(--mobile-gutter) + var(--safe-left));
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    background: var(--bar-fill);
+    -webkit-backdrop-filter: blur(14px) saturate(1.15);
+    backdrop-filter: blur(14px) saturate(1.15);
+    box-shadow: inset 0 -1px 0 var(--lp-line);
+    border: 0;
+  }
+  html .lp-portal-page .lp-portal-nav-logo { position: static; margin: 0; min-height: 44px; flex: none; }
+  html .lp-portal-page .lp-portal-nav nav { position: static; display: flex; flex-direction: row; align-items: center; gap: 2px; margin: 0; }
+  html .lp-portal-page .lp-portal-nav nav a,
+  html .lp-portal-page .lp-portal-nav nav a.is-active {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 12px;
+    font-size: 14px;
+    color: var(--nav-muted);
+  }
+  html .lp-portal-page .lp-portal-nav nav a[aria-current="page"] { color: var(--cog-ink); }
+  html .lp-portal-page .lp-portal-nav nav a[aria-current="page"]::before {
+    display: block;
+    top: auto;
+    bottom: 4px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    height: 2px;
+    transform: none;
+  }
+  html .lp-portal-page .lp-portal-nav form { position: static; margin: 0 0 0 auto; }
+  html .lp-portal-page .lp-portal-nav form button {
+    min-height: 44px;
+    margin: 0;
+    padding: 0 10px;
+    border: 0;
+    font-size: 13px;
+    color: var(--nav-muted);
+    white-space: nowrap;
+  }
+  .site-theme-toggle--portal,
+  .cog-search-trigger--portal {
+    position: fixed;
+    top: calc(6px + var(--safe-top));
+    width: 44px;
+    height: 44px;
+    z-index: 90;
+  }
+  .cog-search-trigger--portal { right: calc(var(--mobile-gutter) - 10px + var(--safe-right)); }
+  .site-theme-toggle--portal { right: calc(var(--mobile-gutter) + 34px + var(--safe-right)); }
+  .lp-portal-page .lp-portal-shell {
+    padding: calc(var(--bar-height) + var(--safe-top) + 28px) calc(var(--mobile-gutter) + var(--safe-right)) 48px calc(var(--mobile-gutter) + var(--safe-left));
+  }
+}
+
+/* ---------- LP portal · phone: top bar + bottom tab bar ---------- */
+@media (max-width: 599px) {
+  .lp-portal-page {
+    --tab-height: calc(56px + var(--safe-bottom));
+    --mobile-gutter: 20px;
+  }
+  html .lp-portal-page .lp-portal-nav {
+    position: relative;
+    z-index: 80;
+    display: block;
+    width: auto;
+    height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  /* Top bar */
+  html .lp-portal-page .lp-portal-nav::before,
+  html .lp-portal-page .lp-portal-nav::after {
+    content: "";
+    position: fixed;
+    left: 0;
+    right: 0;
+    z-index: 80;
+    background: var(--bar-fill);
+    -webkit-backdrop-filter: blur(14px) saturate(1.15);
+    backdrop-filter: blur(14px) saturate(1.15);
+    pointer-events: none;
+  }
+  html .lp-portal-page .lp-portal-nav::before {
+    top: 0;
+    height: calc(var(--bar-height) + var(--safe-top));
+    box-shadow: inset 0 -1px 0 var(--lp-line);
+  }
+  /* Tab bar */
+  html .lp-portal-page .lp-portal-nav::after {
+    bottom: 0;
+    height: var(--tab-height);
+    box-shadow: inset 0 1px 0 var(--lp-line);
+  }
+  html .lp-portal-page .lp-portal-nav-logo {
+    position: fixed;
+    z-index: 85;
+    top: var(--safe-top);
+    left: calc(var(--mobile-gutter) + var(--safe-left));
+    display: flex;
+    align-items: center;
+    height: var(--bar-height);
+    min-height: 44px;
+    margin: 0;
+  }
+  html .lp-portal-page .lp-portal-nav nav {
+    position: fixed;
+    z-index: 85;
+    left: 0;
+    bottom: 0;
+    width: 75%;
+    height: var(--tab-height);
+    padding-bottom: var(--safe-bottom);
+    padding-left: var(--safe-left);
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  html .lp-portal-page .lp-portal-nav nav a,
+  html .lp-portal-page .lp-portal-nav nav a.is-active {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    margin: 0;
+    padding: 0 4px;
+    font-size: 13px;
+    white-space: nowrap;
+    color: var(--nav-muted);
+    transition: color 140ms ease;
+  }
+  html .lp-portal-page .lp-portal-nav nav a[aria-current="page"] { color: var(--cog-ink); font-weight: 500; }
+  html .lp-portal-page .lp-portal-nav nav a[aria-current="page"]::before {
+    display: block;
+    top: 0;
+    left: 22%;
+    right: 22%;
+    width: auto;
+    height: 2px;
+    transform: none;
+  }
+  html .lp-portal-page .lp-nav-long { display: none; }
+  html .lp-portal-page .lp-nav-short { display: inline; }
+  html .lp-portal-page .lp-portal-nav form {
+    position: fixed;
+    z-index: 85;
+    right: 0;
+    bottom: 0;
+    width: 25%;
+    height: var(--tab-height);
+    padding-bottom: var(--safe-bottom);
+    padding-right: var(--safe-right);
+    margin: 0;
+  }
+  html .lp-portal-page .lp-portal-nav form button {
+    width: 100%;
+    height: 56px;
+    min-height: 56px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 13px;
+    color: var(--nav-muted);
+    white-space: nowrap;
+  }
+  .site-theme-toggle--portal,
+  .cog-search-trigger--portal {
+    position: fixed;
+    top: calc(6px + var(--safe-top));
+    width: 44px;
+    height: 44px;
+    z-index: 90;
+  }
+  .cog-search-trigger--portal { right: calc(var(--mobile-gutter) - 10px + var(--safe-right)); }
+  .site-theme-toggle--portal { right: calc(var(--mobile-gutter) + 34px + var(--safe-right)); }
+  .lp-portal-page .lp-portal-shell {
+    padding: calc(var(--bar-height) + var(--safe-top) + 22px) calc(var(--mobile-gutter) + var(--safe-right)) calc(var(--tab-height) + 28px) calc(var(--mobile-gutter) + var(--safe-left));
+  }
+}
+
+/* ---------- LP portal · shared touch sizing ---------- */
+@media (max-width: 1199px) {
+  /* Info glyphs stay 12–14px; the hit area is 44px. */
+  .lp-summary-term {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+    margin: -15px -15px -15px -9px;
+  }
+}
+@media (max-width: 899px) {
+  .lp-tip:not(.lp-tip--value) .lp-tip-trigger { width: 44px; height: 44px; margin: -11px -16px -11px -11px; }
+  .lp-tab,
+  .lp-allocation-toggle button { min-height: 44px; }
+  .lp-view-toggle button { min-height: 44px; }
+}
+
+/* ---------- LP portal · summary tiles: 2×2 below desktop ---------- */
+@media (max-width: 1100px) {
+  .lp-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); position: relative; }
+  .lp-summary-grid > div {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 14px 16px;
+    border-top: 0;
+    border-left: 0;
+  }
+  .lp-summary-grid > div:nth-child(even) { border-left: 1px solid var(--lp-line); padding-left: 16px; }
+  .lp-summary-grid > div:nth-child(n + 3) { border-top: 1px solid var(--lp-line); }
+  .lp-summary-grid dd { font-size: 24px; }
+  .lp-summary-grid .lp-summary-metric--primary dd { font-size: 24px; }
+  .lp-summary-grid .lp-summary-tooltip,
+  .lp-summary-grid > div:nth-child(n + 3) .lp-summary-tooltip {
+    left: 0;
+    right: 0;
+    width: auto;
+    max-width: none;
+    top: calc(100% + 6px);
+  }
+}
+@media (max-width: 599px) {
+  .lp-summary-grid > div { padding: 12px 12px; gap: 4px; }
+  .lp-summary-grid > div:nth-child(even) { padding-left: 14px; }
+  .lp-summary-grid dd { font-size: 21px; }
+  .lp-summary-grid .lp-summary-metric--primary dd { font-size: 21px; }
+  .lp-summary-grid dt { font-size: 11px; }
+}
+
+/* ---------- LP portal · section tabs fill the width on phones ---------- */
+@media (max-width: 599px) {
+  .lp-tabs-list { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding-inline: 0; gap: 0; }
+  .lp-tab { justify-content: center; padding-inline: 4px; }
+}
+
+/* ---------- LP portal · lists: one line per row on phones ---------- */
+@media (max-width: 639px) {
+  .lp-company-allocation-head,
+  .lp-figure-bars-head,
+  .lp-company-allocation-view .msc-table-head,
+  .lp-company-allocation-view .lp-figure-bar-row,
+  .lp-figure-section .lp-figure-bar-row {
+    grid-template-columns: minmax(0, 1fr) 64px 64px;
+    gap: 10px;
+    padding-inline: 0;
+  }
+  .lp-company-allocation-head span:first-child { grid-column: auto; }
+  .lp-figure-bar-row { position: relative; min-height: 40px; }
+  .lp-company-allocation-view .lp-figure-bar-row,
+  .lp-figure-section .lp-figure-bar-row { background-size: calc(100% - 143px) 100%; }
+  .lp-figure-bar-label { grid-column: auto; padding-left: 8px; }
+  .lp-figure-bar-track { display: block; text-align: right; }
+  .lp-figure-bar-fill { display: none; }
+  .lp-figure-bar-amount { display: block; text-align: right; }
+  /* Whole row is the tap target. */
+  .lp-company-allocation-view .lp-figure-bar-label a::after { content: ""; position: absolute; inset: 0; }
+}
+
+/* Narrow phones: the name column keeps the name; the series note lives in the row's title. */
+@media (max-width: 479px) {
+  .lp-figure-bar-label small { display: none; }
+  /* Sector list: long category names get the width; numbers hug their content. */
+  .lp-figure-bars-head,
+  .lp-figure-section .lp-figure-bar-row { grid-template-columns: minmax(0, 1fr) 56px 44px; gap: 8px; }
+  .lp-figure-section .lp-figure-bar-row { background-size: calc(100% - 116px) 100%; }
+}
+@media (max-width: 359px) {
+  .lp-figure-section .lp-figure-bar-label { font-size: 11.5px; }
+}
+
+/* ---------- LP portal · Performance table: contained scroll, sticky company ---------- */
+@media (max-width: 599px) {
+  .lp-figure-table-wrap { margin-right: calc((var(--mobile-gutter) + var(--safe-right)) * -1); width: calc(100% + var(--mobile-gutter) + var(--safe-right)); }
+  html .lp-figure-table.lp-figure-table--perf { width: max-content; min-width: 0; }
+  html .lp-figure-table.lp-figure-table--perf thead th,
+  html .lp-figure-table.lp-figure-table--perf tbody th,
+  html .lp-figure-table.lp-figure-table--perf tbody td,
+  html .lp-figure-table.lp-figure-table--perf tfoot th,
+  html .lp-figure-table.lp-figure-table--perf tfoot td { padding-left: 16px; padding-right: 0; font-size: 12.5px; }
+  html .lp-figure-table.lp-figure-table--perf thead th { font-size: 10.5px; letter-spacing: 0.06em; }
+  html .lp-figure-table.lp-figure-table--perf thead th:last-child,
+  html .lp-figure-table.lp-figure-table--perf tbody td:last-child,
+  html .lp-figure-table.lp-figure-table--perf tfoot td:last-child { padding-right: 18px; }
+  html .lp-figure-table.lp-figure-table--perf thead th:first-child,
+  html .lp-figure-table.lp-figure-table--perf tbody th:first-child,
+  html .lp-figure-table.lp-figure-table--perf tfoot th:first-child { padding-left: 0; padding-right: 12px; min-width: 8.25rem; }
+  html .lp-figure-table.lp-figure-table--perf tbody th,
+  html .lp-figure-table.lp-figure-table--perf tbody td { padding-top: 11px; padding-bottom: 11px; line-height: 1.35; vertical-align: middle; }
+  html .lp-figure-table.lp-figure-table--perf .is-number { min-width: 76px; font-size: 12.5px; letter-spacing: 0; }
+  html .lp-figure-table--perf tbody th strong { font-size: 12.5px; }
+  html .lp-figure-table--perf .lp-perf-wide { display: inline; }
+  html .lp-figure-table--perf .lp-perf-narrow { display: none; }
+  html .lp-figure-table--perf .lp-perf-suffix { display: inline; }
+}
+
+/* Tablets: header labels never touch; the table scrolls inside its frame when tight. */
+@media (min-width: 600px) and (max-width: 899px) {
+  html .lp-figure-table.lp-figure-table--perf thead th.is-number { padding-left: 14px; }
+  html .lp-figure-table--perf td.is-number { padding-left: 14px; }
+  html .lp-figure-table--perf .lp-perf-wide { display: inline; }
+  html .lp-figure-table--perf .lp-perf-narrow { display: none; }
+}
+
+/* ---------- Touch hit areas (phones + tablets): glyphs stay small, targets reach 44px ---------- */
+@media (hover: none) and (pointer: coarse), (max-width: 899px) {
+  .cog-mobile-logo { min-height: 44px; }
+  .cog-footer-link { display: flex; align-items: center; min-width: 44px; min-height: 44px; padding-block: 0; }
+  .cog-footer-column { gap: 0; }
+  .cog-footer-social-link { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; }
+  .cog-person-links { gap: 0; margin-top: 6px; margin-left: -8px; }
+  .cog-person-links a { width: 44px; height: 44px; }
+  .cog-person-company { display: inline-flex; align-items: center; min-height: 44px; margin-block: -12px; }
+  .cog-carousel-button { width: 44px; height: 44px; }
+  .cog-button { min-height: 44px; }
+
+  /* Portal data links: tall hit box, row height unchanged. */
+  .lp-figure-table--marks tbody th a,
+  .lp-figure-table--marks tbody td a,
+  .lp-figure-table .lp-company-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+    margin-block: -14px;
+  }
+  .lp-figure-table--marks tbody th a { min-width: 0; }
+  .lp-figure-table--marks tbody td a { justify-content: flex-end; }
+  html .lp-figure-table :is(tbody, tfoot) .lp-tip-trigger--value { display: inline-flex; align-items: center; min-height: 44px; margin-block: -14px; }
+  /* Header tips keep their layout; the hit area grows around them. */
+  html .lp-figure-table thead .lp-tip-trigger--value { position: relative; }
+  html .lp-figure-table thead .lp-tip-trigger--value::after { content: ""; position: absolute; inset: -14px -6px -6px; }
+  .lp-cd-news a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -12px; }
+  .lp-update-rows a { min-height: 48px; }
+  .lp-tab,
+  .lp-tabs--sub .lp-tab { min-height: 44px; min-width: 44px; }
+  .lp-back-link,
+  .lp-company-website,
+  .lp-company-update-source { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
+  .lp-cd-table a,
+  .lp-performance a,
+  .lp-company-update p a,
+  .lp-detail-facts a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; margin-block: -14px; }
+}
+
+@media (max-width: 899px) {
+  .lp-figure-bar-row { position: relative; min-height: 44px; }
+  .lp-company-allocation-view .lp-figure-bar-label a::after { content: ""; position: absolute; inset: 0; }
+}
+
+/* ---------- Login · phone-first ---------- */
+@media (max-width: 899px) {
+  .lp-login-back {
+    top: calc(6px + var(--safe-top));
+    left: calc(var(--mobile-gutter, 20px) + var(--safe-left));
+    min-width: 44px;
+    height: 44px;
+  }
+  .lp-login-terminal {
+    min-height: 100dvh;
+    padding: max(96px, 22dvh) calc(24px + var(--safe-right)) calc(40px + var(--safe-bottom)) calc(24px + var(--safe-left));
+  }
+  html .lp-login-input-row input { height: 48px; font-size: 16px; }
+  html .lp-login-input-row button { height: 48px; min-height: 48px; }
+  .lp-login-mark { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 28px; }
+}
+
+/* ---------- LP company detail · phone ---------- */
+@media (max-width: 599px) {
+  .lp-detail-facts { grid-template-columns: minmax(0, 1fr); margin-top: 28px; }
+  .lp-detail-facts > div,
+  .lp-detail-facts > div + div {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 12px;
+    padding: 12px 0;
+    border-left: 0;
+    border-top: 1px solid var(--lp-line);
+  }
+  .lp-detail-facts > div:first-child { border-top: 0; }
+  .lp-detail-facts dt { padding: 0; box-shadow: none; margin: 0; white-space: normal; line-height: 1.3; }
+  .lp-detail-facts dd { white-space: normal; overflow-wrap: anywhere; }
+}
+
+@media (max-width: 899px) {
+  .cog-mobile-menu-link { display: flex; align-items: center; min-height: 48px; }
+  .cog-nav-contact-link { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; }
+  .cog-mobile-menu { padding-bottom: calc(24px + var(--safe-bottom)); }
+}
+
+/* Financials: label stays inline (never truncated); the hit area grows around it. */
+@media (hover: none) and (pointer: coarse), (max-width: 899px) {
+  .lp-fin-table .lp-tip-trigger--value { position: relative; }
+  .lp-fin-table .lp-tip-trigger--value::after { content: ""; position: absolute; inset: -14px -6px; }
+}
+
+/* ---------- Investor updates · phone: meta line over the title ---------- */
+@media (max-width: 599px) {
+  .lp-update-head { display: none; }
+  .lp-update-rows { box-shadow: inset 0 1px 0 var(--lp-line); }
+  .lp-update-rows a {
+    grid-template-columns: auto minmax(0, 1fr) 16px;
+    grid-template-areas: "issue date arrow" "title title arrow";
+    align-items: center;
+    gap: 2px 10px;
+    min-height: 64px;
+    padding: 10px 0;
+  }
+  .lp-update-row-issue { grid-area: issue; }
+  .lp-update-rows time { grid-area: date; }
+  .lp-update-row-title { grid-area: title; white-space: normal; line-height: 1.3; font-weight: 600; }
+  .lp-update-rows a > svg { grid-area: arrow; }
+}
+
+/* Tablet portrait: top nav links stay on one line. */
+@media (min-width: 600px) and (max-width: 899px) {
+  html .lp-portal-page .lp-portal-nav nav a { white-space: nowrap; }
+  html .lp-portal-page .lp-nav-long { display: none; }
+  html .lp-portal-page .lp-nav-short { display: inline; }
+}
+
+/* Phones: two-up update cards are narrow; titles wrap (max two lines) instead of ellipsizing. */
+@media (max-width: 479px) {
+  html .cog-article-title { white-space: normal; text-wrap: balance; overflow: visible; text-overflow: clip; }
+}

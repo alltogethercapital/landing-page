@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { type ReactNode } from "react";
 import { SiteSearch } from "@/components/site-search";
@@ -19,6 +19,7 @@ import "./transitions.css";
 import "./portfolio-grid.css";
 import "./cohesion.css";
 import "./msc-table.css";
+import "./responsive.css";
 
 const atlasTypewriter = localFont({
   variable: "--font-atlas-typewriter",
@@ -126,6 +127,9 @@ export const metadata: Metadata = {
     apple: { url: SITE_FAVICONS.light.apple, sizes: "180x180" },
   },
 };
+
+// Edge-to-edge on notched phones; safe-area insets are handled in responsive.css.
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default function RootLayout({
   children,
