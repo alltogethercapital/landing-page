@@ -105,10 +105,10 @@ export default async function LpInvestmentDetailPage({ params }: PageProps) {
               </span>
             </div>
             <div>
-              <strong>{currency(investment.vehicleAllocation.pendingAmount)}</strong>
+              <strong>{currency(investment.vehicleAllocation.balanceAmount)}</strong>
               <span>
-                Finalizing allocation · {wholePercent(investment.vehicleAllocation.awaitingShare)} of
-                the vehicle · Atoms or Applied Intuition
+                H256 balance · {wholePercent(investment.vehicleAllocation.awaitingShare)} of
+                the vehicle · Atoms or Applied Intuition · held at cost
               </span>
             </div>
           </div>

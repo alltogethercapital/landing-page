@@ -327,7 +327,7 @@ export type PerformanceRow = {
   key: string;
   /** LP_INVESTMENTS id this row comes from. */
   positionId: string;
-  /** Company detail key (H256 looks through to Anduril); absent for the pending H256 balance. */
+  /** Company detail key (H256 looks through to Anduril); absent for the H256 balance. */
   companyKey?: string;
   company: string;
   companyNarrow?: string;
@@ -339,7 +339,6 @@ export type PerformanceRow = {
   value: number;
   multiple: number;
   gift?: true;
-  pending?: true;
 };
 
 // Single source for position numbers: the Performance table and the company
@@ -354,8 +353,8 @@ export function performanceRows(): PerformanceRow[] {
       ? `${markCell.detail} · ${mark.asOf} · ${mark.source}`
       : `${entry.detail} · no newer priced round · held at cost`;
     if (position.vehicleAllocation && mark) {
-      // H256: the Anduril slice carries the scenario mark; the balance being
-      // finalized stays at cost.
+      // H256: the Anduril slice carries the scenario mark; the H256 balance
+      // stays at cost.
       const slice = mark.costBasisAmount ?? position.investedCost * position.vehicleAllocation.deployedShare;
       const sliceValue = projectedPositionValue(slice, { ...mark, costBasisAmount: undefined });
       rows.push({
@@ -373,18 +372,17 @@ export function performanceRows(): PerformanceRow[] {
         value: sliceValue,
         multiple: sliceValue / slice,
       });
-      const pendingCost = position.investedCost - slice;
+      const balanceCost = position.investedCost - slice;
       rows.push({
-        key: `${position.id}-pending`,
+        key: `${position.id}-balance`,
         positionId: position.id,
-        company: "Finalizing allocation",
-        companyNarrow: "Pending (H256)",
-        entry: { label: "Pending", detail: "H256 balance being finalized between Atoms and Applied Intuition" },
-        mark: { label: "Pending", detail: "Held at cost until deployed" },
-        cost: pendingCost,
-        value: pendingCost,
+        company: "H256 balance",
+        companyNarrow: "H256 balance",
+        entry: { label: "At cost", detail: "H256 balance · Atoms or Applied Intuition" },
+        mark: { label: "At cost", detail: "Held at cost" },
+        cost: balanceCost,
+        value: balanceCost,
         multiple: 1,
-        pending: true,
       });
       continue;
     }
@@ -430,15 +428,18 @@ export function LpPerformanceTable({
     value: row.value * scale,
     markTip: row.markTip && investor ? "Scenario mark from reported talks; not a closed round." : row.markTip,
   }));
-  const fundCost = rows.reduce((sum, row) => sum + row.cost, 0);
+  const positionCost = rows.reduce((sum, row) => sum + row.cost, 0);
   const fundValue = rows.filter((row) => !row.gift).reduce((sum, row) => sum + row.value, 0);
   const giftValue = rows.filter((row) => row.gift).reduce((sum, row) => sum + row.value, 0);
-  const totalValue = Math.round((fundValue + giftValue) * 100) / 100;
-  // Multiple is fund-purchased value ÷ fund cost; gifts ($0 cost) are in Value but not the multiple.
-  const totalMultiple = fundValue / fundCost;
-  if (scale > 0 && Math.abs(fundCost / scale - LETTER_INVESTED_TOTAL) > 0.005) {
-    throw new Error(`Performance cost ${fundCost} does not tie to fund cost ${LETTER_INVESTED_TOTAL}`);
+  if (scale > 0 && Math.abs(positionCost / scale - LETTER_INVESTED_TOTAL) > 0.005) {
+    throw new Error(`Performance cost ${positionCost} does not tie to fund cost ${LETTER_INVESTED_TOTAL}`);
   }
+  // Undeployed capital (AUM less fund cost) closes the table to AUM: cost and value at par.
+  const undeployed = (LP_CAPITAL_CONTRIBUTED - LETTER_INVESTED_TOTAL) * scale;
+  const fundCost = positionCost + undeployed;
+  const totalValue = Math.round((fundValue + giftValue + undeployed) * 100) / 100;
+  // Total multiple = Projected ÷ AUM: every position at its mark, gifts and undeployed capital included.
+  const totalMultiple = totalValue / fundCost;
   const tone = (multiple: number) => multiple > 1.00005 ? " is-gain" : multiple < 0.99995 ? " is-loss" : " is-flat";
 
   return (
@@ -478,7 +479,6 @@ export function LpPerformanceTable({
               const className = [
                 row.multiple > 1.00005 ? "has-gain" : null,
                 row.gift ? "is-gift" : null,
-                row.pending ? "lp-performance-pending-row" : null,
               ].filter(Boolean).join(" ") || undefined;
               return (
                 <tr key={row.key} className={className}>
@@ -519,6 +519,14 @@ export function LpPerformanceTable({
                 </tr>
               );
             })}
+            <tr className="lp-performance-undeployed-row">
+              <th scope="row"><strong>Undeployed</strong></th>
+              <td />
+              <td />
+              <td className="is-number" title={formatWholeUsd(undeployed)}>{formatCompactUsd(undeployed)}</td>
+              <td className="is-number" title={formatWholeUsd(undeployed)} data-carried={Math.round(undeployed * 100)}>{formatCompactUsd(undeployed)}</td>
+              <td className="is-number lp-performance-change is-flat">1.00×</td>
+            </tr>
           </tbody>
           <tfoot>
             <tr className="lp-performance-total-row">
@@ -538,8 +546,8 @@ export function LpPerformanceTable({
                   up
                   label="Total multiple"
                   text={investor
-                    ? "Fund-purchased value ÷ cost, gross. Gifts are in Value, not the multiple."
-                    : `Fund-purchased ${formatWholeUsd(fundValue)} ÷ cost ${formatWholeUsd(fundCost)} = ${totalMultiple.toFixed(2)}×. Gifts (${formatWholeUsd(giftValue)}, $0 cost) are in Value, not the multiple.`}
+                    ? "Projected ÷ capital contributed, gross. Includes gifts and undeployed capital."
+                    : `Projected ${formatWholeUsd(totalValue)} ÷ AUM ${formatWholeUsd(fundCost)} = ${totalMultiple.toFixed(2)}×. Includes gifts (${formatWholeUsd(giftValue)}, $0 cost) and ${formatWholeUsd(undeployed)} undeployed.`}
                 >
                   {totalMultiple.toFixed(2)}×
                 </LpTip>

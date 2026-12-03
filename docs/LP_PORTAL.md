@@ -22,13 +22,14 @@ See `docs/LP_REVIEW_2026-10-24.md` for this publication's valuation decisions an
 
 Source of truth: the Drive Schedule of Investments (SOI). Every figure below ties to it.
 
-- **AUM** = LP capital recorded ($1,100,000: $925,000 received + $175,000 pending). Excludes the $4,145 expense deposits and gifts.
-- **Fund cost** = SOI fund cost, excluding gifts and refunded rows ($972,350.74): funded $927,350.74 + unfunded commitments $45,000 (T3 Code, Abstract).
-- **Undeployed** = AUM − fund cost ($127,649.26). Shown as the last allocation row/slice so every allocation view adds up to AUM; all shares are of AUM.
-- **Pending** = the H256 balance being finalized ($112,000). It is inside fund cost, held at cost.
-- **Projected** = value of all positions at latest marks, fund-purchased + gifted ($1,117,024.18). Gross, not NAV.
-- **Multiple** = fund-purchased value ÷ fund cost ($1,071,777.54 ÷ $972,350.74 = 1.10×). Gifts ($0 cost) and undeployed capital are outside it.
-- **My position** Value = ownership × (Projected + Undeployed); Multiple = Value ÷ contributed.
+- **AUM** = LP capital contributed ($1,100,000), all counted as received (owner directive 2026-12-02; the $175,000 dated 11/30 to 12/1 reconciles to Chase later). Excludes the $4,145 expense deposits and gifts.
+- **Fund cost** = SOI fund cost, excluding gifts and refunded rows ($972,350.74): funded $927,350.74 + committed, unfunded $45,000 (T3 Code $25,000, Abstract $20,000).
+- **Undeployed** = AUM − fund cost ($127,649.26), the uncommitted capital. Shown as the last allocation row/slice and the last Performance row so every view adds up to AUM; shares are of AUM.
+- **H256 balance** = the $112,000 of H256 outside Anduril. Held at cost and inside fund cost. Not a separate status; it is an ordinary position slice.
+- **Projected** = every position at its latest mark (fund-purchased + gifts) + undeployed capital at par = AUM + unrealized gain. $1,071,777.54 + $45,246.64 + $127,649.26 = $1,244,673.44 = $1,100,000 + $144,673.44. Gross, before accrued fees and expenses; the Financials net assets (partners' capital) equal Projected less those expenses.
+- **Multiple** (single headline) = Projected ÷ AUM = 1.13×. The Performance total row is the same figure (cost = AUM, value = Projected). Position multiples are value ÷ cost per row.
+- **My position**: Value = ownership × Projected; Multiple = Value ÷ contributed, equal to the Fund Multiple.
+- **Financial statements** are as of December 2, 2026: cash includes the $175,000 counted as received (no receivable), and the Q4 management fee accrues through 12/2 (63 of 92 days).
 
 ## Approval-safe Drive update workflow
 

@@ -39,7 +39,7 @@ function Label({ row }: { row: LpStatement["rows"][number] }) {
 
 function Statement({ statement }: { statement: LpStatement }) {
   const firstAmountIndex = statement.rows.findIndex((row) => row.amount !== undefined);
-  const dateShort = statement.key === "balance-sheet" ? "As of Nov 20, 2026" : "Period ended Nov 20, 2026";
+  const dateShort = statement.key === "balance-sheet" ? "As of Dec 2, 2026" : "Period ended Dec 2, 2026";
   return (
     <section className="lp-fin-statement" aria-label={`${statement.title}, ${LP_FIN_ENTITY}`}>
       <table className="lp-fin-table msc-table">

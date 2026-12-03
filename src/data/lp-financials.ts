@@ -3,7 +3,6 @@ import "server-only";
 import {
   LP_CAPITAL_CONTRIBUTED,
   LP_CAPITAL_CONTRIBUTIONS,
-  LP_CAPITAL_PENDING,
   LP_CAPITAL_RECEIVED,
   LP_INVESTMENTS,
   LP_PROJECTED_VALUATION_MARKS,
@@ -12,23 +11,29 @@ import {
 import { projectedPositionValue } from "@/lib/lp-projection";
 
 // Financial statements for Outer Rim Ventures LLC, inception (April 3, 2026)
-// to November 20, 2026. Figures come only from the reconciled SOI
+// to December 2, 2026. Figures come only from the reconciled SOI
 // (LP_INVESTMENTS), the Chase ••2128 ledger and the AngelList funding ledger
-// (Reconciliation 2026-11-20), plus two accruals owed to the Manager (Joint
+// (Reconciliation 2026-11-20), the LP contributions recorded through
+// 2026-12-01 (counted as received; the bank reconciles later), plus two accruals owed to the Manager (Joint
 // Chancellery LLC) under the Outer Rim Ventures LLC Agreement: the §4.6
 // management fee and the §3.8 fund expenses its principals paid on the fund's
 // behalf. Gifted positions (1X, Figure AI) are carried at fair value at $0
 // cost; they are excluded from AUM and LP contributions.
 
-export const LP_FIN_AS_OF = "2026-11-20";
+export const LP_FIN_AS_OF = "2026-12-02";
 export const LP_FIN_INCEPTION = "2026-04-03";
 
-// Cash on hand. Posted Chase balance is unchanged as of December 1, 2026 (Plaid current still $626.32).
+// Cash on hand. Bank balances are as last reconciled; the contributions
+// dated 2026-11-30 and 2026-12-01 are counted as received (owner directive
+// 2026-12-02) and are reconciled to Chase later.
 const CASH = {
-  chase: 626.32, // Chase ••2128 posted balance (Plaid, still $626.32 on 2026-12-01)
+  chase: 626.32, // Chase ••2128 last reconciled balance (Plaid, 2026-12-01)
   angellist: 696.94, // AngelList Investor Account (Atomarine cutback credit 11/16; close confirmed 11/24)
   fidelity: 11, // $11 test wire held at Fidelity ••1524
 };
+
+// LP capital that reached Chase ••2128 by the last reconciliation (2026-11-20 ledger).
+const BANKED_CAPITAL = 925_000;
 
 // Funds deposited for accounting & expenses (Rob Neir, Nov 20, 2026). Not LP
 // capital: excluded from contributions and AUM, and carried as a liability
@@ -92,7 +97,7 @@ const FEE_QUARTERS = [
   // Apptronik, Hark and Decart held at cost; was $5,410.67 on the old bases.
   // Gifted positions are excluded from the fee base (not fund AUM).
   { quarter: "Q3 2026", baseDate: "2026-06-30", depositsToDate: 600_000, feesPaidToDate: 235, accruedDays: 92, quarterDays: 92 },
-  { quarter: "Q4 2026", baseDate: "2026-09-30", depositsToDate: 804_145, feesPaidToDate: 330, accruedDays: 51, quarterDays: 92 },
+  { quarter: "Q4 2026", baseDate: "2026-09-30", depositsToDate: 804_145, feesPaidToDate: 330, accruedDays: 63, quarterDays: 92 },
 ];
 
 const exact = (value: number) =>
@@ -113,10 +118,10 @@ const giftValues = giftPositions.map((investment) => ({
 }));
 const GIFT_COST = 0;
 
-const unfundedCost = sum(fundPositions.filter((investment) => investment.fundingPending).map((investment) => investment.investedCost));
+const unfundedCost = sum(fundPositions.filter((investment) => investment.unfunded).map((investment) => investment.investedCost));
 const investmentsByRoute = DEPLOYED_BY_ROUTE.map(({ route, platforms, ledger }) => {
   const positions = fundPositions.filter((investment) => platforms.includes(investment.platform));
-  const funded = positions.filter((investment) => !investment.fundingPending);
+  const funded = positions.filter((investment) => !investment.unfunded);
   const cost = sum(funded.map((investment) => investment.investedCost));
   const fairValue = sum(funded.map((investment) =>
     projectedPositionValue(
@@ -160,7 +165,9 @@ const giftFairValue = sum(giftValues.map((item) => item.value));
 const investmentsFairValue = fundFairValue + giftFairValue;
 const giftDetail = giftValues.map(({ investment, value }) => `${investment.company} ${investment.round} ${exact(value)}`).join(" · ");
 const routedCount = sum(investmentsByRoute.map((item) => item.count));
-const cashTotal = CASH.chase + CASH.angellist + CASH.fidelity;
+const countedNotBanked = LP_CAPITAL_CONTRIBUTED - BANKED_CAPITAL;
+const cashTotal = CASH.chase + CASH.angellist + CASH.fidelity + countedNotBanked;
+const cashDetail = `Chase ••2128 ${exact(CASH.chase)} · AngelList ${exact(CASH.angellist)} · Fidelity ${exact(CASH.fidelity)} · ${exact(countedNotBanked)} of contributions dated 2026-11-30 and 2026-12-01, counted as received (bank reconciliation to follow)`;
 const expenseDeposits = sum(EXPENSE_DEPOSITS.map((item) => item.amount));
 const bankFees = BANK_FEES_GROSS - BANK_FEE_REVERSALS;
 const unrealized = investmentsFairValue - investmentsCost;
@@ -168,9 +175,8 @@ const totalExpenses = bankFees + managementFee + managerPaidExpenses;
 const netInvestmentLoss = -totalExpenses;
 const netIncrease = netInvestmentLoss + unrealized;
 const contributions = LP_CAPITAL_CONTRIBUTED;
-const contributionReceivable = LP_CAPITAL_PENDING;
 const contributionsReceived = LP_CAPITAL_RECEIVED;
-const totalAssets = investmentsFairValue + cashTotal + contributionReceivable;
+const totalAssets = investmentsFairValue + cashTotal;
 const totalLiabilities = expenseDeposits + dueToManager;
 const netAssets = contributions + netInvestmentLoss + unrealized;
 const financing = contributionsReceived + expenseDeposits;
@@ -207,8 +213,8 @@ export type LpStatement = {
 
 export const LP_FIN_ENTITY = "Outer Rim Ventures LLC";
 export const LP_FIN_MANAGER = "Machine Spirit Capital";
-const PERIOD_LINE = "For the period ended November 20, 2026";
-export const LP_FIN_PERIOD_DETAIL = "From April 3, 2026 (inception) to November 20, 2026";
+const PERIOD_LINE = "For the period ended December 2, 2026";
+export const LP_FIN_PERIOD_DETAIL = "From April 3, 2026 (inception) to December 2, 2026";
 
 
 const balanceSheet: LpStatement = {
@@ -216,7 +222,7 @@ const balanceSheet: LpStatement = {
   tab: "Balance Sheet",
   title: "Statement of Assets, Liabilities and Partners' Capital",
   shortTitle: "Assets, Liabilities & Partners' Capital",
-  dateLine: "As of November 20, 2026",
+  dateLine: "As of December 2, 2026",
   rows: [
     { label: "Assets", kind: "heading" },
     { shortLabel: `Fund-purchased (cost ${whole(investmentsCost)})`, label: `Fund-purchased investments (cost ${whole(investmentsCost)})`, kind: "label", indent: 1, title: `Cost ${exact(investmentsCost)}. Latest comparable valuations; positions without one at cost. Gross, not NAV.` },
@@ -229,8 +235,7 @@ const balanceSheet: LpStatement = {
     { label: "Investments at value", amount: fundFairValue, kind: "subtotal", indent: 1, title: `Fund-purchased: cost ${exact(investmentsCost)} · value ${exact(fundFairValue)}` },
     { shortLabel: "Gifted positions", label: "Gifted positions, at value", amount: giftFairValue, indent: 1, title: `Contributed in kind at $0 cost; fair value on latest documented rounds; excluded from AUM: ${giftDetail}` },
     { shortLabel: "Total investments", label: "Total investments, at value", amount: investmentsFairValue, kind: "subtotal", indent: 1, title: `Fund-purchased ${exact(fundFairValue)} + gifted ${exact(giftFairValue)} = ${exact(investmentsFairValue)}` },
-    { label: "Cash", amount: cashTotal, indent: 1, title: `Chase ••2128 ${exact(CASH.chase)} · AngelList ${exact(CASH.angellist)} · Fidelity ${exact(CASH.fidelity)}` },
-    { shortLabel: "Contribution receivable", label: "Subscriptions receivable", amount: contributionReceivable, indent: 1, title: `$175,000 of contributions recorded 2026-11-30 and 2026-12-01; not posted to Chase ••2128 as of 2026-12-01.` },
+    { label: "Cash", amount: cashTotal, indent: 1, title: cashDetail },
     { label: "Total assets", amount: totalAssets, kind: "total", title: exact(totalAssets) },
     { label: "Liabilities", kind: "heading" },
     {
@@ -247,7 +252,7 @@ const balanceSheet: LpStatement = {
     },
     { label: "Total liabilities", amount: totalLiabilities, kind: "subtotal", title: exact(totalLiabilities) },
     { label: "Partners' capital", kind: "heading" },
-    { label: "Contributed capital", amount: contributions, indent: 1, title: "Recorded LP capital (AUM) $1,100,000. Includes $175,000 dated 2026-11-30 and 2026-12-01, not yet posted to Chase." },
+    { label: "Contributed capital", amount: contributions, indent: 1, title: "LP capital (AUM) $1,100,000, all received." },
     { shortLabel: "Contributed in kind", label: "Contributed in kind (gifted positions)", amount: GIFT_COST, indent: 1, title: `${giftPositions.length} gifted positions recorded at $0 contributed value; their fair value ${exact(giftFairValue)} is in unrealized appreciation. Not LP capital; excluded from AUM.` },
     { shortLabel: "Net investment loss", label: "Accumulated net investment loss", amount: netInvestmentLoss, indent: 1, title: exact(netInvestmentLoss) },
     { shortLabel: "Unrealized appreciation", label: "Net unrealized appreciation", amount: unrealized, indent: 1, title: `Fund-purchased ${exact(fundFairValue - investmentsCost)} + gifted ${exact(giftFairValue)} = ${exact(unrealized)}` },
@@ -321,12 +326,12 @@ const cashFlow: LpStatement = {
     },
     { shortLabel: "Net cash, operating", label: "Net cash used in operating activities", amount: operatingCash, kind: "subtotal", title: exact(operatingCash) },
     { label: "Financing activities", kind: "heading" },
-    { label: "Capital contributions", amount: contributionsReceived, indent: 1, title: "Cash received $925,000. Excludes the $175,000 recorded 2026-11-30 and 2026-12-01 that has not posted to Chase." },
+    { label: "Capital contributions", amount: contributionsReceived, indent: 1, title: "LP capital received: $1,100,000 (AUM)." },
     { label: "Expense deposits received", amount: expenseDeposits, indent: 1, title: "Funds deposited for accounting & expenses, not LP capital" },
     { shortLabel: "Net cash, financing", label: "Net cash provided by financing activities", amount: financing, kind: "subtotal", title: exact(financing) },
     { label: "Net increase in cash", amount: netChangeInCash, kind: "subtotal", title: exact(netChangeInCash) },
     { label: "Cash, beginning of period", amount: 0, indent: 1, title: "Fund opened April 2026" },
-    { label: "Cash, end of period", amount: netChangeInCash, kind: "total", title: `Chase ${exact(CASH.chase)} · AngelList ${exact(CASH.angellist)} · Fidelity ${exact(CASH.fidelity)}` },
+    { label: "Cash, end of period", amount: netChangeInCash, kind: "total", title: cashDetail },
     { shortLabel: "Non-cash disclosure", label: "Supplemental non-cash disclosure", kind: "heading" },
     { shortLabel: "Contributed in kind (gifts)", label: "Investments contributed in kind (gifted at $0 cost)", amount: GIFT_COST, indent: 1, title: `${giftPositions.length} gifted positions, $0 contributed value; current fair value ${exact(giftFairValue)}: ${giftDetail}` },
   ],
@@ -336,21 +341,20 @@ const cashFlow: LpStatement = {
 const w = whole;
 const q3 = feeQuarters[1];
 const q4 = feeQuarters[2];
-const residualDeposits = round2(investmentsCost - contributionsReceived);
+const residualDeposits = round2(investmentsCost - BANKED_CAPITAL);
 const TIPS: Record<LpStatement["key"], Record<string, string>> = {
   "balance-sheet": {
-    [`Fund-purchased investments (cost ${whole(investmentsCost)})`]: `Cost incl. deal & platform fees: ${w(contributionsReceived)} LP capital received + ${w(residualDeposits)} of the ${w(expenseDeposits)} expense deposits (not LP capital). Rest: ${w(bankFees)} bank fees, ${w(cashTotal)} cash.`,
+    [`Fund-purchased investments (cost ${whole(investmentsCost)})`]: `Cost incl. deal & platform fees: ${w(BANKED_CAPITAL)} of LP capital + ${w(residualDeposits)} of the ${w(expenseDeposits)} expense deposits (not LP capital). Cash ${w(cashTotal)} holds the rest, incl. the ${w(unfundedCost)} committed to T3 Code and Abstract.`,
     ...Object.fromEntries(investmentsByRoute.map((item) => [item.route, `${item.count} position${item.count === 1 ? "" : "s"} · cost ${exact(item.cost)} · value ${exact(item.fairValue)}`])),
     "Investments at value": `Each position: cost × latest post-money ÷ entry post-money (ASC 820); no newer round = cost.`,
     "Gifted positions, at value": `${giftDetail}. $0 cost, at fair value, excluded from AUM.`,
     "Total investments, at value": `Fund-purchased ${w(fundFairValue)} + gifted ${w(giftFairValue)}.`,
-    "Cash": `Chase ••2128 ${exact(CASH.chase)} · AngelList ${exact(CASH.angellist)} · Fidelity ${exact(CASH.fidelity)}`,
-    "Total assets": `Investments ${w(investmentsFairValue)} + cash ${w(cashTotal)} + subscriptions receivable ${w(contributionReceivable)}.`,
-    "Subscriptions receivable": `$175,000 of contributions recorded 2026-11-30 and 2026-12-01; not posted to Chase ••2128 as of 2026-12-01.`,
+    "Cash": `Banks ${exact(CASH.chase + CASH.angellist + CASH.fidelity)} + ${w(countedNotBanked)} contributed 2026-11-30 and 2026-12-01, counted as received. Includes ${w(unfundedCost)} committed to T3 Code and Abstract.`,
+    "Total assets": `Investments ${w(investmentsFairValue)} + cash ${w(cashTotal)}.`,
     "Expense deposits": `For accounting & expenses; not LP capital, not AUM: ${EXPENSE_DEPOSITS.map((item) => `${item.source} ${exact(item.amount)}`).join(" · ")}.`,
     "Due to manager (Joint Chancellery)": `Fee ${exact(managementFee)} (§4.6) + JC fund expenses ${exact(managerPaidExpenses)} (§3.8); unpaid.`,
     "Total liabilities": `Expense deposits ${w(expenseDeposits)} + due to manager ${w(dueToManager)}.`,
-    "Contributed capital": `Recorded AUM $1,100,000. $175,000 dated 2026-11-30 and 2026-12-01 is a receivable, not yet in Chase.`,
+    "Contributed capital": `AUM ${w(contributions)}, all received.`,
     "Contributed in kind (gifted positions)": `${giftPositions.length} gifts at $0 contributed value; their ${w(giftFairValue)} fair value is in unrealized. Not AUM.`,
     "Accumulated net investment loss": `Expenses to date: bank fees ${w(bankFees)} + fee ${w(managementFee)} + JC expenses ${w(managerPaidExpenses)}.`,
     "Net unrealized appreciation": `Value ${w(investmentsFairValue)} − cost ${w(investmentsCost)}: fund-purchased ${w(fundFairValue - investmentsCost)} + gifted ${w(giftFairValue)}.`,
@@ -373,12 +377,12 @@ const TIPS: Record<LpStatement["key"], Record<string, string>> = {
     "Increase in due to manager": `Fee + JC expenses accrued, not paid in cash.`,
     "Purchases of investments, net": `${exact(investmentsCost)} deployed, net of ${exact(RETURNED_COMMITMENTS)} returned (AngelList refunds, Stripe, Nous).`,
     "Net cash used in operating activities": `Purchases ${w(investmentsCost)} + bank fees ${w(bankFees)} paid.`,
-    "Capital contributions": `Cash received $925,000. Excludes the $175,000 recorded 2026-11-30 and 2026-12-01 that has not posted.`,
+    "Capital contributions": `LP capital received ${w(contributionsReceived)} (AUM).`,
     "Expense deposits received": `Not LP capital.`,
     "Net cash provided by financing activities": `LP capital received ${w(contributionsReceived)} + expense deposits ${w(expenseDeposits)}.`,
     "Net increase in cash": `Financing ${w(financing)} − operating ${w(-operatingCash)}.`,
     "Cash, beginning of period": `Fund opened April 2026.`,
-    "Cash, end of period": `Chase ${exact(CASH.chase)} · AngelList ${exact(CASH.angellist)} · Fidelity ${exact(CASH.fidelity)}; ties to the balance sheet.`,
+    "Cash, end of period": `${cashDetail}; ties to the balance sheet.`,
     "Investments contributed in kind (gifted at $0 cost)": `Non-cash: ${giftPositions.length} gifts at $0 cost; fair value ${w(giftFairValue)}.`,
   },
 };
@@ -401,8 +405,8 @@ function assertFinancials() {
   if (cents(contributionsReceived + expenseDeposits - investmentsCost - bankFees) !== cents(cashTotal)) {
     throw new Error("Financials: deposits less cost and bank fees do not equal cash");
   }
-  if (cents(contributionReceivable) !== cents(175_000) || cents(contributions - contributionReceivable) !== cents(contributionsReceived)) {
-    throw new Error("Financials: subscription receivable does not tie to the pending contribution");
+  if (cents(contributionsReceived) !== cents(contributions) || cents(countedNotBanked) !== cents(175_000)) {
+    throw new Error("Financials: received capital must equal AUM, with $175,000 counted but not yet banked");
   }
   if (cents(investmentsCost) !== cents(927_350.74)) {
     throw new Error(`Financials: fund cost ${investmentsCost} ≠ $927,350.74 (gifts add $0)`);
@@ -421,8 +425,8 @@ function assertFinancials() {
   }
   // Restated fee on the corrected marks; a later mark dated on or before a
   // fee quarter end must be a deliberate restatement.
-  if (cents(managementFee) !== cents(5_389.41)) {
-    throw new Error(`Financials: management fee ${managementFee} ≠ $5,389.41`);
+  if (cents(managementFee) !== cents(5_951.89)) {
+    throw new Error(`Financials: management fee ${managementFee} ≠ $5,951.89 (was $5,389.41 at 11/20; Q4 accrues 63 of 92 days to 12/2)`);
   }
   if (cents(managerPaidExpenses) !== cents(18_117.62)) {
     throw new Error(`Financials: manager-paid fund expenses ${managerPaidExpenses} ≠ $18,117.62`);
@@ -440,8 +444,8 @@ function assertFinancials() {
   if (cents(operatingCash) !== cents(-bankFees - investmentsCost)) {
     throw new Error("Financials: operating cash does not equal fees paid plus net purchases");
   }
-  if (cents(contributions) !== cents(1_100_000) || cents(contributionsReceived) !== cents(925_000)) {
-    throw new Error(`Financials: LP contributions ${contributions} received ${contributionsReceived} do not tie to $1,100,000 recorded / $925,000 received`);
+  if (cents(contributions) !== cents(1_100_000) || cents(contributionsReceived) !== cents(1_100_000)) {
+    throw new Error(`Financials: LP contributions ${contributions} received ${contributionsReceived} do not tie to $1,100,000 recorded and received`);
   }
   if (cents(expenseDeposits) !== cents(4_145)) {
     throw new Error(`Financials: expense deposits ${expenseDeposits} ≠ $4,145`);

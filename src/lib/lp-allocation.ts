@@ -11,7 +11,7 @@ export function withUndeployed(slices: LpAllocationSlice[], undeployed: number, 
 }
 
 // Invested cost by company. H256 looks through to the amount deployed to Anduril
-// and the balance still being finalized, matching the Investments table.
+// and the balance held at cost, matching the Investments table.
 // Pass `undeployed` (AUM less fund cost) to close the allocation to AUM.
 export function companySlices(investments: LpInvestmentDto[], share = 1, undeployed = 0): LpAllocationSlice[] {
   const totals = new Map<string, number>();
@@ -21,7 +21,7 @@ export function companySlices(investments: LpInvestmentDto[], share = 1, undeplo
     const allocation = investment.vehicleAllocation;
     if (allocation) {
       add(allocation.deployedCompany, allocation.deployedAmount);
-      add("Finalizing allocation", allocation.pendingAmount);
+      add("H256 balance", allocation.balanceAmount);
     } else {
       add(investment.company, investment.investedCost);
     }

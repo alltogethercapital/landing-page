@@ -37,11 +37,11 @@ for (const width of WIDTHS) {
   });
 }
 
-test("Finalizing allocation fits its legend and investments rows at 1024px", async ({ page }) => {
+test("H256 balance fits its legend and investments rows at 1024px", async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 900 });
   await signInToFund(page);
   await page.goto("/lp?view=fund");
-  const name = page.locator(".lp-allocation-legend .lp-allocation-name", { hasText: "Finalizing allocation" });
+  const name = page.locator(".lp-allocation-legend .lp-allocation-name", { hasText: "H256 balance" });
   const amount = name.locator("xpath=following-sibling::*[1]");
   const nameBox = await name.boundingBox();
   const amountBox = await amount.boundingBox();

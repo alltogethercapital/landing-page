@@ -19,18 +19,17 @@ function date(value: string) {
 }
 
 /**
- * My position tiles, in the same slots as the Fund tiles (AUM, Projected, Pending, Multiple).
- * `grossValue` is everything the fund holds: projected positions plus undeployed capital at par.
+ * My position tiles (Contributed, Value, Ownership, Multiple), the Fund tiles scaled to one LP.
+ * `grossValue` is Projected: every position at its mark plus undeployed capital at par.
  */
 export function myPositionTiles(position: InvestorPosition, grossValue: number, marksAsOf: string): LpTile[] {
   const value = grossValue * position.ownership;
-  const pending = position.contributions.filter((row) => row.status === "pending").reduce((sum, row) => sum + row.amount, 0);
   return [
     {
       key: "me-contributed",
       tooltipId: "lp-me-contributed-tooltip",
       label: "Contributed",
-      description: pending > 0 ? `Includes ${formatWholeUsd(pending)} pending.` : "Capital contributed.",
+      description: "Capital contributed.",
       value: position.contributed,
       format: "usd",
       primary: true,
@@ -39,7 +38,7 @@ export function myPositionTiles(position: InvestorPosition, grossValue: number, 
       key: "me-value",
       tooltipId: "lp-me-value-tooltip",
       label: "Value",
-      description: `Ownership × (projected value + undeployed capital), marks as of ${date(marksAsOf)}. Gross, not NAV.`,
+      description: `Ownership × Projected, marks as of ${date(marksAsOf)}. Gross, before fees and expenses.`,
       value,
       format: "usd",
       primary: true,
@@ -49,7 +48,7 @@ export function myPositionTiles(position: InvestorPosition, grossValue: number, 
       key: "me-multiple",
       tooltipId: "lp-me-multiple-tooltip",
       label: "Multiple",
-      description: "Value ÷ contributed. Gross. Includes undeployed capital and gifts.",
+      description: "Value ÷ contributed. Same as the fund Multiple: Projected ÷ AUM. Gross.",
       value: position.contributed > 0 ? value / position.contributed : 0,
       format: "x",
     },
@@ -124,7 +123,6 @@ export function LpMyPosition({
                             <tr key={row.id}>
                               <th scope="row">
                                 <strong>{date(row.contributedOn)}</strong>
-                                {row.status === "pending" ? <small className="lp-gift-label">Pending</small> : null}
                               </th>
                               <td className="is-number">{formatWholeUsd(row.amount)}</td>
                             </tr>

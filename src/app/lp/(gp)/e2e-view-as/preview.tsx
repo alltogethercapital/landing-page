@@ -15,7 +15,6 @@ const LPS = [
 const tiles: LpTile[] = [
   { key: "aum", tooltipId: "e2e-aum", label: "AUM", description: "Capital contributed by LPs.", value: 1_100_000, format: "usd", primary: true },
   { key: "projected", tooltipId: "e2e-projected", label: "Projected", description: "Estimated gross value.", value: 1_100_000, format: "usd", primary: true },
-  { key: "pending", tooltipId: "e2e-pending", label: "Pending", description: "Capital not yet posted.", value: 175_000, format: "usd" },
   { key: "multiple", tooltipId: "e2e-multiple", label: "Multiple", description: "Projected divided by cost.", value: 1, format: "x" },
 ];
 
