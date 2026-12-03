@@ -17,8 +17,8 @@ import { projectedPositionValue } from "@/lib/lp-projection";
 // (Reconciliation 2026-11-20), plus two accruals owed to the Manager (Joint
 // Chancellery LLC) under the Outer Rim Ventures LLC Agreement: the §4.6
 // management fee and the §3.8 fund expenses its principals paid on the fund's
-// behalf. Gifted positions (1X, Figure AI) are held outside the fund and
-// excluded, as they are from AUM.
+// behalf. Gifted positions (1X, Figure AI) are carried at fair value at $0
+// cost; they are excluded from AUM and LP contributions.
 
 export const LP_FIN_AS_OF = "2026-11-20";
 export const LP_FIN_INCEPTION = "2026-04-03";
@@ -339,13 +339,13 @@ const q4 = feeQuarters[2];
 const residualDeposits = round2(investmentsCost - contributionsReceived);
 const TIPS: Record<LpStatement["key"], Record<string, string>> = {
   "balance-sheet": {
-    [`Fund-purchased investments (cost ${whole(investmentsCost)})`]: `Cost incl. deal & platform fees: ${w(contributions)} LP capital + ${w(residualDeposits)} of the ${w(expenseDeposits)} expense deposits (not LP capital). Rest: ${w(bankFees)} bank fees, ${w(cashTotal)} cash.`,
+    [`Fund-purchased investments (cost ${whole(investmentsCost)})`]: `Cost incl. deal & platform fees: ${w(contributionsReceived)} LP capital received + ${w(residualDeposits)} of the ${w(expenseDeposits)} expense deposits (not LP capital). Rest: ${w(bankFees)} bank fees, ${w(cashTotal)} cash.`,
     ...Object.fromEntries(investmentsByRoute.map((item) => [item.route, `${item.count} position${item.count === 1 ? "" : "s"} · cost ${exact(item.cost)} · value ${exact(item.fairValue)}`])),
     "Investments at value": `Each position: cost × latest post-money ÷ entry post-money (ASC 820); no newer round = cost.`,
     "Gifted positions, at value": `${giftDetail}. $0 cost, at fair value, excluded from AUM.`,
     "Total investments, at value": `Fund-purchased ${w(fundFairValue)} + gifted ${w(giftFairValue)}.`,
     "Cash": `Chase ••2128 ${exact(CASH.chase)} · AngelList ${exact(CASH.angellist)} · Fidelity ${exact(CASH.fidelity)}`,
-    "Total assets": `Investments ${w(investmentsFairValue)} + cash ${w(cashTotal)}.`,
+    "Total assets": `Investments ${w(investmentsFairValue)} + cash ${w(cashTotal)} + subscriptions receivable ${w(contributionReceivable)}.`,
     "Subscriptions receivable": `$175,000 of contributions recorded 2026-11-30 and 2026-12-01; not posted to Chase ••2128 as of 2026-12-01.`,
     "Expense deposits": `For accounting & expenses; not LP capital, not AUM: ${EXPENSE_DEPOSITS.map((item) => `${item.source} ${exact(item.amount)}`).join(" · ")}.`,
     "Due to manager (Joint Chancellery)": `Fee ${exact(managementFee)} (§4.6) + JC fund expenses ${exact(managerPaidExpenses)} (§3.8); unpaid.`,
@@ -375,7 +375,7 @@ const TIPS: Record<LpStatement["key"], Record<string, string>> = {
     "Net cash used in operating activities": `Purchases ${w(investmentsCost)} + bank fees ${w(bankFees)} paid.`,
     "Capital contributions": `Cash received $925,000. Excludes the $175,000 recorded 2026-11-30 and 2026-12-01 that has not posted.`,
     "Expense deposits received": `Not LP capital.`,
-    "Net cash provided by financing activities": `LP capital ${w(contributions)} + expense deposits ${w(expenseDeposits)}.`,
+    "Net cash provided by financing activities": `LP capital received ${w(contributionsReceived)} + expense deposits ${w(expenseDeposits)}.`,
     "Net increase in cash": `Financing ${w(financing)} − operating ${w(-operatingCash)}.`,
     "Cash, beginning of period": `Fund opened April 2026.`,
     "Cash, end of period": `Chase ${exact(CASH.chase)} · AngelList ${exact(CASH.angellist)} · Fidelity ${exact(CASH.fidelity)}; ties to the balance sheet.`,

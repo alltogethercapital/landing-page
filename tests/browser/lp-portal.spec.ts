@@ -140,7 +140,7 @@ test("protects, authenticates, shows the investment graph, and opens an investme
   await finalizingTerm.hover();
   await expect(summaryGrid.getByRole("tooltip").filter({ hasText: /\$112,000 of H256 being finalized between Atoms and Applied Intuition/ })).toBeVisible();
   await multipleTerm.focus();
-  await expect(summaryGrid.getByRole("tooltip").filter({ hasText: /Projected ÷ cost basis/ })).toBeVisible();
+  await expect(summaryGrid.getByRole("tooltip").filter({ hasText: /Fund-purchased value \$1,071,778 ÷ fund cost \$972,351/ })).toBeVisible();
   await expect(summaryGrid.locator(".lp-summary-metric--primary")).toHaveCount(2);
   await expect(summaryGrid.getByText("AUM", { exact: true })).toBeVisible();
   await expect(summaryGrid.getByText("Projected", { exact: true })).toBeVisible();
@@ -152,8 +152,9 @@ test("protects, authenticates, shows the investment graph, and opens an investme
   await expect(summaryGrid.getByText("$1,117,024", { exact: true })).toBeVisible();
   await expect(summaryGrid.getByText("Multiple", { exact: true })).toBeVisible();
   await expect(page.getByText("Projected value multiple", { exact: true })).toHaveCount(0);
-  await expect(summaryGrid.getByText("1.15×", { exact: true })).toBeVisible();
-  // 1.15× is now the live multiple (gifts at fair value, $0 cost), so the old August-snapshot guard on that string no longer applies.
+  // Multiple = fund-purchased value ÷ fund cost = 1,071,777.54 ÷ 972,350.74. Gifts ($0 cost) are not in it.
+  await expect(summaryGrid.getByText("1.10×", { exact: true })).toBeVisible();
+  await expect(summaryGrid.getByText("1.15×")).toHaveCount(0);
   await expect(page.getByText(/Projection as of 2026-08-18/i)).toHaveCount(0);
   expect(await page.locator(".lp-portal-nav-logo").boundingBox()).not.toBeNull();
   await expect(page.getByText(/not the fund's audited net asset value/i)).toHaveCount(0);
@@ -183,16 +184,17 @@ test("protects, authenticates, shows the investment graph, and opens an investme
   expect(allocationHeadShadow).toMatch(/inset/);
   expect(allocationHeadShadow).toMatch(/1px/);
   const companyAllocationRows = page.locator(".lp-company-allocation-view .lp-figure-bar-row");
-  await expect(companyAllocationRows).toHaveCount(62);
+  await expect(companyAllocationRows).toHaveCount(63);
   await expect(page.locator(".lp-company-allocation-view .lp-figure-bar-row.is-lead")).toHaveCount(0);
   await expect(page.locator(".lp-company-allocation-view .pf-tile")).toHaveCount(0);
   const finalizingAllocationRow = companyAllocationRows.nth(0);
   await expect(finalizingAllocationRow).toContainText("Finalizing allocation");
   await expect(finalizingAllocationRow).toContainText("$112K");
-  await expect(finalizingAllocationRow).toContainText("11.5%");
+  // Shares are of AUM ($1,100,000), not fund cost.
+  await expect(finalizingAllocationRow).toContainText("10.2%");
   await expect(companyAllocationRows.nth(2)).toContainText("Anduril");
   await expect(companyAllocationRows.nth(2)).toContainText("$88K");
-  await expect(companyAllocationRows.nth(2)).toContainText("9.1%");
+  await expect(companyAllocationRows.nth(2)).toContainText("8.0%");
   const oneXAllocationRow = companyAllocationRows.filter({ hasText: "1X" });
   await expect(oneXAllocationRow).toContainText("Gift");
   await expect(oneXAllocationRow).toContainText("—");
@@ -226,7 +228,7 @@ test("protects, authenticates, shows the investment graph, and opens an investme
   await expect(page.locator(".lp-figure-section-head")).toHaveCount(0);
   await expect(page.locator(".lp-summary-grid")).toBeVisible();
   await expect(page.locator(".lp-summary-grid").getByText("$1,117,024", { exact: true })).toBeVisible();
-  await expect(page.locator(".lp-summary-grid").getByText("1.15×", { exact: true })).toBeVisible();
+  await expect(page.locator(".lp-summary-grid").getByText("1.10×", { exact: true })).toBeVisible();
   const analysisSummaryBox = await page.locator(".lp-summary-grid").boundingBox();
   const analysisTabsBox = await portfolioSections.boundingBox();
   expect(analysisSummaryBox).not.toBeNull();
@@ -244,10 +246,13 @@ test("protects, authenticates, shows the investment graph, and opens an investme
   await expect(allocationFigure.locator(".lp-figure-bar-row.is-lead")).toHaveCount(0);
   await expect(allocationFigure).toContainText("Defense and aerospace");
   await expect(allocationFigure).toContainText("$214,561");
-  await expect(allocationFigure).toContainText("22.1%");
+  await expect(allocationFigure).toContainText("19.5%");
   await expect(allocationFigure).toContainText("Finalizing allocation");
   await expect(allocationFigure).toContainText("$112,000");
-  await expect(allocationFigure).toContainText("11.5%");
+  await expect(allocationFigure).toContainText("10.2%");
+  await expect(allocationFigure).toContainText("Undeployed");
+  await expect(allocationFigure).toContainText("$127,649");
+  await expect(allocationFigure).toContainText("11.6%");
   await expect(allocationFigure).not.toContainText("Diversified frontier vehicle");
   const figureHeadingInsets = await allocationFigure.locator(".lp-figure-heading").first().evaluate((element) => {
     const styles = getComputedStyle(element);
@@ -386,7 +391,7 @@ test("protects, authenticates, shows the investment graph, and opens an investme
   await expect(pendingPerformanceRow).toContainText("1.00×");
   const performanceTotal = page.locator(".lp-performance-total-row");
   await expect(performanceTotal).toContainText("$972.4K");
-  await expect(performanceTotal).toContainText("1.15×");
+  await expect(performanceTotal).toContainText("1.10×");
   await expect(performanceTotal).not.toContainText("+$144,673.44");
   await expect(performanceTotal).not.toContainText("$1,117,024.18");
   await expect(performanceTotal.locator("[data-carried]")).toHaveAttribute("title", /\$1,117,024/);
@@ -735,7 +740,7 @@ test("renders the login, portfolio, and detail views at every supported layout",
     expect(viewportInvestmentGap).toBeGreaterThanOrEqual(16);
     expect(viewportInvestmentGap).toBeLessThanOrEqual(32);
     await expect(page.getByRole("heading", { name: "All companies" })).toHaveCount(0);
-    await expect(page.locator(".lp-company-allocation-view .lp-figure-bar-row")).toHaveCount(62);
+    await expect(page.locator(".lp-company-allocation-view .lp-figure-bar-row")).toHaveCount(63);
     await expect(page.locator(".lp-company-allocation-view .pf-tile")).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
     if (viewport.width <= 768) {

@@ -1,0 +1,77 @@
+import { expect, test } from "@playwright/test";
+import { signInToFund } from "./helpers/lp-session";
+
+// Fund-tab math ties to the Schedule of Investments (SOI, Drive):
+//   AUM 1,100,000 · fund cost 972,350.74 · undeployed 127,649.26 · finalizing 112,000
+//   fund value 1,071,777.54 (multiple 1.10×) · gifts 45,246.64 · projected 1,117,024.18
+const AUM = 1_100_000;
+const FUND_COST = 972_350.74;
+const UNDEPLOYED = AUM - FUND_COST;
+
+const dollars = (text: string | null) => Number((text ?? "").replace(/[^0-9.]/g, ""));
+
+test("Fund tab: tiles, allocation and tables all tie to AUM and the SOI", async ({ page }) => {
+  await signInToFund(page);
+  await page.goto("/lp?section=investments");
+
+  const tiles = page.locator(".lp-summary-grid");
+  await expect(tiles.getByText("$1,100,000", { exact: true })).toBeVisible();
+  await expect(tiles.getByText("$1,117,024", { exact: true })).toBeVisible();
+  await expect(tiles.getByText("$112,000", { exact: true })).toBeVisible();
+  await expect(tiles.getByText("1.10×", { exact: true })).toBeVisible();
+
+  // Investments list: every fund row adds up to AUM, shares are of AUM.
+  const rows = page.locator(".lp-company-allocation-view .lp-figure-bar-row:not(.lp-figure-bar-row--gift)");
+  const amounts = await rows.locator(".lp-figure-bar-amount").evaluateAll(
+    (nodes) => nodes.map((node) => node.getAttribute("title")),
+  );
+  const total = amounts.reduce((sum, title) => sum + dollars(title), 0);
+  expect(Math.abs(total - AUM)).toBeLessThan(40); // whole-dollar titles
+  const undeployedRow = rows.filter({ hasText: "Undeployed" });
+  await expect(undeployedRow).toHaveCount(1);
+  expect(dollars(await undeployedRow.locator(".lp-figure-bar-amount").getAttribute("title"))).toBe(Math.round(UNDEPLOYED));
+  await expect(undeployedRow.locator(".lp-figure-bar-value")).toHaveText("11.6%");
+  await expect(undeployedRow.getByRole("link")).toHaveCount(0);
+
+  // Donut: both views close to AUM and never render a blank label.
+  const legend = page.locator(".lp-allocation-legend li");
+  for (const view of ["By company", "By sector"]) {
+    await page.getByRole("button", { name: view }).click();
+    const sums = await legend.locator(".lp-allocation-amount").evaluateAll(
+      (nodes) => nodes.map((node) => node.getAttribute("title")),
+    );
+    expect(Math.abs(sums.reduce((sum, title) => sum + dollars(title), 0) - AUM)).toBeLessThan(40);
+    const names = await legend.locator(".lp-allocation-name").allTextContents();
+    expect(names.every((name) => name.trim().length > 0 && name !== "undefined")).toBe(true);
+    expect(names.at(-1)).toBe("Undeployed");
+    const shares = await legend.locator(".lp-allocation-share").allTextContents();
+    const shareTotal = shares.reduce((sum, text) => sum + Number.parseFloat(text), 0);
+    expect(Math.abs(shareTotal - 100)).toBeLessThan(1.5);
+  }
+
+  // Performance: cost is SOI fund cost; multiple is fund value ÷ fund cost.
+  await page.goto("/lp?section=performance");
+  const total_ = page.locator(".lp-performance-total-row");
+  await expect(total_).toContainText("$972.4K");
+  await expect(total_).toContainText("1.10×");
+  expect(Number(await total_.locator("[data-carried]").getAttribute("data-carried"))).toBe(111_702_418);
+
+  // Insights: allocation by category is of AUM and closes with Undeployed.
+  await page.goto("/lp?section=analysis");
+  const category = page.locator(".lp-tab-panel:not([hidden]) .lp-figure-section").first();
+  const categoryAmounts = await category.locator(".lp-figure-bar-amount").allTextContents();
+  expect(Math.abs(categoryAmounts.reduce((sum, text) => sum + dollars(text), 0) - AUM)).toBeLessThan(10);
+  await expect(category).toContainText("Undeployed");
+  expect(await page.locator(".lp-portal-shell").innerText()).not.toContain("undefined");
+});
+
+test("Financial statements: balance sheet balances and tips quote the right capital figures", async ({ page }) => {
+  await signInToFund(page);
+  await page.goto("/lp/financials");
+  const text = await page.locator(".lp-portal-shell").innerText();
+  expect(text).not.toContain("NaN");
+  const html = await page.content();
+  // $925,000 received (not the $1,100,000 recorded) funds cost and financing.
+  expect(html).toContain("$925,000 LP capital received + $2,351");
+  expect(html).not.toContain("$1,100,000 LP capital + $2,351");
+});

@@ -17,6 +17,19 @@ Company reviews live in `src/data/lp-company-updates.ts`, with a source link and
 
 See `docs/LP_REVIEW_2026-10-24.md` for this publication's valuation decisions and reconciliation.
 
+
+## Metric definitions (Fund tab)
+
+Source of truth: the Drive Schedule of Investments (SOI). Every figure below ties to it.
+
+- **AUM** = LP capital recorded ($1,100,000: $925,000 received + $175,000 pending). Excludes the $4,145 expense deposits and gifts.
+- **Fund cost** = SOI fund cost, excluding gifts and refunded rows ($972,350.74): funded $927,350.74 + unfunded commitments $45,000 (T3 Code, Abstract).
+- **Undeployed** = AUM − fund cost ($127,649.26). Shown as the last allocation row/slice so every allocation view adds up to AUM; all shares are of AUM.
+- **Pending** = the H256 balance being finalized ($112,000). It is inside fund cost, held at cost.
+- **Projected** = value of all positions at latest marks, fund-purchased + gifted ($1,117,024.18). Gross, not NAV.
+- **Multiple** = fund-purchased value ÷ fund cost ($1,071,777.54 ÷ $972,350.74 = 1.10×). Gifts ($0 cost) and undeployed capital are outside it.
+- **My position** Value = ownership × (Projected + Undeployed); Multiple = Value ÷ contributed.
+
 ## Approval-safe Drive update workflow
 
 The scheduled automation should treat AI extraction as candidate creation, not as accounting approval:

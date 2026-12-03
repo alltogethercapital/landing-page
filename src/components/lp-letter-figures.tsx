@@ -14,6 +14,7 @@ import {
   type LetterShare,
 } from "@/data/lp-letter-figures";
 import {
+  LP_CAPITAL_CONTRIBUTED,
   LP_PROJECTED_VALUATION_MARKS,
   LP_INVESTMENTS,
 } from "@/data/lp-investments";
@@ -133,7 +134,7 @@ function BarRow({
   );
 }
 
-function CompactBars({ title, rows }: { title: string; rows: LetterShare[] }) {
+function CompactBars({ title, rows, shareLabel = "% of cost" }: { title: string; rows: LetterShare[]; shareLabel?: string }) {
   const scale = Math.max(...rows.map((row) => row.share));
   return (
     <div className="lp-figure-compact">
@@ -142,7 +143,7 @@ function CompactBars({ title, rows }: { title: string; rows: LetterShare[] }) {
         className="lp-figure-compact-head"
         columns={[
           { label: "Name" },
-          { label: "Share", align: "end" },
+          { label: shareLabel, align: "end" },
         ]}
       />
       <dl>
@@ -170,7 +171,15 @@ function CompactBars({ title, rows }: { title: string; rows: LetterShare[] }) {
 /* 01 — Portfolio at a glance ------------------------------------------------ */
 
 function PortfolioAtAGlance() {
-  const allocationScale = Math.max(...LETTER_ALLOCATION.map((row) => row.share));
+  // Shares are of AUM; Undeployed (AUM less fund cost) closes the table to 100%.
+  const undeployed = LP_CAPITAL_CONTRIBUTED - LETTER_INVESTED_TOTAL;
+  const allocationRows = [
+    ...LETTER_ALLOCATION.map((row) => ({ ...row, share: row.amount / LP_CAPITAL_CONTRIBUTED })),
+    ...(undeployed > 0.005
+      ? [{ key: "undeployed", label: "Undeployed", amount: undeployed, share: undeployed / LP_CAPITAL_CONTRIBUTED }]
+      : []),
+  ];
+  const allocationScale = Math.max(...allocationRows.map((row) => row.share));
 
   const deploymentMax = LETTER_DEPLOYMENT[LETTER_DEPLOYMENT.length - 1].cumulative;
   // The x-axis spans the first month of deployment to the latest investment, so
@@ -198,11 +207,11 @@ function PortfolioAtAGlance() {
         columns={[
           { label: "Category" },
           { label: "Amount", align: "end" },
-          { label: "Share", align: "end" },
+          { label: "% of AUM", align: "end" },
         ]}
       />
       <div className="lp-figure-bars">
-        {LETTER_ALLOCATION.map((row) => (
+        {allocationRows.map((row) => (
           <BarRow
             key={row.key}
             label={row.label}
@@ -267,10 +276,10 @@ function ConcentrationAndStructure() {
   return (
     <FigureSection id="concentration-and-structure" title="Concentration and structure">
       <div className="lp-figure-quad">
-        <CompactBars title="Security type" rows={LETTER_SECURITY_TYPE_SPLIT} />
+        <CompactBars title="Security type" rows={LETTER_SECURITY_TYPE_SPLIT} shareLabel="% of deployed" />
         <CompactBars title="Entry round" rows={LETTER_ENTRY_ROUND_SPLIT} />
         <CompactBars title="Access channel" rows={LETTER_ACCESS_CHANNEL_SPLIT} />
-        <CompactBars title="Cost by entry valuation" rows={LETTER_ENTRY_BUCKETS} />
+        <CompactBars title="Cost by entry valuation" rows={LETTER_ENTRY_BUCKETS} shareLabel="% of priced" />
       </div>
     </FigureSection>
   );
@@ -425,7 +434,8 @@ export function LpPerformanceTable({
   const fundValue = rows.filter((row) => !row.gift).reduce((sum, row) => sum + row.value, 0);
   const giftValue = rows.filter((row) => row.gift).reduce((sum, row) => sum + row.value, 0);
   const totalValue = Math.round((fundValue + giftValue) * 100) / 100;
-  const totalMultiple = totalValue / fundCost;
+  // Multiple is fund-purchased value ÷ fund cost; gifts ($0 cost) are in Value but not the multiple.
+  const totalMultiple = fundValue / fundCost;
   if (scale > 0 && Math.abs(fundCost / scale - LETTER_INVESTED_TOTAL) > 0.005) {
     throw new Error(`Performance cost ${fundCost} does not tie to fund cost ${LETTER_INVESTED_TOTAL}`);
   }
@@ -528,8 +538,8 @@ export function LpPerformanceTable({
                   up
                   label="Total multiple"
                   text={investor
-                    ? "Value ÷ cost, gross."
-                    : `(Fund ${formatWholeUsd(fundValue)} + gifted ${formatWholeUsd(giftValue)}) ÷ fund cost ${formatWholeUsd(fundCost)} = ${totalMultiple.toFixed(2)}×. Value = Projected.`}
+                    ? "Fund-purchased value ÷ cost, gross. Gifts are in Value, not the multiple."
+                    : `Fund-purchased ${formatWholeUsd(fundValue)} ÷ cost ${formatWholeUsd(fundCost)} = ${totalMultiple.toFixed(2)}×. Gifts (${formatWholeUsd(giftValue)}, $0 cost) are in Value, not the multiple.`}
                 >
                   {totalMultiple.toFixed(2)}×
                 </LpTip>

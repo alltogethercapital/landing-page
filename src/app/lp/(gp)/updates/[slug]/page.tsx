@@ -251,7 +251,7 @@ function SeptemberUpdateCopy() {
 
       <p>
         <strong>Portfolio checkpoint.</strong> As of {LP_SEPTEMBER_2026_PORTFOLIO_AS_OF}, the portfolio contained{" "}
-        {snapshot.positions} recorded positions across {snapshot.companies} companies. AUM at recorded cost was{" "}
+        {snapshot.positions} recorded positions across {snapshot.companies} companies. Recorded cost was{" "}
         {currency(snapshot.investedCost)}. The current directional gross value estimate was{" "}
         {currency(snapshot.projectedGrossValue)}, or a {snapshot.projectedGrossMultiple.toFixed(2)}× current
         value multiple, representing {currency(snapshot.grossValueChange)} above recorded cost.
@@ -416,8 +416,8 @@ export default async function LpInvestorUpdatePage({ params }: PageProps) {
         </p>
 
         <p>
-          As of {LP_AUGUST_2026_PORTFOLIO_AS_OF}, AUM at recorded cost was {currency(snapshot.investedCost)},
-          and projected NAV was {currency(snapshot.projectedGrossValue)}, for a{" "}
+          As of {LP_AUGUST_2026_PORTFOLIO_AS_OF}, recorded cost was {currency(snapshot.investedCost)},
+          and projected gross value was {currency(snapshot.projectedGrossValue)}, for a{" "}
           {snapshot.projectedGrossMultiple.toFixed(2)}× gross value multiple. We will keep this financial
           checkpoint concise and use these letters to share the thinking behind the portfolio, including what
           is changing our minds.

@@ -3,9 +3,17 @@ import type { LpInvestmentDto } from "@/lib/lp-data";
 
 const TOP_COMPANY_SLICES = 8;
 
+/** AUM not yet in a position, as the last slice so every view adds up to AUM. */
+export function withUndeployed(slices: LpAllocationSlice[], undeployed: number, share = 1): LpAllocationSlice[] {
+  return undeployed > 0.005
+    ? [...slices, { key: "undeployed", label: "Undeployed", amount: undeployed * share }]
+    : slices;
+}
+
 // Invested cost by company. H256 looks through to the amount deployed to Anduril
 // and the balance still being finalized, matching the Investments table.
-export function companySlices(investments: LpInvestmentDto[], share = 1): LpAllocationSlice[] {
+// Pass `undeployed` (AUM less fund cost) to close the allocation to AUM.
+export function companySlices(investments: LpInvestmentDto[], share = 1, undeployed = 0): LpAllocationSlice[] {
   const totals = new Map<string, number>();
   const add = (label: string, amount: number) => totals.set(label, (totals.get(label) ?? 0) + amount * share);
   for (const investment of investments) {
@@ -28,5 +36,5 @@ export function companySlices(investments: LpInvestmentDto[], share = 1): LpAllo
       amount: rest.reduce((sum, [, amount]) => sum + amount, 0),
     });
   }
-  return top;
+  return withUndeployed(top, undeployed, share);
 }

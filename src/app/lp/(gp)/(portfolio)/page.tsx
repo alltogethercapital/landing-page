@@ -13,7 +13,7 @@ import { LpCompanyDrawer } from "@/components/lp-company-drawer";
 import { getLpCompanyDetail, getLpCompanyDetailForInvestor } from "@/lib/lp-company-detail";
 import { LpSectionTabs } from "@/components/lp-section-tabs";
 import { LpAllocationDonut } from "@/components/lp-allocation-donut";
-import { companySlices } from "@/lib/lp-allocation";
+import { companySlices, withUndeployed } from "@/lib/lp-allocation";
 import { LETTER_ALLOCATION } from "@/data/lp-letter-figures";
 import { getLpPortfolio, getLpSnapshot, LP_AUM } from "@/lib/lp-data";
 import { getInvestorPosition, getInvestorViewer } from "@/lib/lp-investor";
@@ -99,7 +99,11 @@ export default async function LpPortfolioPage({ searchParams }: LpPortfolioPageP
     0,
   );
   const totalProjectedValue = fundProjectedValue + giftedValue;
-  const currentValueMultiple = totalProjectedValue / investedCost;
+  // Multiple: what the capital we put to work is worth now. Fund-purchased value
+  // over fund cost; gifts ($0 cost) and undeployed capital sit outside it.
+  const currentValueMultiple = fundProjectedValue / investedCost;
+  // AUM not yet in a position: recorded AUM less SOI fund cost.
+  const undeployed = LP_AUM - investedCost;
   const fundTiles: LpTile[] = [
     {
       key: "aum",
@@ -123,7 +127,7 @@ export default async function LpPortfolioPage({ searchParams }: LpPortfolioPageP
       key: "pending",
       tooltipId: "lp-pending-allocation-tooltip",
       label: "Pending",
-      description: `${currency(pendingAllocation)} of H256 being finalized between Atoms and Applied Intuition. Held at cost in Projected until deployed.`,
+      description: `${currency(pendingAllocation)} of H256 being finalized between Atoms and Applied Intuition. Held at cost in Projected until deployed. Counted in fund cost.`,
       value: pendingAllocation,
       format: "usd",
     },
@@ -131,7 +135,7 @@ export default async function LpPortfolioPage({ searchParams }: LpPortfolioPageP
       key: "multiple",
       tooltipId: "lp-gross-value-multiple-tooltip",
       label: "Multiple",
-      description: `Projected ÷ cost basis: (fund-purchased ${currency(fundProjectedValue)} + gifted ${currency(giftedValue)}) ÷ fund cost ${currency(investedCost)}. Gifts at $0 cost; excluded from AUM.`,
+      description: `Fund-purchased value ${currency(fundProjectedValue)} ÷ fund cost ${currency(investedCost)}. Gross. Excludes gifts ($0 cost) and ${currency(undeployed)} undeployed.`,
       value: currentValueMultiple,
       format: "x",
     },
@@ -143,18 +147,18 @@ export default async function LpPortfolioPage({ searchParams }: LpPortfolioPageP
       <LpPortalViews
         initial={view}
         fundTiles={fundTiles}
-        meTiles={position ? myPositionTiles(position, totalProjectedValue, getLpSnapshot().projectionAsOf) : undefined}
+        meTiles={position ? myPositionTiles(position, totalProjectedValue + undeployed, getLpSnapshot().projectionAsOf) : undefined}
         viewAs={viewer?.isAdmin && position ? { lps: viewer.lps, current: position.lpId } : undefined}
         fund={(
           <>
       <LpAllocationDonut
         positionCount={fundInvestments.length}
         views={[
-          { key: "company", label: "By company", slices: companySlices(investments) },
+          { key: "company", label: "By company", slices: companySlices(investments, 1, undeployed) },
           {
             key: "sector",
             label: "By sector",
-            slices: LETTER_ALLOCATION.map(({ key, label, amount }) => ({ key, label, amount })),
+            slices: withUndeployed(LETTER_ALLOCATION.map(({ key, label, amount }) => ({ key, label, amount })), undeployed),
           },
         ]}
       />
@@ -165,7 +169,7 @@ export default async function LpPortfolioPage({ searchParams }: LpPortfolioPageP
           {
             key: "investments",
             label: "Investments",
-            content: <LpPortfolioTable investments={investments} query={value("query")} />,
+            content: <LpPortfolioTable investments={investments} query={value("query")} aum={LP_AUM} />,
           },
           {
             key: "performance",
@@ -194,6 +198,7 @@ export default async function LpPortfolioPage({ searchParams }: LpPortfolioPageP
           <LpMyPosition
             position={position}
             investments={investments}
+            undeployed={undeployed}
             section={value("mine") === "contributions" ? "contributions" : "performance"}
             base={meBase}
           />

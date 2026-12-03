@@ -65,26 +65,18 @@ const CATEGORY_BY_CHRONOLOGY: Record<number, LetterAllocationCategory> = {
   51: "ai", 52: "applications", 53: "ai", 54: "ai", 55: "robotics",
   56: "robotics", 57: "applications", 58: "aerospace", 59: "energy", 60: "robotics",
   61: "robotics", 62: "applications", 63: "ai", 64: "applications",
+  65: "ai", 66: "ai",
 };
 
-// Entry valuation as reported at the time of investment. These are entry prices,
-// not marks. Positions absent from this map carry no company price at entry.
-const ENTRY_VALUATION_BY_CHRONOLOGY: Record<number, number> = {
-  1: 25e6, 2: 695e6, 3: 122.379e6, 4: 8.6e9,
-  6: 312.5e6, 7: 10.5e9, 8: 10e6, 10: 2e9,
-  11: 852e9, 12: 4.9e9, 13: 250e6, 14: 160e6, 15: 3e9,
-  16: 70e6, 17: 5.775e9, 18: 15e6, 20: 90e6,
-  21: 2.5e9, 22: 35e6, 23: 10e9, 24: 4.59e9, 25: 30e9,
-  26: 500e6, 27: 30e6, 28: 35e6, 29: 35e6, 30: 60e6,
-  31: 50e6, 32: 3.4e9, 33: 600e6, 34: 120e6,
-  35: 3.8e9, 36: 60e6, 37: 6e6, 38: 10.5e9, 39: 30e6,
-  40: 50e6, 41: 15.9e9, 42: 180e6, 43: 130e9, 44: 4.5e9,
-  45: 180e6, 46: 5e9, 47: 25e6, 48: 130e9, 55: 2.15e9,
-  56: 50e6, 57: 50e6, 58: 500e6, 59: 125e6,
-  // Anthropic was bought at the Nasdaq open: ~$2.01T fully diluted at $111.50.
-  63: 2.01e12,
-  64: 40e6,
-};
+// Entry valuation as reported at the time of investment: the headline figure in
+// the Schedule of Investments "Entry Valuation" column ("$9B post-money (...)"
+// is $9B). These are entry prices, not marks. Positions with no company price
+// at entry (uncapped SAFEs, "No co. val") carry none.
+const SCALE = { K: 1e3, M: 1e6, B: 1e9, T: 1e12 } as const;
+function entryValuationAmountOf(entryValuation: string) {
+  const match = entryValuation.match(/^~?\$([\d.]+)([KMBT])\b/i);
+  return match ? Math.round(Number(match[1]) * SCALE[match[2].toUpperCase() as keyof typeof SCALE]) : undefined;
+}
 
 export type LetterEntryRound =
   | "Finalizing allocation"
@@ -125,8 +117,14 @@ export const LETTER_POSITIONS: LetterPosition[] = LP_INVESTMENTS.filter((record)
   allocationCategoryLabel: LETTER_ALLOCATION_LABELS[CATEGORY_BY_CHRONOLOGY[record.chronology]],
   entryRound: entryRoundOf(record.round),
   platformLabel: PLATFORM_LABELS[record.platform] ?? record.platform,
-  entryValuationAmount: ENTRY_VALUATION_BY_CHRONOLOGY[record.chronology],
+  entryValuationAmount: entryValuationAmountOf(record.entryValuation),
 }));
+
+for (const position of LETTER_POSITIONS) {
+  if (!position.allocationCategory) {
+    throw new Error(`Missing allocation category for SOI chronology ${position.chronology} (${position.company})`);
+  }
+}
 
 export const LETTER_INVESTED_TOTAL = LETTER_POSITIONS.reduce(
   (sum, position) => sum + position.investedCost,
