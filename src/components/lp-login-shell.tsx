@@ -12,7 +12,7 @@ export function LpLoginShell({ children }: { children: ReactNode }) {
         <Link href="/" className="lp-login-mark" aria-label="Machine Spirit Capital home">
           <LogoMark />
         </Link>
-        <h1 className="sr-only">Investor portal.</h1>
+        <h1 className="sr-only">Your fund site.</h1>
         {children}
       </div>
     </main>
