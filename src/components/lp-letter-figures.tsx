@@ -452,10 +452,18 @@ export function LpPerformanceTable({
         <table className="lp-figure-table lp-figure-table--marks lp-figure-table--perf msc-table">
           <thead>
             <tr>
-              <th scope="col">Company</th>
-              <th scope="col" className="is-number" title="Valuation, cap or price at entry">Entry</th>
-              <th scope="col" className="is-number" title="Latest verifiable valuation or price; no newer round = entry">Mark</th>
-              <th scope="col" className="is-number">Cost</th>
+              <th scope="col">
+                <LpTip label="Company column" text="Portfolio company or vehicle slice.">Company</LpTip>
+              </th>
+              <th scope="col" className="is-number">
+                <LpTip label="Entry column" text="Valuation, cap or price at entry.">Entry</LpTip>
+              </th>
+              <th scope="col" className="is-number">
+                <LpTip label="Mark column" text="Latest verifiable valuation or price; no newer round = entry.">Mark</LpTip>
+              </th>
+              <th scope="col" className="is-number">
+                <LpTip label="Cost column" text="Cash the fund paid for the position. Gifts are $0.">Cost</LpTip>
+              </th>
               <th scope="col" className="is-number">
                 <LpTip label="Value column" text="Cost × mark ÷ entry. No newer round: mark = entry, value = cost.">
                   Value

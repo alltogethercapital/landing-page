@@ -172,7 +172,7 @@ test("protects, authenticates, shows the investment graph, and opens an investme
   const investmentContentGap = investmentHeaderBox!.y - (portfolioTabsBox!.y + portfolioTabsBox!.height);
   expect(investmentContentGap).toBeGreaterThanOrEqual(16);
   expect(investmentContentGap).toBeLessThanOrEqual(32);
-  await expect(page.locator(".lp-company-allocation-head span").first()).toHaveText("Company");
+  await expect(page.locator(".lp-company-allocation-head .lp-tip-trigger").first()).toHaveText("Company");
   const allocationHeadShadow = await page.locator(".lp-company-allocation-head").evaluate(
     (element) => getComputedStyle(element).boxShadow,
   );
