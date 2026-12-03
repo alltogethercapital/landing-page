@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light only" />
-    <meta name="supported-color-schemes" content="light only" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="supported-color-schemes" content="light dark" />
     <meta name="x-apple-disable-message-reformatting" />
     <title>Sign in to Machine Spirit Capital</title>
     <!--[if mso]>
@@ -17,63 +17,73 @@
     </noscript>
     <![endif]-->
     <style type="text/css">
-      :root { color-scheme: light only; supported-color-schemes: light only; }
+      :root { color-scheme: light dark; supported-color-schemes: light dark; }
       body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
       table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
       img { -ms-interpolation-mode: bicubic; border: 0; outline: none; text-decoration: none; }
+
+      /* Designed dark palette: page #1b1f18, text #e3e5e0, light button with dark text. */
       @media (prefers-color-scheme: dark) {
-        body, table, td {
-          background-color: #e3e5e0 !important;
-          color: #1e251c !important;
-        }
-        .msc-bg {
-          background-color: #e3e5e0 !important;
-          background-image: url("https://machinespirit.com/email/grain.png") !important;
-        }
-        .msc-ink { color: #1e251c !important; }
-        .msc-muted { color: #384332 !important; }
-        .msc-btn { border-color: #989c96 !important; background-color: transparent !important; }
-        .msc-btn a { color: #1e251c !important; }
-        .msc-rule { border-top-color: #c0c2be !important; }
+        body, .msc-bg { background-color: #1b1f18 !important; background-image: none !important; }
+        .msc-ink, .msc-ink font { color: #e3e5e0 !important; }
+        .msc-muted, .msc-muted font { color: #a9ada5 !important; }
+        .msc-head { background-color: #1b1f18 !important; }
+        .msc-btn { background-color: #e3e5e0 !important; border-color: #e3e5e0 !important; }
+        .msc-btn a, .msc-btn font { color: #1b1f18 !important; }
+        .msc-rule { border-top-color: #3a4136 !important; }
       }
+
+      /* Outlook.com / Outlook apps */
+      [data-ogsb] body, [data-ogsb] .msc-bg { background-color: #1b1f18 !important; background-image: none !important; }
+      [data-ogsc] .msc-ink, [data-ogsc] .msc-ink font { color: #e3e5e0 !important; }
+      [data-ogsc] .msc-muted, [data-ogsc] .msc-muted font { color: #a9ada5 !important; }
+      [data-ogsb] .msc-head { background-color: #1b1f18 !important; }
+      [data-ogsb] .msc-btn { background-color: #e3e5e0 !important; border-color: #e3e5e0 !important; }
+      [data-ogsc] .msc-btn a, [data-ogsc] .msc-btn font { color: #1b1f18 !important; }
+      [data-ogsb] .msc-rule { border-top-color: #3a4136 !important; }
     </style>
   </head>
-  <body class="msc-bg" style="margin:0;padding:0;background-color:#e3e5e0;background-image:url('https://machinespirit.com/email/grain.png');background-repeat:repeat;color:#1e251c;-webkit-text-size-adjust:100%;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="msc-bg" style="background-color:#e3e5e0;background-image:url('https://machinespirit.com/email/grain.png');background-repeat:repeat;">
+  <body class="msc-bg" bgcolor="#e3e5e0" style="margin:0;padding:0;background-color:#e3e5e0;background-image:url('https://machinespirit.com/email/grain.png');background-repeat:repeat;color:#1e251c;-webkit-text-size-adjust:100%;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#e3e5e0" class="msc-bg" style="width:100%;background-color:#e3e5e0;background-image:url('https://machinespirit.com/email/grain.png');background-repeat:repeat;">
       <tr>
-        <td align="center" bgcolor="#e3e5e0" class="msc-bg" style="padding:48px 24px;background-color:#e3e5e0;background-image:url('https://machinespirit.com/email/grain.png');background-repeat:repeat;">
-          <table role="presentation" width="480" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:480px;">
+        <td align="center" bgcolor="#e3e5e0" class="msc-bg" style="padding:48px 24px 64px;background-color:#e3e5e0;background-image:url('https://machinespirit.com/email/grain.png');background-repeat:repeat;">
+          <table role="presentation" width="480" cellpadding="0" cellspacing="0" border="0" bgcolor="#e3e5e0" class="msc-bg" style="width:100%;max-width:480px;background-color:#e3e5e0;background-image:url('https://machinespirit.com/email/grain.png');background-repeat:repeat;">
             <tr>
-              <td align="left" style="padding:0 0 32px;">
-                <img src="https://machinespirit.com/email/logo.png" width="220" height="25" alt="Machine Spirit" style="display:block;width:220px;max-width:100%;height:auto;border:0;outline:none;text-decoration:none;" />
-              </td>
-            </tr>
-            <tr>
-              <td class="msc-muted" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#384332;padding:0 0 16px;">
-                Investor portal
-              </td>
-            </tr>
-            <tr>
-              <td class="msc-ink" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;line-height:1.5;letter-spacing:0.02em;color:#1e251c;padding:0 0 28px;">
-                Use this link to sign in. It expires in one hour and can only be used once.
-              </td>
-            </tr>
-            <tr>
-              <td align="left" style="padding:0 0 36px;">
-                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <td align="left" bgcolor="#e3e5e0" class="msc-bg" style="padding:0 0 32px;background-color:#e3e5e0;background-image:url('https://machinespirit.com/email/grain.png');background-repeat:repeat;">
+                <!-- Logo sits on its own fixed dark cell so it stays legible however a client recolours the page. -->
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0" bgcolor="#1e251c" class="msc-head" style="background-color:#1e251c;">
                   <tr>
-                    <td align="center" bgcolor="transparent" class="msc-btn" style="border:1px solid #989c96;background-color:transparent;">
-                      <a href="{{ .SiteURL }}/lp-login/confirm?token_hash={{ .TokenHash }}&type=magiclink" style="display:block;box-sizing:border-box;width:100%;padding:14px 16px;color:#1e251c;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:0.16em;line-height:1;text-align:center;text-decoration:none;text-transform:uppercase;">
-                        Sign in →
-                      </a>
+                    <td bgcolor="#1e251c" class="msc-head" style="padding:14px 18px;background-color:#1e251c;line-height:0;font-size:0;">
+                      <img src="https://machinespirit.com/email/logo-light.png" width="200" height="23" alt="Machine Spirit" style="display:block;width:200px;max-width:100%;height:auto;border:0;outline:none;text-decoration:none;color:#e3e5e0;" />
                     </td>
                   </tr>
                 </table>
               </td>
             </tr>
             <tr>
-              <td class="msc-muted msc-rule" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#384332;padding-top:8px;border-top:1px solid #c0c2be;">
-                Machine Spirit Capital
+              <td bgcolor="#e3e5e0" class="msc-muted msc-bg" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;line-height:16px;letter-spacing:0.16em;text-transform:uppercase;color:#384332;padding:0 0 16px;background-color:#e3e5e0;background-image:url('https://machinespirit.com/email/grain.png');background-repeat:repeat;">
+                <font color="#384332">Investor portal</font>
+              </td>
+            </tr>
+            <tr>
+              <td bgcolor="#e3e5e0" class="msc-ink msc-bg" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;line-height:22px;letter-spacing:0.02em;color:#1e251c;padding:0 0 28px;background-color:#e3e5e0;background-image:url('https://machinespirit.com/email/grain.png');background-repeat:repeat;">
+                <font color="#1e251c">Use this link to sign in. It expires in one hour and can only be used once.</font>
+              </td>
+            </tr>
+            <tr>
+              <td align="left" bgcolor="#e3e5e0" class="msc-bg" style="padding:0 0 40px;background-color:#e3e5e0;background-image:url('https://machinespirit.com/email/grain.png');background-repeat:repeat;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#e3e5e0" class="msc-bg" style="width:100%;background-color:#e3e5e0;">
+                  <tr>
+                    <td align="center" bgcolor="#1e251c" class="msc-btn" style="width:100%;border:1px solid #1e251c;background-color:#1e251c;">
+                      <a href="{{ .SiteURL }}/lp-login/confirm?token_hash={{ .TokenHash }}&type=magiclink" style="display:block;box-sizing:border-box;width:100%;padding:16px;color:#e3e5e0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:0.16em;line-height:16px;text-align:center;text-decoration:none;text-transform:uppercase;"><font color="#e3e5e0" style="color:#e3e5e0;">Sign in →</font></a>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td bgcolor="#e3e5e0" class="msc-muted msc-rule msc-bg" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;line-height:16px;letter-spacing:0.12em;text-transform:uppercase;color:#384332;padding:16px 0 24px;border-top:1px solid #c0c2be;background-color:#e3e5e0;background-image:url('https://machinespirit.com/email/grain.png');background-repeat:repeat;">
+                <font color="#384332">Machine Spirit Capital</font>
               </td>
             </tr>
           </table>

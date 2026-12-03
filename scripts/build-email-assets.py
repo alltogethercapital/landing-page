@@ -82,6 +82,14 @@ def build_logo() -> Image.Image:
     return canvas
 
 
+def build_logo_light(logo: Image.Image) -> Image.Image:
+    """Recolour the ink lockup to the site's light #e3e5e0, keeping its alpha."""
+    alpha = logo.getchannel("A")
+    out = Image.new("RGBA", logo.size, (227, 229, 224, 0))
+    out.putalpha(alpha)
+    return out
+
+
 def save_png(im: Image.Image, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     im.save(path, format="PNG", optimize=True)
@@ -93,6 +101,7 @@ def main() -> None:
     save_png(grain, OUT / "grain.png")
     logo = build_logo()
     save_png(logo, OUT / "logo.png")
+    save_png(build_logo_light(logo), OUT / "logo-light.png")
 
 
 if __name__ == "__main__":
