@@ -104,12 +104,16 @@ export default async function LpPortfolioPage({ searchParams }: LpPortfolioPageP
   const currentValueMultiple = fundProjectedValue / investedCost;
   // AUM not yet in a position: recorded AUM less SOI fund cost.
   const undeployed = LP_AUM - investedCost;
+  const committedUnfunded = fundInvestments
+    .filter((item) => item.fundingPending)
+    .reduce((total, item) => total + item.investedCost, 0);
+  const fundedCost = investedCost - committedUnfunded;
   const fundTiles: LpTile[] = [
     {
       key: "aum",
       tooltipId: "lp-aum-tooltip",
       label: "AUM",
-      description: "Capital contributed by LPs: recorded AUM $1,100,000, including $175,000 of contributions dated November 30 and December 1, 2026, not yet posted to Chase ••2128. Excludes the $4,145 expense deposits and gifted positions.",
+      description: `Capital contributed by LPs, including $175,000 dated November 30 and December 1, 2026 not yet posted to Chase ••2128. = funded ${currency(fundedCost)} + committed, unfunded ${currency(committedUnfunded)} + uncommitted ${currency(undeployed)}. Excludes the $4,145 expense deposits and gifts.`,
       value: LP_AUM,
       format: "usd",
       primary: true,
