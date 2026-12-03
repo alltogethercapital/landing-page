@@ -20,6 +20,10 @@ test("Fund tab: tiles, allocation and tables all tie to AUM and the SOI", async 
   await expect(tiles.getByText("$112,000", { exact: true })).toBeVisible();
   await expect(tiles.getByText("1.10×", { exact: true })).toBeVisible();
 
+  // AUM tooltip spells the identity: funded + committed + uncommitted = AUM.
+  const aumTip = (await page.locator("#lp-aum-tooltip").textContent()) ?? "";
+  expect(aumTip).toContain("funded $927,351 + committed, unfunded $45,000 + uncommitted $127,649");
+
   // Investments list: every fund row adds up to AUM, shares are of AUM.
   const rows = page.locator(".lp-company-allocation-view .lp-figure-bar-row:not(.lp-figure-bar-row--gift)");
   const amounts = await rows.locator(".lp-figure-bar-amount").evaluateAll(
