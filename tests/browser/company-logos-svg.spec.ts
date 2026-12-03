@@ -93,3 +93,92 @@ for (const theme of THEMES) {
     });
   }
 }
+
+test("every logo metric records chroma and brand logos have a non-neutral fill", () => {
+  const metricsSource = readFileSync(join(process.cwd(), "src/lib/company-logo-metrics.ts"), "utf8");
+  const entries = [...metricsSource.matchAll(/"(\/logos\/svg\/[\w-]+\.svg)": \{[\s\S]*?"name": "([^"]+)"[\s\S]*?"chroma": "([^"]+)"/g)];
+  expect(entries.length).toBeGreaterThan(50);
+
+  const hex = /#([0-9a-fA-F]{3,8})\b/g;
+  const rgb = /rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)/gi;
+  const isNeutral = (r: number, g: number, b: number) => Math.max(r, g, b) - Math.min(r, g, b) < 18;
+  const parseHex = (h: string) => {
+    let s = h.toLowerCase();
+    if (s.length === 3) s = s.split("").map((c) => c + c).join("");
+    if (s.length >= 8) s = s.slice(0, 6);
+    return [parseInt(s.slice(0, 2), 16), parseInt(s.slice(2, 4), 16), parseInt(s.slice(4, 6), 16)] as const;
+  };
+
+  let brandCount = 0;
+  for (const [, src, name, chroma] of entries) {
+    expect(["brand", "mono"].includes(chroma), `${name} chroma ${chroma}`).toBe(true);
+    const svg = readFileSync(join(process.cwd(), "public", src), "utf8");
+    const colors: Array<[number, number, number]> = [];
+    for (const match of svg.matchAll(hex)) colors.push(parseHex(match[1]));
+    for (const match of svg.matchAll(rgb)) {
+      let r = Number(match[1]), g = Number(match[2]), b = Number(match[3]);
+      if (r <= 1 && g <= 1 && b <= 1) { r *= 255; g *= 255; b *= 255; }
+      colors.push([r, g, b]);
+    }
+    const hasBrand = colors.some(([r, g, b]) => !isNeutral(r, g, b));
+    if (chroma === "brand") {
+      brandCount += 1;
+      expect(hasBrand, `${name} is marked brand but its SVG has no chromatic fill`).toBe(true);
+    }
+  }
+  expect(brandCount).toBeGreaterThanOrEqual(10);
+});
+
+test("companies page hover reveals official logo colors (light, 1440)", async ({ page }) => {
+  test.setTimeout(60_000);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/companies?theme=light");
+  const tiles = page.locator(".pf-tile-link");
+  const count = await tiles.count();
+  expect(count).toBeGreaterThanOrEqual(PORTFOLIO.length);
+
+  const problems: string[] = [];
+  for (let index = 0; index < count; index += 1) {
+    const tile = tiles.nth(index);
+    const logo = tile.locator(".company-logo");
+    await tile.scrollIntoViewIfNeeded();
+    await tile.hover();
+    await expect(tile.locator(".company-logo-image")).toHaveCSS("filter", "none", { timeout: 1000 });
+    const info = await logo.evaluate((el) => {
+      const image = el.querySelector("img") as HTMLImageElement | null;
+      const filter = image ? getComputedStyle(image).filter : "";
+      return {
+        name: el.getAttribute("data-logo-name") ?? "?",
+        chroma: el.getAttribute("data-logo-chroma") ?? "",
+        filter,
+        width: image?.getBoundingClientRect().width ?? 0,
+        height: image?.getBoundingClientRect().height ?? 0,
+      };
+    });
+    if (!/none/i.test(info.filter) && info.filter !== "none") {
+      problems.push(`${info.name}: expected filter none on hover, got "${info.filter}"`);
+    }
+    if (info.name === "Core Automation" && (info.width < 70 || info.height < 55)) {
+      problems.push(`Core Automation too small on hover (${info.width.toFixed(0)}x${info.height.toFixed(0)})`);
+    }
+  }
+  expect(problems).toEqual([]);
+});
+
+test("Core Automation is legible at desktop and phone widths", async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/companies?theme=light");
+    const logo = page.locator('.company-logo[data-logo-name="Core Automation"] img');
+    await logo.scrollIntoViewIfNeeded();
+    const box = await logo.boundingBox();
+    expect(box, `Core Automation missing at ${width}`).not.toBeNull();
+    if (width === 1440) {
+      expect(box!.width, `desktop width ${box!.width}`).toBeGreaterThanOrEqual(70);
+      expect(box!.height, `desktop height ${box!.height}`).toBeGreaterThanOrEqual(55);
+    } else {
+      expect(box!.width, `phone width ${box!.width}`).toBeGreaterThanOrEqual(48);
+      expect(box!.height, `phone height ${box!.height}`).toBeGreaterThanOrEqual(38);
+    }
+  }
+});

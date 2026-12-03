@@ -36,7 +36,10 @@ html .cog-logo-cell {
   flex: 0 1 auto;
   /* Scale with the cell, never past the optical width, and keep the SVG's own
      aspect ratio: a logo shrinks to fit, it is never cropped or truncated. */
-  width: min(100%, calc(var(--logo-optical-width) * var(--logo-scale)));
+  width: auto;
+  height: auto;
+  max-width: min(100%, calc(var(--logo-optical-width) * var(--logo-scale)));
+  max-height: 100%;
   aspect-ratio: var(--logo-aspect);
   opacity: 0.88;
   transition: opacity 220ms ease;
@@ -65,21 +68,33 @@ html[data-site-theme="dark"] .company-logo .company-logo-image {
   filter: grayscale(1) brightness(0.25) invert(1);
 }
 
-html[data-site-theme] :is(.cog-logo-cell, .cog-company-card-link, .pf-tile-link):is(:hover, :focus-visible)
+html[data-site-theme] :is(.cog-logo-cell, .cog-company-card-link, .pf-tile-link, .cog-search-result, .lp-detail-logo, .lp-company-link, .lp-company-mention, .lp-company-website):is(:hover, :focus-visible)
   .company-logo-artwork {
   opacity: 1;
 }
 
-html[data-site-theme] :is(.cog-logo-cell, .cog-company-card-link, .pf-tile-link):is(:hover, :focus-visible)
+html[data-site-theme] :is(.cog-logo-cell, .cog-company-card-link, .pf-tile-link, .cog-search-result, .lp-detail-logo, .lp-company-link, .lp-company-mention, .lp-company-website):is(:hover, :focus-visible)
   .company-logo-image {
   filter: none;
 }
 
-/* Near-black inks would vanish on the dark page: reverse them on hover while
-   keeping brand hues. */
-html[data-site-theme="dark"] :is(.cog-logo-cell, .cog-company-card-link, .pf-tile-link):is(:hover, :focus-visible)
-  .company-logo[data-logo-tone="dark"] .company-logo-image {
-  filter: invert(1) hue-rotate(180deg);
+/* Near-black monochrome inks would vanish on the dark page: invert them.
+   Brand-color logos keep their official hues (no invert, no hue-rotate). */
+html[data-site-theme="dark"] :is(.cog-logo-cell, .cog-company-card-link, .pf-tile-link, .cog-search-result, .lp-detail-logo, .lp-company-link, .lp-company-mention, .lp-company-website):is(:hover, :focus-visible)
+  .company-logo[data-logo-tone="dark"][data-logo-chroma="mono"] .company-logo-image {
+  filter: invert(1);
+}
+
+/* On the LP investment detail page the logo is featured, not a grid tile:
+   show the official brand presentation at rest. */
+html[data-site-theme] .lp-detail-logo .company-logo-artwork {
+  opacity: 1;
+}
+html[data-site-theme] .lp-detail-logo .company-logo-image {
+  filter: none;
+}
+html[data-site-theme="dark"] .lp-detail-logo .company-logo[data-logo-tone="dark"][data-logo-chroma="mono"] .company-logo-image {
+  filter: invert(1);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -98,7 +113,7 @@ html[data-site-theme="dark"] :is(.cog-logo-cell, .cog-company-card-link, .pf-til
   --logo-scale: 1;
 }
 
-.company-logo--compact .company-logo-artwork { width: min(100%, var(--logo-compact-width)); }
+.company-logo--compact .company-logo-artwork { max-width: min(100%, var(--logo-compact-width)); }
 
 .company-logo--detail {
   --logo-scale: 1.3;

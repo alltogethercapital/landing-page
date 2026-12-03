@@ -23,7 +23,9 @@ export function CompanyLogo({ name, src, size = "mosaic", decorative = false }: 
   // Equal optical area across the grid: wide wordmarks get less height than
   // squarer marks, and no logo exceeds a 132px width at the base scale.
   const { aspect } = metric;
-  const height = Math.min(30, Math.sqrt(3000 / aspect)) * metric.opticalBoost;
+  // Squat lockups may use up to 56px of height (equal-area would already be
+  // ~49px for a near-square mark); CSS max-height keeps them inside the cell.
+  const height = Math.min(56, Math.sqrt(3000 / aspect)) * metric.opticalBoost;
   const width = Math.min(132, height * aspect);
   const style = {
     "--logo-optical-width": `${width.toFixed(2)}px`,
@@ -40,6 +42,7 @@ export function CompanyLogo({ name, src, size = "mosaic", decorative = false }: 
       data-logo-name={name}
       data-logo-kind="svg"
       data-logo-tone={metric.tone}
+      data-logo-chroma={metric.chroma}
     >
       <span className="company-logo-artwork" style={style}>
         <Image

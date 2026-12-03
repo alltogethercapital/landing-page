@@ -7,8 +7,10 @@ export type CompanyLogoMetric = {
   width: number;
   height: number;
   aspect: number;
-  /** Mean ink luminance: dark inks are reversed on dark-mode hover. */
+  /** Mean ink luminance: dark monochrome inks are reversed on dark-mode hover. */
   tone: "dark" | "light" | "mixed";
+  /** Official brand-color ink vs a black/white/gray mark. */
+  chroma: "brand" | "mono";
   opticalBoost: number;
 };
 
@@ -19,6 +21,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 16.21,
     "aspect": 1.598396,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1.1
   },
   "/logos/svg/aalo.svg": {
@@ -27,6 +30,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 22.9,
     "aspect": 2.558079,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1
   },
   "/logos/svg/abstract.svg": {
@@ -35,6 +39,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 32.6,
     "aspect": 6.184049,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1
   },
   "/logos/svg/aformic.svg": {
@@ -43,6 +48,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 377.69,
     "aspect": 6.667214,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1
   },
   "/logos/svg/anduril.svg": {
@@ -51,6 +57,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 19.8,
     "aspect": 5.090909,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1
   },
   "/logos/svg/anthropic.svg": {
@@ -59,6 +66,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 68.57,
     "aspect": 8.379175,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1
   },
   "/logos/svg/apollo-atomics.svg": {
@@ -67,6 +75,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 902.27,
     "aspect": 3.425937,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1.06
   },
   "/logos/svg/apptronik.svg": {
@@ -75,6 +84,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 30.42,
     "aspect": 11.349112,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1.1
   },
   "/logos/svg/array-labs.svg": {
@@ -83,6 +93,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 527.56,
     "aspect": 4.806316,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1
   },
   "/logos/svg/astro-mechanica.svg": {
@@ -91,6 +102,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 347.52,
     "aspect": 2.726519,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1
   },
   "/logos/svg/atomarine.svg": {
@@ -99,6 +111,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 17.27,
     "aspect": 8.736537,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1.12
   },
   "/logos/svg/atoms.svg": {
@@ -107,6 +120,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 78.06,
     "aspect": 6.925698,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 0.96
   },
   "/logos/svg/aurelius.svg": {
@@ -115,6 +129,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 538.83,
     "aspect": 5.310042,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 0.96
   },
   "/logos/svg/autostep.svg": {
@@ -123,6 +138,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 273.11,
     "aspect": 6.944931,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1
   },
   "/logos/svg/blue-origin.svg": {
@@ -131,6 +147,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 247.16,
     "aspect": 3.854871,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 0.95
   },
   "/logos/svg/budbreak.svg": {
@@ -139,6 +156,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 395.89,
     "aspect": 6.50898,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1
   },
   "/logos/svg/campus.svg": {
@@ -147,6 +165,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 78.38,
     "aspect": 4.539678,
     "tone": "mixed",
+    "chroma": "brand",
     "opticalBoost": 1
   },
   "/logos/svg/carsignal.svg": {
@@ -155,6 +174,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 357.09,
     "aspect": 5.577866,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1
   },
   "/logos/svg/chef-robotics.svg": {
@@ -163,6 +183,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 22.36,
     "aspect": 3.126565,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 0.9
   },
   "/logos/svg/commons-clinic.svg": {
@@ -171,6 +192,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 24.85,
     "aspect": 3.731992,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1
   },
   "/logos/svg/compresr.svg": {
@@ -179,15 +201,17 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 386.19,
     "aspect": 5.224397,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1
   },
   "/logos/svg/core-automation.svg": {
     "name": "Core Automation",
-    "width": 161.28,
-    "height": 128.79,
-    "aspect": 1.252271,
+    "width": 160,
+    "height": 127.51,
+    "aspect": 1.254804,
     "tone": "dark",
-    "opticalBoost": 1.08
+    "chroma": "mono",
+    "opticalBoost": 1.4
   },
   "/logos/svg/datoric.svg": {
     "name": "Datoric",
@@ -195,6 +219,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 467.29,
     "aspect": 5.053286,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1
   },
   "/logos/svg/decart.svg": {
@@ -203,6 +228,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 28.39,
     "aspect": 4.495245,
     "tone": "dark",
+    "chroma": "brand",
     "opticalBoost": 1
   },
   "/logos/svg/eccentric.svg": {
@@ -211,6 +237,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 385.36,
     "aspect": 5.837087,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1
   },
   "/logos/svg/exowatt.svg": {
@@ -219,6 +246,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 41.31,
     "aspect": 4.001695,
     "tone": "dark",
+    "chroma": "brand",
     "opticalBoost": 1.06
   },
   "/logos/svg/familiar-labs.svg": {
@@ -227,6 +255,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 348.5,
     "aspect": 5.143587,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1
   },
   "/logos/svg/figure.svg": {
@@ -235,6 +264,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 72.49,
     "aspect": 6.405021,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1.03
   },
   "/logos/svg/h256-series-3.svg": {
@@ -243,6 +273,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 38.87,
     "aspect": 6.293028,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1
   },
   "/logos/svg/hark.svg": {
@@ -251,6 +282,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 351.15,
     "aspect": 2.925103,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 0.96
   },
   "/logos/svg/higgsfield.svg": {
@@ -259,6 +291,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 290.1,
     "aspect": 5.751913,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1
   },
   "/logos/svg/lance.svg": {
@@ -267,6 +300,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 267.09,
     "aspect": 5.237298,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 0.97
   },
   "/logos/svg/longshot-space.svg": {
@@ -275,6 +309,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 31.93,
     "aspect": 6.28218,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 0.95
   },
   "/logos/svg/mav-unlimited.svg": {
@@ -283,6 +318,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 745.1,
     "aspect": 3.213689,
     "tone": "dark",
+    "chroma": "brand",
     "opticalBoost": 1.12
   },
   "/logos/svg/matforge.svg": {
@@ -291,6 +327,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 338.23,
     "aspect": 3.816072,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1
   },
   "/logos/svg/maven.svg": {
@@ -299,6 +336,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 794.66,
     "aspect": 2.166537,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 0.94
   },
   "/logos/svg/molagri.svg": {
@@ -307,6 +345,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 330.25,
     "aspect": 4.297532,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1
   },
   "/logos/svg/openai.svg": {
@@ -315,6 +354,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 79.69,
     "aspect": 3.639603,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1
   },
   "/logos/svg/path-robotics.svg": {
@@ -323,6 +363,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 57.55,
     "aspect": 5.587315,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1
   },
   "/logos/svg/plena-health.svg": {
@@ -331,6 +372,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 740.05,
     "aspect": 4.250078,
     "tone": "mixed",
+    "chroma": "brand",
     "opticalBoost": 1.06
   },
   "/logos/svg/positron-ai.svg": {
@@ -339,6 +381,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 45.34,
     "aspect": 8.979268,
     "tone": "light",
+    "chroma": "brand",
     "opticalBoost": 1.1
   },
   "/logos/svg/quaise.svg": {
@@ -347,6 +390,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 40.95,
     "aspect": 4.258364,
     "tone": "dark",
+    "chroma": "brand",
     "opticalBoost": 1
   },
   "/logos/svg/raspire.svg": {
@@ -355,6 +399,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 277.19,
     "aspect": 8.189725,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1
   },
   "/logos/svg/rasyn.svg": {
@@ -363,6 +408,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 327.08,
     "aspect": 3.501682,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1
   },
   "/logos/svg/reflect-orbital.svg": {
@@ -371,6 +417,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 38.53,
     "aspect": 2.980016,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1.05
   },
   "/logos/svg/rendezvous-robotics-ink.svg": {
@@ -379,6 +426,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 96.73,
     "aspect": 4.97064,
     "tone": "dark",
+    "chroma": "brand",
     "opticalBoost": 1.1
   },
   "/logos/svg/replit.svg": {
@@ -387,6 +435,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 20.62,
     "aspect": 3.437439,
     "tone": "dark",
+    "chroma": "brand",
     "opticalBoost": 1
   },
   "/logos/svg/salient.svg": {
@@ -395,6 +444,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 16.73,
     "aspect": 5.482965,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1.15
   },
   "/logos/svg/samply.svg": {
@@ -403,6 +453,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 618.28,
     "aspect": 3.864301,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1
   },
   "/logos/svg/shield-ai.svg": {
@@ -411,6 +462,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 583.31,
     "aspect": 4.389278,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1.05
   },
   "/logos/svg/standard-bots.svg": {
@@ -419,6 +471,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 29.86,
     "aspect": 8.468185,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1.12
   },
   "/logos/svg/starcloud-ink.svg": {
@@ -427,6 +480,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 22.34,
     "aspect": 7.503581,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1.1
   },
   "/logos/svg/summer-engine.svg": {
@@ -435,6 +489,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 115.11,
     "aspect": 7.095735,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1.1
   },
   "/logos/svg/sunflower-labs.svg": {
@@ -443,6 +498,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 33.44,
     "aspect": 5.214414,
     "tone": "dark",
+    "chroma": "brand",
     "opticalBoost": 1.04
   },
   "/logos/svg/supabase.svg": {
@@ -451,6 +507,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 116.91,
     "aspect": 5.005218,
     "tone": "dark",
+    "chroma": "brand",
     "opticalBoost": 1
   },
   "/logos/svg/t3-code.svg": {
@@ -459,6 +516,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 404.24,
     "aspect": 5.003735,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1
   },
   "/logos/svg/trynearby.svg": {
@@ -467,6 +525,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 74.4,
     "aspect": 5.505511,
     "tone": "mixed",
+    "chroma": "brand",
     "opticalBoost": 1
   },
   "/logos/svg/ultrasonium.svg": {
@@ -475,6 +534,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 22.9,
     "aspect": 3.865066,
     "tone": "mixed",
+    "chroma": "brand",
     "opticalBoost": 1.25
   },
   "/logos/svg/unspun.svg": {
@@ -483,6 +543,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 82.97,
     "aspect": 4.36688,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 1
   },
   "/logos/svg/valstad.svg": {
@@ -491,6 +552,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 41.43,
     "aspect": 4.359401,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 0.92
   },
   "/logos/svg/volantis.svg": {
@@ -499,6 +561,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 391.81,
     "aspect": 6.48549,
     "tone": "mixed",
+    "chroma": "brand",
     "opticalBoost": 1
   },
   "/logos/svg/weave-robotics.svg": {
@@ -507,6 +570,7 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "height": 33.36,
     "aspect": 4.784472,
     "tone": "dark",
+    "chroma": "mono",
     "opticalBoost": 0.95
   }
 };
