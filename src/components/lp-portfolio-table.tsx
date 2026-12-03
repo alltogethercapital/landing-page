@@ -4,6 +4,7 @@ import { lpCompanyBanner } from "@/lib/lp-company-detail";
 import type { LpInvestmentDto } from "@/lib/lp-data";
 import { formatCompactUsd, formatWholeUsd } from "@/lib/lp-format";
 import { lpCompanyHref } from "@/lib/lp-company-key";
+import { MscTableHead } from "@/components/msc-table-head";
 
 type CompanyAllocationRow = {
   id: string;
@@ -139,11 +140,14 @@ export function LpPortfolioTable({
       <h2 id="lp-portfolio-heading" className="sr-only">Investments</h2>
       <section className="lp-company-allocation-view" aria-label="Investments by company">
         <LpBannerPrefetch urls={bannerUrls} />
-        <div className="lp-company-allocation-head msc-table-head" aria-hidden="true">
-          <span>Company</span>
-          <span>Amount</span>
-          <span>AUM share</span>
-        </div>
+        <MscTableHead
+          className="lp-company-allocation-head"
+          columns={[
+            { label: "Company", description: "Portfolio company or vehicle." },
+            { label: "Amount", description: "Fund cost, or undeployed capital." },
+            { label: "AUM share", description: "Row amount ÷ AUM." },
+          ]}
+        />
         {filteredCompanyAllocationRows.length > 0 ? (
           <div className="lp-figure-bars" role="list" aria-label="Allocation by company across AUM">
             {filteredCompanyAllocationRows.map((row) => row.gift ? (

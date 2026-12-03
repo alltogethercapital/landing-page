@@ -1,3 +1,5 @@
+import { LpTip } from "@/components/lp-tip";
+
 /** Shared Performance-style column header row for list-based tables. */
 export function MscTableHead({
   columns,
@@ -7,13 +9,15 @@ export function MscTableHead({
     label: string;
     align?: "start" | "end";
     className?: string;
+    description?: string;
   }>;
   className?: string;
 }) {
+  const hasTips = columns.some((column) => column.description);
   return (
     <div
       className={["msc-table-head", className].filter(Boolean).join(" ")}
-      aria-hidden="true"
+      aria-hidden={hasTips ? undefined : "true"}
     >
       {columns.map((column, index) => (
         <span
@@ -23,7 +27,13 @@ export function MscTableHead({
             column.className,
           ].filter(Boolean).join(" ") || undefined}
         >
-          {column.label}
+          {column.description ? (
+            <LpTip label={`${column.label} column`} text={column.description}>
+              {column.label}
+            </LpTip>
+          ) : (
+            column.label
+          )}
         </span>
       ))}
     </div>
