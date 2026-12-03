@@ -14,6 +14,8 @@ type CompanyAllocationRow = {
   href: string;
   searchText: string;
   gift?: boolean;
+  /** AUM not yet in a position: no company to open. */
+  undeployed?: boolean;
 };
 
 function formatWholePercent(value: number) {
@@ -24,7 +26,7 @@ function formatPercent(value: number) {
   return `${(value * 100).toFixed(1)}%`;
 }
 
-function buildCompanyAllocationRows(investments: LpInvestmentDto[]): CompanyAllocationRow[] {
+function buildCompanyAllocationRows(investments: LpInvestmentDto[], undeployed: number): CompanyAllocationRow[] {
   const rows = new Map<string, CompanyAllocationRow & { positionCount: number }>();
 
   for (const investment of investments) {
@@ -74,6 +76,19 @@ function buildCompanyAllocationRows(investments: LpInvestmentDto[]): CompanyAllo
     });
   }
 
+  if (undeployed > 0.005) {
+    rows.set("undeployed", {
+      id: "undeployed",
+      label: "Undeployed",
+      amount: undeployed,
+      title: "AUM not yet in a position",
+      href: "",
+      searchText: "undeployed cash capital",
+      positionCount: 0,
+      undeployed: true,
+    });
+  }
+
   return [...rows.values()]
     .map((row) => ({
       id: row.id,
@@ -84,10 +99,12 @@ function buildCompanyAllocationRows(investments: LpInvestmentDto[]): CompanyAllo
       href: row.href,
       searchText: row.searchText,
       gift: row.gift,
+      undeployed: row.undeployed,
     }))
-    // Gifts sit below every fund-funded position.
+    // Undeployed closes the fund-funded rows to AUM; gifts sit below them.
     .sort((left, right) =>
       Number(Boolean(left.gift)) - Number(Boolean(right.gift))
+        || Number(Boolean(left.undeployed)) - Number(Boolean(right.undeployed))
         || right.amount - left.amount
         || left.label.localeCompare(right.label));
 }
@@ -95,19 +112,24 @@ function buildCompanyAllocationRows(investments: LpInvestmentDto[]): CompanyAllo
 export function LpPortfolioTable({
   investments,
   query,
+  aum,
 }: {
   investments: LpInvestmentDto[];
   query?: string;
+  /** Recorded AUM: the denominator for every share. */
+  aum: number;
 }) {
   const normalizedQuery = query?.trim().toLocaleLowerCase() || "";
-  const companyAllocationRows = buildCompanyAllocationRows(investments);
+  const fundCost = investments
+    .filter((investment) => !investment.gift)
+    .reduce((sum, investment) => sum + investment.investedCost, 0);
+  const companyAllocationRows = buildCompanyAllocationRows(investments, aum - fundCost);
   const filteredCompanyAllocationRows = normalizedQuery
     ? companyAllocationRows.filter((row) => row.searchText.includes(normalizedQuery))
     : companyAllocationRows;
-  const totalCapital = investments
-    .filter((investment) => !investment.gift)
-    .reduce((sum, investment) => sum + investment.investedCost, 0);
-  const allocationScale = companyAllocationRows.find((row) => !row.gift)?.amount || 1;
+  const totalCapital = aum;
+  // Bars scale to the largest position; Undeployed is not a position, so it never sets the scale.
+  const allocationScale = Math.max(...companyAllocationRows.filter((row) => !row.gift && !row.undeployed).map((row) => row.amount), 1);
   const bannerUrls = [...new Set(companyAllocationRows
     .map((row) => (row.label === "Finalizing allocation" ? undefined : lpCompanyBanner(row.label)))
     .filter((url): url is string => Boolean(url)))];
@@ -123,7 +145,7 @@ export function LpPortfolioTable({
           <span>AUM share</span>
         </div>
         {filteredCompanyAllocationRows.length > 0 ? (
-          <div className="lp-figure-bars" role="list" aria-label="Allocation by company across total capital">
+          <div className="lp-figure-bars" role="list" aria-label="Allocation by company across AUM">
             {filteredCompanyAllocationRows.map((row) => row.gift ? (
               <div
                 key={row.id}
@@ -145,16 +167,16 @@ export function LpPortfolioTable({
                 key={row.id}
                 className="lp-figure-bar-row"
                 role="listitem"
-                aria-label={`${row.label}: ${formatWholeUsd(row.amount)}, ${formatPercent(row.amount / totalCapital)} of total capital`}
+                aria-label={`${row.label}: ${formatWholeUsd(row.amount)}, ${formatPercent(row.amount / totalCapital)} of AUM`}
               >
                 <span className="lp-figure-bar-label" title={row.title ?? (row.detail ? `${row.label} · ${row.detail}` : row.label)}>
-                  <Link href={row.href} scroll={false} prefetch={false}>{row.label}</Link>
+                  {row.undeployed ? row.label : <Link href={row.href} scroll={false} prefetch={false}>{row.label}</Link>}
                   {row.detail ? <small>{row.detail}</small> : null}
                 </span>
                 <span className="lp-figure-bar-track" aria-hidden="true">
                   <span
                     className="lp-figure-bar-fill"
-                    style={{ inlineSize: `${(row.amount / allocationScale) * 80}%` }}
+                    style={{ inlineSize: `${Math.min(row.amount / allocationScale, 1) * 80}%` }}
                   />
                   <span className="lp-figure-bar-amount" title={formatWholeUsd(row.amount)}>{formatCompactUsd(row.amount)}</span>
                 </span>

@@ -41,7 +41,7 @@ test("uses the page name and Machine Spirit Cap suffix on every page", async ({ 
   await page.waitForLoadState("networkidle");
   await expect(page.getByRole("button", { name: "Table view" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Graph view" })).toHaveCount(0);
-  await expect(page.locator(".lp-company-allocation-view .lp-figure-bar-row")).toHaveCount(62);
+  await expect(page.locator(".lp-company-allocation-view .lp-figure-bar-row")).toHaveCount(63);
   await expect(page.locator(".lp-company-allocation-view .pf-tile")).toHaveCount(0);
   const investmentsSource = readFileSync(join(process.cwd(), "src/data/lp-investments.ts"), "utf8");
   const investmentPaths = [...investmentsSource.matchAll(/\{ id: "([^"]+)"/g)].map(

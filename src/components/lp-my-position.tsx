@@ -4,7 +4,7 @@ import type { LpTile } from "@/components/lp-portal-views";
 import { LpScrollArea } from "@/components/lp-scroll-area";
 import { LpSectionTabs } from "@/components/lp-section-tabs";
 import { LETTER_ALLOCATION } from "@/data/lp-letter-figures";
-import { companySlices } from "@/lib/lp-allocation";
+import { companySlices, withUndeployed } from "@/lib/lp-allocation";
 import type { LpInvestmentDto } from "@/lib/lp-data";
 import { formatWholeUsd } from "@/lib/lp-format";
 import type { InvestorPosition } from "@/lib/lp-investor";
@@ -18,7 +18,10 @@ function date(value: string) {
   });
 }
 
-/** My position tiles, in the same slots as the Fund tiles (AUM, Projected, Pending, Multiple). */
+/**
+ * My position tiles, in the same slots as the Fund tiles (AUM, Projected, Pending, Multiple).
+ * `grossValue` is everything the fund holds: projected positions plus undeployed capital at par.
+ */
 export function myPositionTiles(position: InvestorPosition, grossValue: number, marksAsOf: string): LpTile[] {
   const value = grossValue * position.ownership;
   const pending = position.contributions.filter((row) => row.status === "pending").reduce((sum, row) => sum + row.amount, 0);
@@ -36,7 +39,7 @@ export function myPositionTiles(position: InvestorPosition, grossValue: number, 
       key: "me-value",
       tooltipId: "lp-me-value-tooltip",
       label: "Value",
-      description: `Ownership × projected fund value, marks as of ${date(marksAsOf)}. Gross, not NAV.`,
+      description: `Ownership × (projected value + undeployed capital), marks as of ${date(marksAsOf)}. Gross, not NAV.`,
       value,
       format: "usd",
       primary: true,
@@ -46,7 +49,7 @@ export function myPositionTiles(position: InvestorPosition, grossValue: number, 
       key: "me-multiple",
       tooltipId: "lp-me-multiple-tooltip",
       label: "Multiple",
-      description: "Value ÷ contributed. Gross.",
+      description: "Value ÷ contributed. Gross. Includes undeployed capital and gifts.",
       value: position.contributed > 0 ? value / position.contributed : 0,
       format: "x",
     },
@@ -57,11 +60,13 @@ export function myPositionTiles(position: InvestorPosition, grossValue: number, 
 export function LpMyPosition({
   position,
   investments,
+  undeployed,
   section,
   base,
 }: {
   position: InvestorPosition;
   investments: LpInvestmentDto[];
+  undeployed: number;
   section: "performance" | "contributions";
   base: string;
 }) {
@@ -74,11 +79,11 @@ export function LpMyPosition({
         idPrefix="lp-me"
         positionCount={positionCount}
         views={[
-          { key: "company", label: "By company", slices: companySlices(investments, share) },
+          { key: "company", label: "By company", slices: companySlices(investments, share, undeployed) },
           {
             key: "sector",
             label: "By sector",
-            slices: LETTER_ALLOCATION.map(({ key, label, amount }) => ({ key, label, amount: amount * share })),
+            slices: withUndeployed(LETTER_ALLOCATION.map(({ key, label, amount }) => ({ key, label, amount: amount * share })), undeployed, share),
           },
         ]}
       />
