@@ -55,7 +55,7 @@ for (const width of [375, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: width <= 768 ? 900 : 1100 });
     await signInToFund(page);
     await page.goto("/lp?view=fund&theme=light");
-    const label = width <= 1024 ? "Pending" : "AUM";
+    const label = width <= 1024 ? "Multiple" : "AUM";
     const trigger = page.getByLabel(`About ${label}`).first();
     await expect(trigger).toBeVisible();
     if (width <= 768) {

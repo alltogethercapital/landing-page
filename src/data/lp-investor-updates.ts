@@ -47,7 +47,7 @@ export const LP_AUGUST_2026_PORTFOLIO_AS_OF = "August 18, 2026";
 // 2026 portfolio-wide valuation review and restated to remove Stripe, which was
 // not an investment. Eight sourced company comparisons and
 // one owner-directed Anduril scenario are applied; all other positions remain
-// at cost. H256's allocation being finalized is included at cost in both totals.
+// at cost. H256's balance is included at cost in both totals.
 export const LP_AUGUST_2026_FUND_SNAPSHOT = {
   investedCost: 651_762.01,
   projectedGrossValue: 731_754.03,

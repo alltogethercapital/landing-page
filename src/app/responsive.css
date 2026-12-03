@@ -290,6 +290,17 @@ html { -webkit-text-size-adjust: 100%; }
   .lp-summary-grid dd { font-size: 24px; }
   .lp-summary-grid .lp-summary-metric--primary dd { font-size: 24px; }
 }
+/* Three tiles (Fund view) stay one row down to phones, then stack. */
+@media (max-width: 1100px) {
+  .lp-summary-grid.lp-summary-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lp-summary-grid.lp-summary-grid--three > div:nth-child(n) { border-top: 0; border-left: 1px solid var(--lp-line); padding-left: 16px; }
+  .lp-summary-grid.lp-summary-grid--three > div:first-child { border-left: 0; padding-left: 16px; }
+}
+@media (max-width: 599px) {
+  .lp-summary-grid.lp-summary-grid--three { grid-template-columns: minmax(0, 1fr); }
+  .lp-summary-grid.lp-summary-grid--three > div:nth-child(n) { border-left: 0; padding-left: 12px; }
+  .lp-summary-grid.lp-summary-grid--three > div:nth-child(n + 2) { border-top: 1px solid var(--lp-line); }
+}
 @media (max-width: 599px) {
   .lp-summary-grid > div { padding: 12px 12px; gap: 4px; }
   .lp-summary-grid > div:nth-child(even) { padding-left: 14px; }

@@ -331,7 +331,7 @@
 }
 
 /* ---- No overlap, no truncation in portal tables ----
-   Name columns are sized for their longest label ("Finalizing allocation",
+   Name columns are sized for their longest label ("H256 balance",
    "Robotics and industrial systems"), so text never reaches the next column
    and never needs an ellipsis. */
 .lp-allocation { container-type: inline-size; }

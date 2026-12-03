@@ -18,8 +18,8 @@ import {
 // Two positions carry no company price at entry: Lance AI was an uncapped SAFE,
 // and Maven Robotics priced against a financing model. H256 remains one legal
 // position, but its round and valuation views look through to the 44% already
-// deployed into Anduril and show that the other 56% is being finalized between
-// Atoms and Applied Intuition.
+// deployed into Anduril and show the other 56% as the H256 balance (Atoms or
+// Applied Intuition), held at cost.
 
 export type LetterAllocationCategory =
   | "ai"
@@ -27,7 +27,7 @@ export type LetterAllocationCategory =
   | "aerospace"
   | "energy"
   | "applications"
-  | "pending";
+  | "balance";
 
 export const LETTER_ALLOCATION_LABELS: Record<LetterAllocationCategory, string> = {
   ai: "AI and compute",
@@ -35,7 +35,7 @@ export const LETTER_ALLOCATION_LABELS: Record<LetterAllocationCategory, string> 
   aerospace: "Defense and aerospace",
   energy: "Energy and hard infrastructure",
   applications: "Applications and resilience",
-  pending: "Finalizing allocation",
+  balance: "H256 balance",
 };
 
 // Same categories, cased to sit inside a sentence in the letter body.
@@ -45,7 +45,7 @@ export const LETTER_ALLOCATION_PROSE: Record<LetterAllocationCategory, string> =
   aerospace: "defense and aerospace",
   energy: "energy and hard infrastructure",
   applications: "applications and resilience",
-  pending: "finalizing allocation",
+  balance: "H256 balance",
 };
 
 // Allocation category is an internal classification and is not a field on the
@@ -79,7 +79,7 @@ function entryValuationAmountOf(entryValuation: string) {
 }
 
 export type LetterEntryRound =
-  | "Finalizing allocation"
+  | "H256 balance"
   | "Series C+"
   | "Series A"
   | "Series B"
@@ -169,14 +169,14 @@ if (!H256_POSITION?.vehicleAllocation) {
 
 export const LETTER_H256_DEPLOYED_AMOUNT =
   H256_POSITION.investedCost * H256_POSITION.vehicleAllocation.deployedShare;
-export const LETTER_H256_PENDING_AMOUNT =
+export const LETTER_H256_BALANCE_AMOUNT =
   H256_POSITION.investedCost - LETTER_H256_DEPLOYED_AMOUNT;
 export const LETTER_H256_POSITION_SHARE = shareOf(H256_POSITION.investedCost);
-export const LETTER_ALLOCATED_TOTAL = LETTER_INVESTED_TOTAL - LETTER_H256_PENDING_AMOUNT;
+export const LETTER_ALLOCATED_TOTAL = LETTER_INVESTED_TOTAL - LETTER_H256_BALANCE_AMOUNT;
 
 // The Schedule of Investments continues to carry H256 as one legal position.
 // For allocation reporting, look through that position only far enough to show the
-// amount already deployed to Anduril and the allocation being finalized.
+// amount already deployed to Anduril and the balance held at cost.
 export const LETTER_ALLOCATION = (() => {
   const totals = new Map<LetterAllocationCategory, number>();
   const add = (category: LetterAllocationCategory, amount: number) =>
@@ -185,7 +185,7 @@ export const LETTER_ALLOCATION = (() => {
   for (const position of LETTER_POSITIONS) {
     if (position.id === H256_POSITION.id) {
       add("aerospace", LETTER_H256_DEPLOYED_AMOUNT);
-      add("pending", LETTER_H256_PENDING_AMOUNT);
+      add("balance", LETTER_H256_BALANCE_AMOUNT);
     } else {
       add(position.allocationCategory, position.investedCost);
     }
@@ -298,7 +298,7 @@ export const LETTER_ENTRY_ROUND_SPLIT = (() => {
   for (const position of LETTER_POSITIONS) {
     if (position.id === H256_POSITION.id) {
       add("Series C+", LETTER_H256_DEPLOYED_AMOUNT);
-      add("Finalizing allocation", LETTER_H256_PENDING_AMOUNT);
+      add("H256 balance", LETTER_H256_BALANCE_AMOUNT);
     } else {
       add(position.entryRound, position.investedCost);
     }
@@ -320,7 +320,7 @@ const LETTER_DIRECT_PRICED_POSITIONS = LETTER_POSITIONS.filter(
 // Entry-price analysis follows the economic exposure without pretending that
 // Anduril is a second legal position. The $88,000 deployed slice receives its
 // known $60B company price; H256's remaining $112,000 stays out of price-based
-// charts while the allocation is finalized between Atoms and Applied Intuition.
+// charts with the H256 balance held at cost.
 export const LETTER_PRICED_POSITIONS = [
   ...LETTER_DIRECT_PRICED_POSITIONS,
   {

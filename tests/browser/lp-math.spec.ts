@@ -2,11 +2,15 @@ import { expect, test } from "@playwright/test";
 import { signInToFund } from "./helpers/lp-session";
 
 // Fund-tab math ties to the Schedule of Investments (SOI, Drive):
-//   AUM 1,100,000 · fund cost 972,350.74 · undeployed 127,649.26 · finalizing 112,000
-//   fund value 1,071,777.54 (multiple 1.10×) · gifts 45,246.64 · projected 1,117,024.18
+//   AUM 1,100,000 (all received) · fund cost 972,350.74 · undeployed 127,649.26 · H256 balance 112,000
+//   marks: fund 1,071,777.54 + gifts 45,246.64 = 1,117,024.18
+//   Projected = marks + undeployed = AUM + unrealized gain = 1,244,673.44 · Multiple = Projected ÷ AUM = 1.13×
 const AUM = 1_100_000;
 const FUND_COST = 972_350.74;
 const UNDEPLOYED = AUM - FUND_COST;
+const MARKS = 1_071_777.54 + 45_246.64;
+const PROJECTED = MARKS + UNDEPLOYED;
+const UNREALIZED = MARKS - FUND_COST; // fund-purchased gain + gifts at $0 cost
 
 const dollars = (text: string | null) => Number((text ?? "").replace(/[^0-9.]/g, ""));
 
@@ -16,9 +20,14 @@ test("Fund tab: tiles, allocation and tables all tie to AUM and the SOI", async 
 
   const tiles = page.locator(".lp-summary-grid");
   await expect(tiles.getByText("$1,100,000", { exact: true })).toBeVisible();
-  await expect(tiles.getByText("$1,117,024", { exact: true })).toBeVisible();
-  await expect(tiles.getByText("$112,000", { exact: true })).toBeVisible();
-  await expect(tiles.getByText("1.10×", { exact: true })).toBeVisible();
+  await expect(tiles.getByText("$1,244,673", { exact: true })).toBeVisible();
+  await expect(tiles.getByText("1.13×", { exact: true })).toBeVisible();
+  await expect(tiles.locator(".lp-summary-term")).toHaveCount(3);
+  await expect(page.getByLabel("About Pending")).toHaveCount(0);
+  // Tie: Projected = AUM + unrealized gain; Multiple = Projected ÷ AUM.
+  expect(Math.abs(AUM + UNREALIZED - PROJECTED)).toBeLessThan(0.005);
+  expect(Math.round(PROJECTED)).toBe(1_244_673);
+  expect((PROJECTED / AUM).toFixed(2)).toBe("1.13");
 
   // AUM tooltip spells the identity: funded + committed + uncommitted = AUM.
   const aumTip = (await page.locator("#lp-aum-tooltip").textContent()) ?? "";
@@ -53,12 +62,12 @@ test("Fund tab: tiles, allocation and tables all tie to AUM and the SOI", async 
     expect(Math.abs(shareTotal - 100)).toBeLessThan(1.5);
   }
 
-  // Performance: cost is SOI fund cost; multiple is fund value ÷ fund cost.
+  // Performance closes to AUM: cost = AUM, value = Projected, multiple = Projected ÷ AUM.
   await page.goto("/lp?section=performance");
   const total_ = page.locator(".lp-performance-total-row");
-  await expect(total_).toContainText("$972.4K");
-  await expect(total_).toContainText("1.10×");
-  expect(Number(await total_.locator("[data-carried]").getAttribute("data-carried"))).toBe(111_702_418);
+  await expect(total_).toContainText("$1,100,000");
+  await expect(total_).toContainText("1.13×");
+  expect(Number(await total_.locator("[data-carried]").getAttribute("data-carried"))).toBe(124_467_344);
 
   // Insights: allocation by category is of AUM and closes with Undeployed.
   await page.goto("/lp?section=analysis");
@@ -75,7 +84,8 @@ test("Financial statements: balance sheet balances and tips quote the right capi
   const text = await page.locator(".lp-portal-shell").innerText();
   expect(text).not.toContain("NaN");
   const html = await page.content();
-  // $925,000 received (not the $1,100,000 recorded) funds cost and financing.
-  expect(html).toContain("$925,000 LP capital received + $2,351");
-  expect(html).not.toContain("$1,100,000 LP capital + $2,351");
+  // All $1,100,000 counts as received: no receivable, cash carries the $175,000 not yet banked.
+  expect(html).toContain("$925,000 of LP capital + $2,351");
+  expect(html).not.toContain("receivable");
+  expect(html).not.toContain("not yet posted");
 });

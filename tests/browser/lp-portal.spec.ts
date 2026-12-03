@@ -36,7 +36,7 @@ test("publishes the November 19 portfolio with complete coverage and reconciled 
   await expect(page).toHaveURL(/\/lp$/);
   const summary = page.locator(".lp-summary-grid");
   await expect(summary).toContainText("$1,100,000");
-  await expect(summary).toContainText("$1,117,024");
+  await expect(summary).toContainText("$1,244,673");
   await expect(summary).not.toContainText("Projected gross scenario");
   await expect(page.locator(".lp-valuation-review")).toHaveCount(0);
   await expect(page.getByRole("tab", { name: "Company updates" })).toHaveCount(0);
@@ -49,7 +49,7 @@ test("publishes the November 19 portfolio with complete coverage and reconciled 
   );
   const total = Number(await page.locator(".lp-performance-total-row [data-carried]").getAttribute("data-carried"));
   expect(rows.reduce((sum, value) => sum + value, 0)).toBe(total);
-  expect(total).toBe(111702418);
+  expect(total).toBe(124467344);
 
   await page.goto("/lp/investments/59-atomarine");
   await expect(page.getByText("$9,303.06", { exact: true })).toHaveCount(2);
@@ -78,7 +78,6 @@ test("publishes the November 19 portfolio with complete coverage and reconciled 
   await expect(page.locator(".lp-performance")).toContainText("$20,000");
   await expect(page.locator(".lp-performance")).toContainText("1.00×");
   await expect(page.locator(".lp-detail-facts")).toContainText("$60M valuation cap");
-  await expect(page.locator("main")).toContainText("funding is pending");
   for (const id of ["44-positron", "46-higgsfield", "10-starcloud"]) {
     await page.goto(`/lp/investments/${id}`);
     await expect(page.locator(".lp-performance")).toContainText("1.00×");
@@ -119,42 +118,38 @@ test("protects, authenticates, shows the investment graph, and opens an investme
   await expect(page.getByRole("button", { name: "Graph view" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Table view" })).toHaveCount(0);
   await expect(page.getByText("43 companies · 1 not-yet-allocated balance", { exact: true })).toHaveCount(0);
-  await expect(page.getByText("$1,100,000", { exact: true })).toBeVisible();
+  await expect(page.locator(".lp-summary-grid").getByText("$1,100,000", { exact: true })).toBeVisible();
   const summaryGrid = page.locator(".lp-summary-grid");
   await expect(summaryGrid.getByText("$821,014.25", { exact: true })).toHaveCount(0);
   await expect(summaryGrid.getByText("$901,760.05", { exact: true })).toHaveCount(0);
   await expect(summaryGrid.getByText("$112,000.00", { exact: true })).toHaveCount(0);
   const aumTerm = summaryGrid.getByLabel("About AUM");
   const navTerm = summaryGrid.getByLabel("About Projected");
-  const finalizingTerm = summaryGrid.getByLabel("About Pending");
   const multipleTerm = summaryGrid.getByLabel("About Multiple");
-  await expect(summaryGrid.locator(".lp-summary-term")).toHaveCount(4);
+  await expect(summaryGrid.locator(".lp-summary-term")).toHaveCount(3);
   await expect(aumTerm).toHaveAttribute("aria-describedby", "lp-aum-tooltip");
   await expect(navTerm).toHaveAttribute("aria-describedby", "lp-nav-tooltip");
-  await expect(finalizingTerm).toHaveAttribute("aria-describedby", "lp-pending-allocation-tooltip");
   await expect(multipleTerm).toHaveAttribute("aria-describedby", "lp-gross-value-multiple-tooltip");
   await aumTerm.hover();
   await expect(summaryGrid.getByRole("tooltip").filter({ hasText: /Capital contributed by LPs/ })).toBeVisible();
   await navTerm.focus();
-  await expect(summaryGrid.getByRole("tooltip").filter({ hasText: /Estimated gross value from latest comparable valuations/ })).toBeVisible();
-  await finalizingTerm.hover();
-  await expect(summaryGrid.getByRole("tooltip").filter({ hasText: /\$112,000 of H256 being finalized between Atoms and Applied Intuition/ })).toBeVisible();
+  await expect(summaryGrid.getByRole("tooltip").filter({ hasText: /AUM \$1,100,000 \+ unrealized gain \$144,673/ })).toBeVisible();
+  await expect(summaryGrid.getByText("Pending")).toHaveCount(0);
   await multipleTerm.focus();
-  await expect(summaryGrid.getByRole("tooltip").filter({ hasText: /Fund-purchased value \$1,071,778 ÷ fund cost \$972,351/ })).toBeVisible();
+  await expect(summaryGrid.getByRole("tooltip").filter({ hasText: /Projected \$1,244,673 ÷ AUM \$1,100,000/ })).toBeVisible();
   await expect(summaryGrid.locator(".lp-summary-metric--primary")).toHaveCount(2);
   await expect(summaryGrid.getByText("AUM", { exact: true })).toBeVisible();
   await expect(summaryGrid.getByText("Projected", { exact: true })).toBeVisible();
   await expect(summaryGrid.getByText("AUM · at cost", { exact: true })).toHaveCount(0);
   await expect(summaryGrid.getByText("Projected NAV", { exact: true })).toHaveCount(0);
-  await expect(summaryGrid.getByText("Pending", { exact: true })).toBeVisible();
   await expect(summaryGrid.locator(".lp-summary-basis")).toHaveCount(0);
-  await expect(summaryGrid.getByText("$112,000", { exact: true })).toBeVisible();
-  await expect(summaryGrid.getByText("$1,117,024", { exact: true })).toBeVisible();
+  await expect(summaryGrid.getByText("$1,244,673", { exact: true })).toBeVisible();
   await expect(summaryGrid.getByText("Multiple", { exact: true })).toBeVisible();
   await expect(page.getByText("Projected value multiple", { exact: true })).toHaveCount(0);
-  // Multiple = fund-purchased value ÷ fund cost = 1,071,777.54 ÷ 972,350.74. Gifts ($0 cost) are not in it.
-  await expect(summaryGrid.getByText("1.10×", { exact: true })).toBeVisible();
+  // Multiple = Projected ÷ AUM = 1,244,673.44 ÷ 1,100,000.
+  await expect(summaryGrid.getByText("1.13×", { exact: true })).toBeVisible();
   await expect(summaryGrid.getByText("1.15×")).toHaveCount(0);
+  await expect(summaryGrid.getByText("1.10×")).toHaveCount(0);
   await expect(page.getByText(/Projection as of 2026-08-18/i)).toHaveCount(0);
   expect(await page.locator(".lp-portal-nav-logo").boundingBox()).not.toBeNull();
   await expect(page.getByText(/not the fund's audited net asset value/i)).toHaveCount(0);
@@ -188,7 +183,7 @@ test("protects, authenticates, shows the investment graph, and opens an investme
   await expect(page.locator(".lp-company-allocation-view .lp-figure-bar-row.is-lead")).toHaveCount(0);
   await expect(page.locator(".lp-company-allocation-view .pf-tile")).toHaveCount(0);
   const finalizingAllocationRow = companyAllocationRows.nth(0);
-  await expect(finalizingAllocationRow).toContainText("Finalizing allocation");
+  await expect(finalizingAllocationRow).toContainText("H256 balance");
   await expect(finalizingAllocationRow).toContainText("$112K");
   // Shares are of AUM ($1,100,000), not fund cost.
   await expect(finalizingAllocationRow).toContainText("10.2%");
@@ -227,8 +222,8 @@ test("protects, authenticates, shows the investment graph, and opens an investme
   await expect(page.locator("#lp-figure-concentration-and-structure")).toHaveClass(/sr-only/);
   await expect(page.locator(".lp-figure-section-head")).toHaveCount(0);
   await expect(page.locator(".lp-summary-grid")).toBeVisible();
-  await expect(page.locator(".lp-summary-grid").getByText("$1,117,024", { exact: true })).toBeVisible();
-  await expect(page.locator(".lp-summary-grid").getByText("1.10×", { exact: true })).toBeVisible();
+  await expect(page.locator(".lp-summary-grid").getByText("$1,244,673", { exact: true })).toBeVisible();
+  await expect(page.locator(".lp-summary-grid").getByText("1.13×", { exact: true })).toBeVisible();
   const analysisSummaryBox = await page.locator(".lp-summary-grid").boundingBox();
   const analysisTabsBox = await portfolioSections.boundingBox();
   expect(analysisSummaryBox).not.toBeNull();
@@ -247,7 +242,7 @@ test("protects, authenticates, shows the investment graph, and opens an investme
   await expect(allocationFigure).toContainText("Defense and aerospace");
   await expect(allocationFigure).toContainText("$214,561");
   await expect(allocationFigure).toContainText("19.5%");
-  await expect(allocationFigure).toContainText("Finalizing allocation");
+  await expect(allocationFigure).toContainText("H256 balance");
   await expect(allocationFigure).toContainText("$112,000");
   await expect(allocationFigure).toContainText("10.2%");
   await expect(allocationFigure).toContainText("Undeployed");
@@ -282,7 +277,7 @@ test("protects, authenticates, shows the investment graph, and opens an investme
   await expect(concentrationSection).not.toContainText("Fund / SPV interests");
   await expect(concentrationSection.getByRole("heading", { name: "Entry round" })).toBeVisible();
   await expect(concentrationSection).not.toContainText("Anduril in Series C+");
-  await expect(concentrationSection).toContainText("Finalizing allocation");
+  await expect(concentrationSection).toContainText("H256 balance");
   await expect(concentrationSection.getByRole("heading", { name: "Access channel" })).toBeVisible();
   await expect(concentrationSection.getByRole("heading", { name: "Cost by entry valuation" })).toBeVisible();
   await expect(concentrationSection.locator(".lp-figure-compact")).toHaveCount(4);
@@ -323,9 +318,9 @@ test("protects, authenticates, shows the investment graph, and opens an investme
   });
   expect(performanceColumnTitleStyle.whiteSpace).toBe("nowrap");
   const performanceRows = page.locator(".lp-figure-table--marks tbody tr");
-  await expect(performanceRows).toHaveCount(64);
+  await expect(performanceRows).toHaveCount(65);
   await expect(page.locator(".lp-figure-table--marks thead th")).toHaveText([/Company/, /Entry/, /Mark/, /Cost/, /Value/, /Multiple/]);
-  const multiples = await page.locator(".lp-figure-table--marks tbody tr td:last-child").allTextContents();
+  const multiples = await page.locator(".lp-figure-table--marks tbody tr:not(.lp-performance-undeployed-row) td:last-child").allTextContents();
   const multipleValues = multiples.map((text) => Number.parseFloat(text));
   expect([...multipleValues].sort((a, b) => b - a)).toEqual(multipleValues);
   const h256AndurilMark = performanceRows.filter({ hasText: "Anduril" });
@@ -383,18 +378,21 @@ test("protects, authenticates, shows the investment graph, and opens an investme
   await expect(positronPerformance).toContainText("1.00×");
   await expect(positronPerformance.locator(".lp-performance-change")).toHaveClass(/is-flat/);
   await expect(positronPerformance.getByRole("cell").nth(1)).toHaveAttribute("title", /held at cost/);
-  const pendingPerformanceRow = page.locator(".lp-performance-pending-row");
-  await expect(pendingPerformanceRow).toContainText("Finalizing allocation");
-  await expect(pendingPerformanceRow).not.toContainText("Atoms or Applied Intuition");
-  await expect(pendingPerformanceRow.getByRole("cell").first()).toHaveAttribute("title", /Atoms and Applied Intuition/);
-  await expect(pendingPerformanceRow).toContainText("$112K");
-  await expect(pendingPerformanceRow).toContainText("1.00×");
+  const balanceRow = page.locator(".lp-figure-table--marks tbody tr").filter({ hasText: "H256 balance" });
+  await expect(balanceRow).toHaveCount(1);
+  await expect(balanceRow).toContainText("$112K");
+  await expect(balanceRow).toContainText("1.00×");
+  await expect(balanceRow).not.toContainText("Pending");
+  // Undeployed closes the table to AUM: cost $1,100,000, value = Projected.
+  const undeployedRow = page.locator(".lp-performance-undeployed-row");
+  await expect(undeployedRow).toContainText("Undeployed");
+  await expect(undeployedRow).toContainText("$127.6K");
+  await expect(undeployedRow).toContainText("1.00×");
   const performanceTotal = page.locator(".lp-performance-total-row");
-  await expect(performanceTotal).toContainText("$972.4K");
-  await expect(performanceTotal).toContainText("1.10×");
-  await expect(performanceTotal).not.toContainText("+$144,673.44");
-  await expect(performanceTotal).not.toContainText("$1,117,024.18");
-  await expect(performanceTotal.locator("[data-carried]")).toHaveAttribute("title", /\$1,117,024/);
+  await expect(performanceTotal).toContainText("$1,100,000");
+  await expect(performanceTotal).toContainText("1.13×");
+  await expect(performanceTotal).not.toContainText("1.10×");
+  await expect(performanceTotal.locator("[data-carried]")).toHaveAttribute("title", /\$1,244,673/);
   await expect(performanceTotal.locator(".lp-performance-change")).toHaveClass(/is-gain/);
   await expectPerformanceTableFitsViewport(page, page.viewportSize()?.width ?? 1280);
 
@@ -575,7 +573,7 @@ test("protects, authenticates, shows the investment graph, and opens an investme
   await expect(page.locator(".lp-vehicle-allocation")).toContainText("$88,000");
   await expect(page.locator(".lp-vehicle-allocation")).toContainText("44% deployed to Anduril in its Series H at a $60B entry valuation");
   await expect(page.locator(".lp-vehicle-allocation")).toContainText("$112,000");
-  await expect(page.locator(".lp-vehicle-allocation")).toContainText("Finalizing allocation · 56% of the vehicle · Atoms or Applied Intuition");
+  await expect(page.locator(".lp-vehicle-allocation")).toContainText("H256 balance · 56% of the vehicle · Atoms or Applied Intuition");
   await expect(page.locator(".lp-vehicle-allocation > p")).toHaveCount(0);
   await expect(page.getByText("$200,000", { exact: true })).toHaveCount(1);
   await expect(page.getByText("$258,666.67", { exact: true })).toBeVisible();
@@ -773,9 +771,9 @@ test("renders the login, portfolio, and detail views at every supported layout",
     await expect(page).toHaveURL(/\/lp\?section=performance$/);
     await expect(page.getByRole("heading", { name: "Allocated positions" })).toHaveCount(0);
     await expect(page.getByText("Green delta = gain vs. cost", { exact: true })).toHaveCount(0);
-    await expect(page.locator(".lp-figure-table--marks tbody tr")).toHaveCount(64);
-    await expect(page.locator(".lp-performance-pending-row")).toContainText("Finalizing allocation");
-    await expect(page.locator(".lp-performance-pending-row").getByRole("cell").first()).toHaveAttribute("title", /Atoms and Applied Intuition/);
+    await expect(page.locator(".lp-figure-table--marks tbody tr")).toHaveCount(65);
+    await expect(page.locator(".lp-figure-table--marks tbody tr").filter({ hasText: "H256 balance" })).toHaveCount(1);
+    await expect(page.locator(".lp-performance-undeployed-row")).toContainText("Undeployed");
     await expect(page.locator("#lp-performance-section-title")).toHaveClass(/sr-only/);
     const performanceTabsBox = await page.getByRole("tablist", { name: "Portfolio sections" }).boundingBox();
     const performanceTableBox = await page.locator(".lp-figure-table-wrap").boundingBox();
@@ -866,7 +864,7 @@ test("renders the login, portfolio, and detail views at every supported layout",
     await expect(page.getByRole("heading", { name: "Vehicle allocation" })).toBeVisible();
     await expect(page.locator(".lp-vehicle-allocation")).toContainText("$88,000");
     await expect(page.locator(".lp-vehicle-allocation")).toContainText("$112,000");
-    await expect(page.locator(".lp-vehicle-allocation")).toContainText("Finalizing allocation · 56% of the vehicle · Atoms or Applied Intuition");
+    await expect(page.locator(".lp-vehicle-allocation")).toContainText("H256 balance · 56% of the vehicle · Atoms or Applied Intuition");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
     await page.screenshot({
       path: `output/playwright/lp-portal/detail-h256-${viewport.name}.png`,
@@ -890,7 +888,7 @@ test("financial statements tab balances and ties to the SOI", async ({ page }) =
     await expect(page).toHaveURL(/\/lp\/financials$/);
     await expect(page.getByRole("link", { name: "Financials" })).toHaveAttribute("aria-current", "page");
     await expect(page.getByRole("navigation", { name: "Investor portal" }).getByRole("link"))
-      .toHaveText(["Portfolio", "Financials", "Investor Updates"]);
+      .toHaveText([/^Portfolio$/, /^Financials$/, /^Investor Updates/]);
     await expect(page.locator(".lp-fin-header")).toHaveCount(0);
     await expect(page.locator(".lp-portal-home")).toHaveCount(0);
     const logo = page.getByRole("link", { name: "Machine Spirit Capital home" });
@@ -899,9 +897,9 @@ test("financial statements tab balances and ties to the SOI", async ({ page }) =
     await expect(page.getByText("Outer Rim Ventures LLC · Machine Spirit Capital")).toHaveCount(0);
     await expect(page.locator("#lp-panel-balance-sheet .lp-fin-table thead th")).toHaveText(["Item", "Amount"]);
     await expect(page.locator("#lp-panel-balance-sheet tbody tr").first()).toHaveText("Assets");
-    await expect(page.locator("#lp-panel-balance-sheet .lp-fin-note")).toContainText(/As of Nov 20, 2026 · USD · Unaudited/);
-    await expect(page.locator("#lp-panel-operations .lp-fin-note")).toContainText(/Period ended Nov 20, 2026 · USD · Unaudited/);
-    await expect(page.locator("#lp-panel-cash-flow .lp-fin-note")).toContainText(/Period ended Nov 20, 2026 · USD · Unaudited/);
+    await expect(page.locator("#lp-panel-balance-sheet .lp-fin-note")).toContainText(/As of Dec 2, 2026 · USD · Unaudited/);
+    await expect(page.locator("#lp-panel-operations .lp-fin-note")).toContainText(/Period ended Dec 2, 2026 · USD · Unaudited/);
+    await expect(page.locator("#lp-panel-cash-flow .lp-fin-note")).toContainText(/Period ended Dec 2, 2026 · USD · Unaudited/);
     await expect(page.locator(".lp-summary-grid")).toHaveCount(0);
     await page.waitForLoadState("networkidle");
     const sub = page.getByRole("tablist", { name: "Financial statements" });
@@ -910,8 +908,8 @@ test("financial statements tab balances and ties to the SOI", async ({ page }) =
       await page.locator(`#lp-panel-${panel} tr[data-label="${label}"] td`).getAttribute("data-cents"),
     );
     expect(await cents("balance-sheet", "Total assets")).toBe(await cents("balance-sheet", "Total liabilities and partners' capital"));
-    expect(await cents("balance-sheet", "Contributed capital")).toBe(95_000_000);
-    expect(await cents("balance-sheet", "Subscriptions receivable")).toBe(2_500_000);
+    expect(await cents("balance-sheet", "Contributed capital")).toBe(110_000_000);
+    await expect(page.locator("#lp-panel-balance-sheet")).not.toContainText("receivable");
     expect(await cents("balance-sheet", "Expense deposits")).toBe(414_500);
     expect(await cents("balance-sheet", "Investments at value")).toBe(102_677_754);
     expect(await cents("balance-sheet", "Gifted positions, at value")).toBe(4_524_664);
@@ -919,14 +917,16 @@ test("financial statements tab balances and ties to the SOI", async ({ page }) =
     expect(await cents("balance-sheet", "Contributed in kind (gifted positions)")).toBe(0);
     expect(await cents("balance-sheet", "Net unrealized appreciation")).toBe(14_467_344);
     await expect(page.locator("#lp-panel-balance-sheet .lp-fin-note")).toContainText("Gifted positions contributed at $0 cost; carried at fair value; excluded from AUM.");
-    expect(await cents("balance-sheet", "Due to manager (Joint Chancellery)")).toBe(2_350_703);
-    expect(await cents("balance-sheet", "Total liabilities")).toBe(2_765_203);
-    expect(await cents("balance-sheet", "Total partners' capital")).toBe(107_070_641);
-    expect(await cents("operations", "Management fee")).toBe(538_941);
+    expect(await cents("balance-sheet", "Due to manager (Joint Chancellery)")).toBe(2_406_951);
+    expect(await cents("balance-sheet", "Total liabilities")).toBe(2_821_451);
+    expect(await cents("balance-sheet", "Total partners' capital")).toBe(122_014_393);
+    expect(await cents("balance-sheet", "Cash")).toBe(17_633_426);
+    expect(await cents("operations", "Management fee")).toBe(595_189);
     expect(await cents("operations", "Fund expenses paid by manager (Joint Chancellery)")).toBe(1_811_762);
-    expect(await cents("operations", "Net investment loss")).toBe(-2_396_703);
-    expect(await cents("operations", "Net increase in partners' capital from operations")).toBe(12_070_641);
-    expect(await cents("cash-flow", "Increase in due to manager")).toBe(2_350_703);
+    expect(await cents("operations", "Net investment loss")).toBe(-2_452_951);
+    expect(await cents("operations", "Net increase in partners' capital from operations")).toBe(12_014_393);
+    expect(await cents("cash-flow", "Increase in due to manager")).toBe(2_406_951);
+    expect(await cents("cash-flow", "Capital contributions")).toBe(110_000_000);
     expect(await cents("cash-flow", "Net cash used in operating activities")).toBe(-92_781_074);
     await expect(page.locator("#lp-panel-balance-sheet")).not.toContainText("top-up");
     const balanceSheetCash = await cents("balance-sheet", "Cash");

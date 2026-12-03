@@ -83,37 +83,35 @@ export default async function LpPortfolioPage({ searchParams }: LpPortfolioPageP
       ? "performance"
       : "investments";
   // Gifted positions: $0 cost to the fund, carried at fair value, excluded
-  // from AUM. Their value lifts Projected and the Multiple; cost is fund cost.
+  // from AUM. Their value lifts Projected; cost is fund cost.
   const fundInvestments = investments.filter((item) => !item.gift);
   const giftedValue = investments.filter((item) => item.gift).reduce(
     (total, item) => total + item.projection.projectedValue,
     0,
   );
   const investedCost = fundInvestments.reduce((total, item) => total + item.investedCost, 0);
-  const pendingAllocation = fundInvestments.reduce(
-    (total, item) => total + (item.vehicleAllocation?.pendingAmount ?? 0),
-    0,
-  );
   const fundProjectedValue = fundInvestments.reduce(
     (total, item) => total + item.projection.projectedValue,
     0,
   );
-  const totalProjectedValue = fundProjectedValue + giftedValue;
-  // Multiple: what the capital we put to work is worth now. Fund-purchased value
-  // over fund cost; gifts ($0 cost) and undeployed capital sit outside it.
-  const currentValueMultiple = fundProjectedValue / investedCost;
   // AUM not yet in a position: recorded AUM less SOI fund cost.
   const undeployed = LP_AUM - investedCost;
   const committedUnfunded = fundInvestments
-    .filter((item) => item.fundingPending)
+    .filter((item) => item.unfunded)
     .reduce((total, item) => total + item.investedCost, 0);
   const fundedCost = investedCost - committedUnfunded;
+  // Projected = every position at its mark (gifts included) + undeployed capital
+  // at par = AUM + unrealized gain. Gross, before fees and expenses.
+  const projected = fundProjectedValue + giftedValue + undeployed;
+  const unrealizedGain = projected - LP_AUM;
+  // Single headline multiple: Projected ÷ AUM.
+  const multiple = projected / LP_AUM;
   const fundTiles: LpTile[] = [
     {
       key: "aum",
       tooltipId: "lp-aum-tooltip",
       label: "AUM",
-      description: `Capital contributed by LPs, including $175,000 dated November 30 and December 1, 2026 not yet posted to Chase ••2128. = funded ${currency(fundedCost)} + committed, unfunded ${currency(committedUnfunded)} + uncommitted ${currency(undeployed)}. Excludes the $4,145 expense deposits and gifts.`,
+      description: `Capital contributed by LPs, all received. = funded ${currency(fundedCost)} + committed, unfunded ${currency(committedUnfunded)} + uncommitted ${currency(undeployed)}. Excludes the $4,145 expense deposits and gifts.`,
       value: LP_AUM,
       format: "usd",
       primary: true,
@@ -122,25 +120,17 @@ export default async function LpPortfolioPage({ searchParams }: LpPortfolioPageP
       key: "projected",
       tooltipId: "lp-nav-tooltip",
       label: "Projected",
-      description: `Estimated gross value from latest comparable valuations: fund-purchased ${currency(fundProjectedValue)} + gifted ${currency(giftedValue)} ($0 cost). Positions without one at cost. Gross, not NAV.`,
-      value: totalProjectedValue,
+      description: `AUM ${currency(LP_AUM)} + unrealized gain ${currency(unrealizedGain)} (marks less cost, incl. ${currency(giftedValue)} of gifts). Gross, before fees and expenses.`,
+      value: projected,
       format: "usd",
       primary: true,
-    },
-    {
-      key: "pending",
-      tooltipId: "lp-pending-allocation-tooltip",
-      label: "Pending",
-      description: `${currency(pendingAllocation)} of H256 being finalized between Atoms and Applied Intuition. Held at cost in Projected until deployed. Counted in fund cost.`,
-      value: pendingAllocation,
-      format: "usd",
     },
     {
       key: "multiple",
       tooltipId: "lp-gross-value-multiple-tooltip",
       label: "Multiple",
-      description: `Fund-purchased value ${currency(fundProjectedValue)} ÷ fund cost ${currency(investedCost)}. Gross. Excludes gifts ($0 cost) and ${currency(undeployed)} undeployed.`,
-      value: currentValueMultiple,
+      description: `Projected ${currency(projected)} ÷ AUM ${currency(LP_AUM)}. Gross.`,
+      value: multiple,
       format: "x",
     },
   ];
@@ -151,7 +141,7 @@ export default async function LpPortfolioPage({ searchParams }: LpPortfolioPageP
       <LpPortalViews
         initial={view}
         fundTiles={fundTiles}
-        meTiles={position ? myPositionTiles(position, totalProjectedValue + undeployed, getLpSnapshot().projectionAsOf) : undefined}
+        meTiles={position ? myPositionTiles(position, projected, getLpSnapshot().projectionAsOf) : undefined}
         viewAs={viewer?.isAdmin && position ? { lps: viewer.lps, current: position.lpId } : undefined}
         fund={(
           <>

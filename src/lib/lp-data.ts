@@ -47,7 +47,7 @@ export type LpInvestmentDto = Omit<
   valuationWhenInvested: string;
   vehicleAllocation?: NonNullable<(typeof LP_INVESTMENTS)[number]["vehicleAllocation"]> & {
     deployedAmount: number;
-    pendingAmount: number;
+    balanceAmount: number;
   };
 };
 
@@ -213,7 +213,7 @@ function toDto(investment: (typeof LP_INVESTMENTS)[number]): LpInvestmentDto {
     ? {
         ...investment.vehicleAllocation,
         deployedAmount,
-        pendingAmount: investment.investedCost - deployedAmount,
+        balanceAmount: investment.investedCost - deployedAmount,
       }
     : undefined;
   void _privateDriveFolderId;

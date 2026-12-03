@@ -41,14 +41,14 @@ function buildCompanyAllocationRows(investments: LpInvestmentDto[], undeployed: 
         searchText: `${allocation.deployedCompany} H256 deployed`.toLocaleLowerCase(),
         positionCount: 1,
       });
-      rows.set(`${investment.id}-pending`, {
-        id: `${investment.id}-pending`,
-        label: "Finalizing allocation",
-        amount: allocation.pendingAmount,
+      rows.set(`${investment.id}-balance`, {
+        id: `${investment.id}-balance`,
+        label: "H256 balance",
+        amount: allocation.balanceAmount,
         detail: `H256 · ${formatWholePercent(allocation.awaitingShare)}`,
         title: `H256 · Atoms or Applied Intuition · ${formatWholePercent(allocation.awaitingShare)} of vehicle`,
         href: `/lp/investments/${investment.id}`,
-        searchText: "H256 finalizing allocation Atoms Applied Intuition",
+        searchText: "H256 H256 balance Atoms Applied Intuition",
         positionCount: 1,
       });
       continue;
@@ -131,7 +131,7 @@ export function LpPortfolioTable({
   // Bars scale to the largest position; Undeployed is not a position, so it never sets the scale.
   const allocationScale = Math.max(...companyAllocationRows.filter((row) => !row.gift && !row.undeployed).map((row) => row.amount), 1);
   const bannerUrls = [...new Set(companyAllocationRows
-    .map((row) => (row.label === "Finalizing allocation" ? undefined : lpCompanyBanner(row.label)))
+    .map((row) => (row.label === "H256 balance" ? undefined : lpCompanyBanner(row.label)))
     .filter((url): url is string => Boolean(url)))];
 
   return (

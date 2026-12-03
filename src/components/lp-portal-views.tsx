@@ -141,7 +141,7 @@ export function LpPortalViews({
         </div>
       ) : null}
 
-      <dl className="lp-summary-grid lp-summary-grid--four" aria-label={view === "me" ? "Your position" : "Portfolio summary"}>
+      <dl className={`lp-summary-grid ${tiles.length === 3 ? "lp-summary-grid--three" : "lp-summary-grid--four"}`} aria-label={view === "me" ? "Your position" : "Portfolio summary"}>
         {tiles.map((tile, index) => (
           <div key={index} className={tile.primary ? "lp-summary-metric--primary" : undefined}>
             <dt>
