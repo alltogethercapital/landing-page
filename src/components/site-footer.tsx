@@ -22,7 +22,7 @@ export function SiteFooter() {
       <div className="cog-footer-body">
         <div className="cog-footer-identity">
           <p className="cog-footer-copy">
-            Official website of Machine Spirit
+            The fund site of Machine Spirit
           </p>
           <div className="cog-footer-location">
             <Image
@@ -37,7 +37,7 @@ export function SiteFooter() {
         </div>
 
         <nav className="cog-footer-column" aria-label="Footer navigation">
-          <p className="cog-footer-meta">Site</p>
+          <p className="cog-footer-meta">Fund site</p>
           {NAV.map((item) => (
             <FooterLink key={item.label} href={item.href}>
               {item.label}

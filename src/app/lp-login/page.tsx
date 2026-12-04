@@ -7,7 +7,7 @@ import { pageTitle } from "@/lib/page-metadata";
 
 export const metadata: Metadata = {
   title: pageTitle("LP Login"),
-  description: "Secure limited partner access for Machine Spirit Capital.",
+  description: "Sign in to your fund site.",
   robots: { index: false, follow: false, nocache: true },
 };
 

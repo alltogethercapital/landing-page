@@ -99,7 +99,7 @@ test("protects, authenticates, shows the investment graph, and opens an investme
 
   await page.goto("/lp/updates");
   await expect(page).toHaveURL(/\/lp-login$/);
-  await expect(page.getByRole("heading", { name: "Investor portal." })).toHaveClass(/sr-only/);
+  await expect(page.getByRole("heading", { name: "Your fund site." })).toHaveClass(/sr-only/);
   await expect(page.getByLabel("Email")).toBeVisible();
   expect(await page.locator(".lp-login-mark").boundingBox()).not.toBeNull();
 
@@ -645,7 +645,7 @@ test("renders the login, portfolio, and detail views at every supported layout",
     const page = await context.newPage();
 
     await page.goto("/lp-login");
-    await expect(page.getByRole("heading", { name: "Investor portal." })).toHaveClass(/sr-only/);
+    await expect(page.getByRole("heading", { name: "Your fund site." })).toHaveClass(/sr-only/);
     await expect(page.getByLabel("Email")).toBeVisible();
     const loginInput = page.locator("#lp-email");
     await expect(loginInput).toHaveAttribute("type", "email");
@@ -884,10 +884,10 @@ test("financial statements tab balances and ties to the SOI", async ({ page }) =
     await expect(page).toHaveURL(/\/lp$/);
     await page.waitForLoadState("networkidle");
     await expect(page.getByRole("tab", { name: "Financials" })).toHaveCount(0);
-    await page.getByRole("navigation", { name: "Investor portal" }).getByRole("link", { name: "Financials" }).click();
+    await page.getByRole("navigation", { name: "Your fund site" }).getByRole("link", { name: "Financials" }).click();
     await expect(page).toHaveURL(/\/lp\/financials$/);
     await expect(page.getByRole("link", { name: "Financials" })).toHaveAttribute("aria-current", "page");
-    await expect(page.getByRole("navigation", { name: "Investor portal" }).getByRole("link"))
+    await expect(page.getByRole("navigation", { name: "Your fund site" }).getByRole("link"))
       .toHaveText([/^Portfolio$/, /^Financials$/, /^Investor Updates/]);
     await expect(page.locator(".lp-fin-header")).toHaveCount(0);
     await expect(page.locator(".lp-portal-home")).toHaveCount(0);

@@ -27,7 +27,7 @@ export function LpPortalNav() {
   });
 
   return (
-    <aside className="lp-portal-nav" aria-label="Investor portal navigation">
+    <aside className="lp-portal-nav" aria-label="Your fund site navigation">
       <Link
         href="/"
         aria-label="Machine Spirit Capital home"
@@ -35,7 +35,7 @@ export function LpPortalNav() {
       >
         <LogoMark />
       </Link>
-      <nav aria-label="Investor portal">
+      <nav aria-label="Your fund site">
         <Link href="/lp" {...link("portfolio")}>Portfolio</Link>
         <Link href="/lp/financials" {...link("financials")}>Financials</Link>
         <Link href="/lp/updates" aria-label="Investor Updates" {...link("updates")}>
