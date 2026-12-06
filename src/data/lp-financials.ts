@@ -109,8 +109,9 @@ const sum = (values: number[]) => values.reduce((total, value) => total + value,
 
 const fundPositions = LP_INVESTMENTS.filter((investment) => !investment.gift);
 // Gifted positions: contributed in kind by the principals at $0 cost to the
-// fund, carried at fair value on the same marks; excluded from AUM, LP
-// contributions and fund cost. Their whole value is unrealized appreciation.
+// fund. Fair value is disclosed on its own line and on the gift rows, and is
+// excluded from AUM, LP contributions, fund cost, Projected, unrealized
+// appreciation and every other fund total.
 const giftPositions = LP_INVESTMENTS.filter((investment) => investment.gift);
 const giftValues = giftPositions.map((investment) => ({
   investment,
@@ -162,7 +163,7 @@ const feeDetail = feeQuarters
 const investmentsCost = sum(investmentsByRoute.map((item) => item.cost)) + GIFT_COST;
 const fundFairValue = sum(investmentsByRoute.map((item) => item.fairValue));
 const giftFairValue = sum(giftValues.map((item) => item.value));
-const investmentsFairValue = fundFairValue + giftFairValue;
+const investmentsFairValue = fundFairValue; // gifts disclosed separately, not in fund totals
 const giftDetail = giftValues.map(({ investment, value }) => `${investment.company} ${investment.round} ${exact(value)}`).join(" · ");
 const routedCount = sum(investmentsByRoute.map((item) => item.count));
 const countedNotBanked = LP_CAPITAL_CONTRIBUTED - BANKED_CAPITAL;
@@ -233,8 +234,7 @@ const balanceSheet: LpStatement = {
       title: `${item.count} position${item.count === 1 ? "" : "s"} · cost ${exact(item.cost)} · value ${exact(item.fairValue)}`,
     })),
     { label: "Investments at value", amount: fundFairValue, kind: "subtotal", indent: 1, title: `Fund-purchased: cost ${exact(investmentsCost)} · value ${exact(fundFairValue)}` },
-    { shortLabel: "Gifted positions", label: "Gifted positions, at value", amount: giftFairValue, indent: 1, title: `Contributed in kind at $0 cost; fair value on latest documented rounds; excluded from AUM: ${giftDetail}` },
-    { shortLabel: "Total investments", label: "Total investments, at value", amount: investmentsFairValue, kind: "subtotal", indent: 1, title: `Fund-purchased ${exact(fundFairValue)} + gifted ${exact(giftFairValue)} = ${exact(investmentsFairValue)}` },
+    { shortLabel: "Gifted positions", label: "Gifted positions, at value", amount: giftFairValue, indent: 1, title: `Contributed in kind at $0 cost; fair value on latest documented rounds; excluded from AUM, Projected, unrealized gain and fund totals: ${giftDetail}` },
     { label: "Cash", amount: cashTotal, indent: 1, title: cashDetail },
     { label: "Total assets", amount: totalAssets, kind: "total", title: exact(totalAssets) },
     { label: "Liabilities", kind: "heading" },
@@ -253,9 +253,9 @@ const balanceSheet: LpStatement = {
     { label: "Total liabilities", amount: totalLiabilities, kind: "subtotal", title: exact(totalLiabilities) },
     { label: "Partners' capital", kind: "heading" },
     { label: "Contributed capital", amount: contributions, indent: 1, title: "LP capital (AUM) $1,100,000, all received." },
-    { shortLabel: "Contributed in kind", label: "Contributed in kind (gifted positions)", amount: GIFT_COST, indent: 1, title: `${giftPositions.length} gifted positions recorded at $0 contributed value; their fair value ${exact(giftFairValue)} is in unrealized appreciation. Not LP capital; excluded from AUM.` },
+    { shortLabel: "Contributed in kind", label: "Contributed in kind (gifted positions)", amount: GIFT_COST, indent: 1, title: `${giftPositions.length} gifted positions recorded at $0 contributed value; their fair value ${exact(giftFairValue)} is disclosed separately and is not in unrealized appreciation or fund totals. Not LP capital; excluded from AUM.` },
     { shortLabel: "Net investment loss", label: "Accumulated net investment loss", amount: netInvestmentLoss, indent: 1, title: exact(netInvestmentLoss) },
-    { shortLabel: "Unrealized appreciation", label: "Net unrealized appreciation", amount: unrealized, indent: 1, title: `Fund-purchased ${exact(fundFairValue - investmentsCost)} + gifted ${exact(giftFairValue)} = ${exact(unrealized)}` },
+    { shortLabel: "Unrealized appreciation", label: "Net unrealized appreciation", amount: unrealized, indent: 1, title: `Fund-purchased investments at value ${exact(fundFairValue)} less cost ${exact(investmentsCost)}. Gift fair value ${exact(giftFairValue)} is disclosed separately and is not included.` },
     { label: "Total partners' capital", amount: netAssets, kind: "subtotal", title: exact(netAssets) },
     { shortLabel: "Total liabilities & capital", label: "Total liabilities and partners' capital", amount: totalLiabilities + netAssets, kind: "total", title: exact(totalLiabilities + netAssets) },
   ],
@@ -294,7 +294,7 @@ const operations: LpStatement = {
       shortLabel: "Unrealized appreciation", label: "Net change in unrealized appreciation",
       amount: unrealized,
       indent: 1,
-      title: `Value ${exact(investmentsFairValue)} (fund-purchased ${exact(fundFairValue)} + gifted ${exact(giftFairValue)} at $0 cost) less cost ${exact(investmentsCost)}. No realizations to date.`,
+      title: `Fund-purchased investments at value ${exact(fundFairValue)} less cost ${exact(investmentsCost)}. Gift fair value ${exact(giftFairValue)} is disclosed separately and is not included. No realizations to date.`,
     },
     { shortLabel: "Net gain on investments", label: "Net realized and unrealized gain", amount: unrealized, kind: "subtotal", title: exact(unrealized) },
     { shortLabel: "Net increase from operations", label: "Net increase in partners' capital from operations", amount: netIncrease, kind: "total", title: exact(netIncrease) },
@@ -333,7 +333,7 @@ const cashFlow: LpStatement = {
     { label: "Cash, beginning of period", amount: 0, indent: 1, title: "Fund opened April 2026" },
     { label: "Cash, end of period", amount: netChangeInCash, kind: "total", title: cashDetail },
     { shortLabel: "Non-cash disclosure", label: "Supplemental non-cash disclosure", kind: "heading" },
-    { shortLabel: "Contributed in kind (gifts)", label: "Investments contributed in kind (gifted at $0 cost)", amount: GIFT_COST, indent: 1, title: `${giftPositions.length} gifted positions, $0 contributed value; current fair value ${exact(giftFairValue)}: ${giftDetail}` },
+    { shortLabel: "Contributed in kind (gifts)", label: "Investments contributed in kind (gifted at $0 cost)", amount: GIFT_COST, indent: 1, title: `${giftPositions.length} gifted positions, $0 contributed value; current fair value ${exact(giftFairValue)} is disclosed separately and is not in fund totals: ${giftDetail}` },
   ],
 };
 
@@ -347,17 +347,16 @@ const TIPS: Record<LpStatement["key"], Record<string, string>> = {
     [`Fund-purchased investments (cost ${whole(investmentsCost)})`]: `Cost incl. deal & platform fees: ${w(BANKED_CAPITAL)} of LP capital + ${w(residualDeposits)} of the ${w(expenseDeposits)} expense deposits (not LP capital). Cash ${w(cashTotal)} holds the rest, incl. the ${w(unfundedCost)} committed to T3 Code and Abstract.`,
     ...Object.fromEntries(investmentsByRoute.map((item) => [item.route, `${item.count} position${item.count === 1 ? "" : "s"} · cost ${exact(item.cost)} · value ${exact(item.fairValue)}`])),
     "Investments at value": `Each position: cost × latest post-money ÷ entry post-money (ASC 820); no newer round = cost.`,
-    "Gifted positions, at value": `${giftDetail}. $0 cost, at fair value, excluded from AUM.`,
-    "Total investments, at value": `Fund-purchased ${w(fundFairValue)} + gifted ${w(giftFairValue)}.`,
+    "Gifted positions, at value": `${giftDetail}. $0 cost, at fair value; excluded from AUM, Projected, unrealized gain and fund totals.`,
     "Cash": `Banks ${exact(CASH.chase + CASH.angellist + CASH.fidelity)} + ${w(countedNotBanked)} contributed 2026-11-30 and 2026-12-01, counted as received. Includes ${w(unfundedCost)} committed to T3 Code and Abstract.`,
-    "Total assets": `Investments ${w(investmentsFairValue)} + cash ${w(cashTotal)}.`,
+    "Total assets": `Fund investments ${w(investmentsFairValue)} + cash ${w(cashTotal)}. Gifts not included.`,
     "Expense deposits": `For accounting & expenses; not LP capital, not AUM: ${EXPENSE_DEPOSITS.map((item) => `${item.source} ${exact(item.amount)}`).join(" · ")}.`,
     "Due to manager (Joint Chancellery)": `Fee ${exact(managementFee)} (§4.6) + JC fund expenses ${exact(managerPaidExpenses)} (§3.8); unpaid.`,
     "Total liabilities": `Expense deposits ${w(expenseDeposits)} + due to manager ${w(dueToManager)}.`,
     "Contributed capital": `AUM ${w(contributions)}, all received.`,
-    "Contributed in kind (gifted positions)": `${giftPositions.length} gifts at $0 contributed value; their ${w(giftFairValue)} fair value is in unrealized. Not AUM.`,
+    "Contributed in kind (gifted positions)": `${giftPositions.length} gifts at $0 contributed value; fair value ${w(giftFairValue)} is disclosed separately, not in fund totals. Not AUM.`,
     "Accumulated net investment loss": `Expenses to date: bank fees ${w(bankFees)} + fee ${w(managementFee)} + JC expenses ${w(managerPaidExpenses)}.`,
-    "Net unrealized appreciation": `Value ${w(investmentsFairValue)} − cost ${w(investmentsCost)}: fund-purchased ${w(fundFairValue - investmentsCost)} + gifted ${w(giftFairValue)}.`,
+    "Net unrealized appreciation": `Fund-purchased value ${w(fundFairValue)} − cost ${w(investmentsCost)}. Gift fair value ${w(giftFairValue)} is excluded.`,
     "Total partners' capital": `LP capital ${w(contributions)} − net investment loss ${w(-netInvestmentLoss)} + unrealized ${w(unrealized)}.`,
     "Total liabilities and partners' capital": `Liabilities ${w(totalLiabilities)} + partners' capital ${w(netAssets)} = total assets.`,
   },
@@ -367,7 +366,7 @@ const TIPS: Record<LpStatement["key"], Record<string, string>> = {
     "Fund expenses paid by manager (Joint Chancellery)": `§3.8, reimbursable: legal ${exact(16_956.68)} · CSC formation ${exact(1_111.94)} · registered agent ${exact(49)}.`,
     "Total expenses": `Bank fees ${w(bankFees)} + fee ${w(managementFee)} + JC expenses ${w(managerPaidExpenses)}.`,
     "Net investment loss": `No investment income, so −total expenses.`,
-    "Net change in unrealized appreciation": `Value ${w(investmentsFairValue)} − cost ${w(investmentsCost)}; gifts at $0 cost.`,
+    "Net change in unrealized appreciation": `Fund-purchased value ${w(fundFairValue)} − cost ${w(investmentsCost)}. Gifts excluded.`,
     "Net realized and unrealized gain": `No realizations yet; equals unrealized.`,
     "Net increase in partners' capital from operations": `Net investment loss (${w(-netInvestmentLoss)}) + unrealized ${w(unrealized)}.`,
   },
@@ -383,7 +382,7 @@ const TIPS: Record<LpStatement["key"], Record<string, string>> = {
     "Net increase in cash": `Financing ${w(financing)} − operating ${w(-operatingCash)}.`,
     "Cash, beginning of period": `Fund opened April 2026.`,
     "Cash, end of period": `${cashDetail}; ties to the balance sheet.`,
-    "Investments contributed in kind (gifted at $0 cost)": `Non-cash: ${giftPositions.length} gifts at $0 cost; fair value ${w(giftFairValue)}.`,
+    "Investments contributed in kind (gifted at $0 cost)": `Non-cash: ${giftPositions.length} gifts at $0 cost; fair value ${w(giftFairValue)} disclosed separately, not in fund totals.`,
   },
 };
 for (const statement of [balanceSheet, operations, cashFlow]) {
@@ -411,8 +410,11 @@ function assertFinancials() {
   if (cents(investmentsCost) !== cents(927_350.74)) {
     throw new Error(`Financials: fund cost ${investmentsCost} ≠ $927,350.74 (gifts add $0)`);
   }
-  if (cents(unrealized) !== cents(fundFairValue - investmentsCost + giftFairValue)) {
-    throw new Error("Financials: unrealized appreciation does not include the gifts at $0 cost");
+  if (cents(unrealized) !== cents(fundFairValue - investmentsCost)) {
+    throw new Error("Financials: unrealized appreciation must be fund-purchased only (gifts excluded from fund totals)");
+  }
+  if (cents(investmentsFairValue) !== cents(fundFairValue) || cents(totalAssets) !== cents(fundFairValue + cashTotal)) {
+    throw new Error("Financials: gift fair value must not sit inside investments, assets or other fund totals");
   }
   if (cents(investmentsCost + unfundedCost) !== cents(LP_SNAPSHOT.fundCostTotal)) {
     throw new Error(`Financials: investments cost ${investmentsCost} + unfunded ${unfundedCost} ≠ SOI ${LP_SNAPSHOT.fundCostTotal}`);

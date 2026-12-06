@@ -20,7 +20,7 @@ function date(value: string) {
 
 /**
  * My position tiles (Contributed, Value, Ownership, Multiple), the Fund tiles scaled to one LP.
- * `grossValue` is Projected: every position at its mark plus undeployed capital at par.
+ * `grossValue` is Projected: fund-purchased marks plus undeployed capital at par (gifts excluded).
  */
 export function myPositionTiles(position: InvestorPosition, grossValue: number, marksAsOf: string): LpTile[] {
   const value = grossValue * position.ownership;

@@ -217,11 +217,11 @@ export const LP_PROJECTED_VALUATION_MARKS: Record<string, ProjectedValuationMark
   },
   "63-anthropic": {
     entryValuationAmount: 111.5,
-    latestValuationAmount: 91.88,
-    latestValuation: "$91.88/share (Nasdaq: ANT close)",
+    latestValuationAmount: 126.00,
+    latestValuation: "$126.00/share (Nasdaq: ANT close)",
     entryValuation: "$111.50/share cost",
-    asOf: "2026-11-27",
-    source: "Nasdaq closing price, November 27, 2026; cost $111.50/share",
+    asOf: "2026-12-04",
+    source: "Nasdaq closing price, December 4, 2026; cost $111.50/share",
     sourceUrl: "https://finance.yahoo.com/quote/ANT/history/",
     scope: "public market price per share, not a company valuation; 896.86 shares",
   },
@@ -286,18 +286,18 @@ export const LP_CAPITAL_RECEIVED = LP_CAPITAL_CONTRIBUTED;
 // closing (Corgi 2026-06-16, Sourcerer 2026-07-24, Allia Health 2026-09-24).
 export const LP_REFUNDED_CHRONOLOGIES: readonly number[] = [21, 36, 57];
 
-export const LP_PROJECTION_AS_OF = "2026-11-27";
+export const LP_PROJECTION_AS_OF = "2026-12-04";
 
 export const LP_SNAPSHOT = {
   source: "Machine Spirit Drive · Schedule of Investments",
   sourceId: "18GiV-rADZRhI7nJpCiUv5_RUCC3iiYFfpxaE6pLJ8yo",
   sourceRange: "Sheet1!A2:L67",
-  sourceModifiedAt: "2026-12-02",
+  sourceModifiedAt: "2026-12-06",
   publishedAt: "2026-11-20",
   recordCount: 63,
   investedCostTotal: 1009538.74,
   giftedCostTotal: 37188,
   fundCostTotal: 972350.74,
   capitalContributed: 1100000,
-  status: "Reconciled November 20, 2026 to Chase ••2128 (95 transactions, $626.32 balance) and the AngelList, Sydecar, YC, Capital Company and Fidelity records: funded cost $927,350.74 against $925,000 of LP capital plus $4,145 of funds deposited for accounting & expenses (not LP capital); Corgi, Sourcerer and Allia Health were refunded and are excluded; Commons Clinic added; valuation evidence refreshed November 20 (OpenAI $1.25T, Supabase $10.65B, Anthropic $88.91 Nasdaq close). Updated November 27, 2026: T3 Code $25,000 uncapped MFN SAFE committed (unfunded). SOI fund cost $952,350.74 includes that unfunded commitment; financial statements and deployed-cash ties stay at the funded $927,350.74. Valuation refresh November 29, 2026: Anthropic re-marked to the $91.88 Nasdaq close of November 27 (was $88.91); no other verifiable valuation events. Updated November 30, 2026: recorded AUM $950,000 including Hisham's additional $25,000 contribution (LPs Tracking; bank ledger row 98), T3 Code remains committed and unfunded. Updated December 1, 2026: Abstract $20,000 Seed SAFE ($60M post-money cap, 0% discount) committed through the Mispriced syndicate; funding is not settled. SOI fund cost $972,350.74 includes this unfunded commitment and the unfunded T3 Code $25,000; financial statements and deployed-cash ties stay at the funded $927,350.74. Updated December 1, 2026: two new LPs committed $150,000 ($50,000 + $100,000, bank ledger rows 100 and 101), bringing recorded AUM to $1,100,000 across six LPs. Updated December 2, 2026: the $175,000 (Hisham $25,000, Siddhant Kasat $50,000, Bogdan Andriychenko $100,000) is counted as received at owner direction, so received capital equals AUM; bank reconciliation to follow. Statements, cash and fee accrual are as of December 2, 2026.",
+  status: "Reconciled November 20, 2026 to Chase ••2128 (95 transactions, $626.32 balance) and the AngelList, Sydecar, YC, Capital Company and Fidelity records: funded cost $927,350.74 against $925,000 of LP capital plus $4,145 of funds deposited for accounting & expenses (not LP capital); Corgi, Sourcerer and Allia Health were refunded and are excluded; Commons Clinic added; valuation evidence refreshed November 20 (OpenAI $1.25T, Supabase $10.65B, Anthropic $88.91 Nasdaq close). Updated November 27, 2026: T3 Code $25,000 uncapped MFN SAFE committed (unfunded). SOI fund cost $952,350.74 includes that unfunded commitment; financial statements and deployed-cash ties stay at the funded $927,350.74. Valuation refresh November 29, 2026: Anthropic re-marked to the $91.88 Nasdaq close of November 27 (was $88.91); no other verifiable valuation events. Updated November 30, 2026: recorded AUM $950,000 including Hisham's additional $25,000 contribution (LPs Tracking; bank ledger row 98), T3 Code remains committed and unfunded. Updated December 1, 2026: Abstract $20,000 Seed SAFE ($60M post-money cap, 0% discount) committed through the Mispriced syndicate; funding is not settled. SOI fund cost $972,350.74 includes this unfunded commitment and the unfunded T3 Code $25,000; financial statements and deployed-cash ties stay at the funded $927,350.74. Updated December 1, 2026: two new LPs committed $150,000 ($50,000 + $100,000, bank ledger rows 100 and 101), bringing recorded AUM to $1,100,000 across six LPs. Updated December 2, 2026: the $175,000 (Hisham $25,000, Siddhant Kasat $50,000, Bogdan Andriychenko $100,000) is counted as received at owner direction, so received capital equals AUM; bank reconciliation to follow. Statements, cash and fee accrual are as of December 2, 2026. Valuation refresh December 6, 2026: Anthropic re-marked to the $126.00 Nasdaq close of December 4 (was $91.88); no other verifiable valuation events. Gift fair values remain disclosed separately and are excluded from fund totals.",
 } as const;

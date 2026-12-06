@@ -437,8 +437,8 @@ export function LpPerformanceTable({
   // Undeployed capital (AUM less fund cost) closes the table to AUM: cost and value at par.
   const undeployed = (LP_CAPITAL_CONTRIBUTED - LETTER_INVESTED_TOTAL) * scale;
   const fundCost = positionCost + undeployed;
-  const totalValue = Math.round((fundValue + giftValue + undeployed) * 100) / 100;
-  // Total multiple = Projected ÷ AUM: every position at its mark, gifts and undeployed capital included.
+  const totalValue = Math.round((fundValue + undeployed) * 100) / 100;
+  // Total multiple = Projected ÷ AUM: fund-purchased marks + undeployed. Gifts are excluded from the total.
   const totalMultiple = totalValue / fundCost;
   const tone = (multiple: number) => multiple > 1.00005 ? " is-gain" : multiple < 0.99995 ? " is-loss" : " is-flat";
 
@@ -554,8 +554,8 @@ export function LpPerformanceTable({
                   up
                   label="Total multiple"
                   text={investor
-                    ? "Projected ÷ capital contributed, gross. Includes gifts and undeployed capital."
-                    : `Projected ${formatWholeUsd(totalValue)} ÷ AUM ${formatWholeUsd(fundCost)} = ${totalMultiple.toFixed(2)}×. Includes gifts (${formatWholeUsd(giftValue)}, $0 cost) and ${formatWholeUsd(undeployed)} undeployed.`}
+                    ? "Projected ÷ capital contributed, gross. Excludes gifts; includes undeployed capital."
+                    : `Projected ${formatWholeUsd(totalValue)} ÷ AUM ${formatWholeUsd(fundCost)} = ${totalMultiple.toFixed(2)}×. Excludes gifts (${formatWholeUsd(giftValue)} at mark, $0 cost); includes ${formatWholeUsd(undeployed)} undeployed.`}
                 >
                   {totalMultiple.toFixed(2)}×
                 </LpTip>
