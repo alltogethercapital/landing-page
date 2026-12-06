@@ -82,13 +82,9 @@ export default async function LpPortfolioPage({ searchParams }: LpPortfolioPageP
     : value("section") === "performance"
       ? "performance"
       : "investments";
-  // Gifted positions: $0 cost to the fund, carried at fair value, excluded
-  // from AUM. Their value lifts Projected; cost is fund cost.
+  // Gifted positions: $0 cost to the fund. Fair value is shown on the gift
+  // rows and is excluded from AUM, Projected, unrealized gain and Multiple.
   const fundInvestments = investments.filter((item) => !item.gift);
-  const giftedValue = investments.filter((item) => item.gift).reduce(
-    (total, item) => total + item.projection.projectedValue,
-    0,
-  );
   const investedCost = fundInvestments.reduce((total, item) => total + item.investedCost, 0);
   const fundProjectedValue = fundInvestments.reduce(
     (total, item) => total + item.projection.projectedValue,
@@ -100,9 +96,9 @@ export default async function LpPortfolioPage({ searchParams }: LpPortfolioPageP
     .filter((item) => item.unfunded)
     .reduce((total, item) => total + item.investedCost, 0);
   const fundedCost = investedCost - committedUnfunded;
-  // Projected = every position at its mark (gifts included) + undeployed capital
-  // at par = AUM + unrealized gain. Gross, before fees and expenses.
-  const projected = fundProjectedValue + giftedValue + undeployed;
+  // Projected = fund-purchased positions at mark + undeployed capital at par
+  // = AUM + unrealized gain. Gifts are excluded. Gross, before fees and expenses.
+  const projected = fundProjectedValue + undeployed;
   const unrealizedGain = projected - LP_AUM;
   // Single headline multiple: Projected ÷ AUM.
   const multiple = projected / LP_AUM;
@@ -120,7 +116,7 @@ export default async function LpPortfolioPage({ searchParams }: LpPortfolioPageP
       key: "projected",
       tooltipId: "lp-nav-tooltip",
       label: "Projected",
-      description: `AUM ${currency(LP_AUM)} + unrealized gain ${currency(unrealizedGain)} (marks less cost, incl. ${currency(giftedValue)} of gifts). Gross, before fees and expenses.`,
+      description: `AUM ${currency(LP_AUM)} + unrealized gain ${currency(unrealizedGain)} (fund marks less cost; gifts excluded). Gross, before fees and expenses.`,
       value: projected,
       format: "usd",
       primary: true,

@@ -44,19 +44,20 @@ export type LpCompanyHistory = {
   news: LpCompanyNews[];
 };
 
-export const LP_COMPANY_HISTORY_REVIEWED = "2026-11-29";
+export const LP_COMPANY_HISTORY_REVIEWED = "2026-12-06";
 
 const K = 1_000;
 const M = 1_000_000;
 const B = 1_000_000_000;
-const R = LP_COMPANY_HISTORY_REVIEWED;
+// Last full-file pass. Companies reviewed on 2026-12-06 set lastReviewed explicitly.
+const R = "2026-11-29";
 
 // Keyed by the company name used in LP_INVESTMENTS. H256 LLC Series 3 looks
 // through to Anduril (its deployed allocation).
 export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
   Anthropic: {
     sector: "AI",
-    lastReviewed: R,
+    lastReviewed: "2026-12-06",
     rounds: [
       { date: "2021-05", round: "Series A", raised: 124 * M, lead: "Jaan Tallinn", sourceUrl: "https://www.useluminix.com/reports/company-overviews/anthropic-valuation-history" },
       { date: "2022-04", round: "Series B", raised: 580 * M, lead: "FTX", sourceUrl: "https://www.useluminix.com/reports/company-overviews/anthropic-valuation-history" },
@@ -68,6 +69,7 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-11-18", round: "IPO at $83/sh", lead: "Nasdaq: ANT", sourceUrl: "https://www.anthropic.com/news/anthropic-prices-initial-public-offering" },
     ],
     news: [
+      { date: "2026-12-04", title: "Closes at $126.00, up from $91.88", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
       { date: "2026-11-27", title: "Closes at $91.88, above $83 IPO price", source: "Bloomberg", url: "https://www.bloomberg.com/news/articles/2026-11-27/anthropic-shares-jump-after-volatile-first-week-since-record-ipo" },
       { date: "2026-11-20", title: "ANT closes at $88.91 in AI sell-off", source: "CNBC", url: "https://www.cnbc.com/2026/11/20/anthropic-stock-ai-amd-nvidia.html" },
       { date: "2026-11-18", title: "IPO priced at $83; lists on Nasdaq as ANT", source: "Anthropic", url: "https://www.anthropic.com/news/anthropic-prices-initial-public-offering" },
@@ -219,7 +221,7 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
   },
   OpenAI: {
     sector: "AI",
-    lastReviewed: R,
+    lastReviewed: "2026-12-06",
     rounds: [
       { date: "2024-10-02", round: "Primary", raised: 6.6 * B, postMoney: 157 * B, lead: "Thrive", sourceUrl: "https://openai.com/index/scale-the-benefits-of-ai/" },
       { date: "2025-03-31", round: "Primary", raised: 40 * B, postMoney: 300 * B, lead: "SoftBank", sourceUrl: "https://openai.com/index/march-funding-updates/" },
@@ -228,11 +230,11 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-11-06", round: "Primary (1st close)", raised: 11 * B, postMoney: 1.25e12, sourceUrl: "https://www.bloomberg.com/news/articles/2026-11-06/openai-completes-11-billion-portion-of-funding-at-1-25-trillion-value" },
     ],
     news: [
+      { date: "2026-12-01", title: "Still closing $20B; IPO slips to 2027", source: "Financial Times", url: "https://www.ft.com/content/8426bab7-6a3a-474b-a900-e9cfc3a79b26" },
       { date: "2026-11-25", title: "Merges ChatGPT Chat and Work limits", source: "TechCrunch", url: "https://techcrunch.com/2026/11/25/openai-says-heavy-chatgpt-users-may-hit-limits-sooner-as-it-merges-chat-and-work/" },
       { date: "2026-11", title: "Launches GPT-6.2 Astra and Sol", source: "OpenAI", url: "https://openai.com/index/introducing-gpt-6-2-astra-sol/" },
       { date: "2026-11", title: "Introduces ChatGPT Wallet", source: "OpenAI", url: "https://openai.com/index/introducing-chatgpt-wallet/" },
       { date: "2026-11", title: "To acquire Pierre Computer Company", source: "OpenAI", url: "https://openai.com/index/openai-to-acquire-pierre/" },
-      { date: "2026-11-06", title: "$11B first close at $1.25T", source: "Bloomberg", url: "https://www.bloomberg.com/news/articles/2026-11-06/openai-completes-11-billion-portion-of-funding-at-1-25-trillion-value" },
     ],
   },
   Apptronik: {
