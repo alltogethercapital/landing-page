@@ -56,9 +56,12 @@ function buildCompanyAllocationRows(investments: LpInvestmentDto[], undeployed: 
     }
 
     const key = `${investment.gift ? "gift:" : ""}${investment.company.toLocaleLowerCase()}`;
+    // Gifts show fair value at mark, not fund cost ($0) or personal cost.
+    // They stay out of AUM, undeployed, percentages, and bar scale.
+    const amount = investment.gift ? investment.projection.projectedValue : investment.investedCost;
     const existing = rows.get(key);
     if (existing) {
-      existing.amount += investment.investedCost;
+      existing.amount += amount;
       existing.positionCount += 1;
       existing.detail = `${existing.positionCount} positions`;
       existing.href = lpCompanyHref(investment.company);
@@ -69,11 +72,12 @@ function buildCompanyAllocationRows(investments: LpInvestmentDto[], undeployed: 
     rows.set(key, {
       id: investment.id,
       label: investment.company,
-      amount: investment.investedCost,
+      amount,
       href: lpCompanyHref(investment.company),
       searchText: `${investment.company} ${investment.round} ${investment.investmentDate}${investment.gift ? " gift" : ""}`.toLocaleLowerCase(),
       positionCount: 1,
       gift: investment.gift,
+      title: investment.gift ? "Fair value at mark, excluded from AUM" : undefined,
     });
   }
 
@@ -155,14 +159,14 @@ export function LpPortfolioTable({
                 key={row.id}
                 className="lp-figure-bar-row lp-figure-bar-row--gift"
                 role="listitem"
-                aria-label={`${row.label}: gift, excluded from cost basis`}
+                aria-label={`${row.label}: gift ${formatWholeUsd(row.amount)} at mark, excluded from AUM`}
               >
-                <span className="lp-figure-bar-label" title={`${row.label} · Gift`}>
+                <span className="lp-figure-bar-label" title={`${row.label} · Gift · ${row.title}`}>
                   <Link href={row.href} scroll={false} prefetch={false}>{row.label}</Link>
                   <small className="lp-gift-label">Gift</small>
                 </span>
                 <span className="lp-figure-bar-track" aria-hidden="true">
-                  <span className="lp-figure-bar-amount">—</span>
+                  <span className="lp-figure-bar-amount" title={`${formatWholeUsd(row.amount)} at mark, excluded from AUM`}>{formatCompactUsd(row.amount)}</span>
                 </span>
                 <span className="lp-figure-bar-value">—</span>
               </div>

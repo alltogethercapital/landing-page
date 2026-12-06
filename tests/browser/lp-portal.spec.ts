@@ -192,11 +192,13 @@ test("protects, authenticates, shows the investment graph, and opens an investme
   await expect(companyAllocationRows.nth(2)).toContainText("8.0%");
   const oneXAllocationRow = companyAllocationRows.filter({ hasText: "1X" });
   await expect(oneXAllocationRow).toContainText("Gift");
+  await expect(oneXAllocationRow).toContainText("$28.3K");
   await expect(oneXAllocationRow).toContainText("—");
   await expect(oneXAllocationRow).not.toContainText("$24,120");
   await expect(oneXAllocationRow).not.toContainText("$24.1K");
   const figureGiftRow = companyAllocationRows.filter({ hasText: "Figure AI" });
   await expect(figureGiftRow).toContainText("Gift");
+  await expect(figureGiftRow).toContainText("$17K");
   await expect(figureGiftRow).toContainText("—");
   await expect(page.locator(".lp-company-allocation-view")).not.toContainText("H256 LLC Series 3");
   await expect(page.getByText(/This view combines multiple investments/i)).toHaveCount(0);

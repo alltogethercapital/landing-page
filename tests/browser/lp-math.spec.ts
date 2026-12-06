@@ -46,6 +46,20 @@ test("Fund tab: tiles, allocation and tables all tie to AUM and the SOI", async 
   await expect(undeployedRow.locator(".lp-figure-bar-value")).toHaveText("11.6%");
   await expect(undeployedRow.getByRole("link")).toHaveCount(0);
 
+  // Gifts show fair value at mark, with no AUM share and no bar. Not in the AUM total above.
+  const giftRows = page.locator(".lp-company-allocation-view .lp-figure-bar-row--gift");
+  await expect(giftRows).toHaveCount(2);
+  const gift1x = giftRows.filter({ hasText: "1X" });
+  const giftFigure = giftRows.filter({ hasText: "Figure AI" });
+  await expect(gift1x.locator(".lp-gift-label")).toHaveText("Gift");
+  await expect(giftFigure.locator(".lp-gift-label")).toHaveText("Gift");
+  await expect(gift1x.locator(".lp-figure-bar-amount")).toHaveText("$28.3K");
+  await expect(giftFigure.locator(".lp-figure-bar-amount")).toHaveText("$17K");
+  expect(dollars(await gift1x.locator(".lp-figure-bar-amount").getAttribute("title"))).toBe(28_258);
+  expect(dollars(await giftFigure.locator(".lp-figure-bar-amount").getAttribute("title"))).toBe(16_988);
+  await expect(giftRows.locator(".lp-figure-bar-value")).toHaveText(["—", "—"]);
+  await expect(giftRows.locator(".lp-figure-bar-fill")).toHaveCount(0);
+
   // Donut: both views close to AUM and never render a blank label.
   const legend = page.locator(".lp-allocation-legend li");
   for (const view of ["By company", "By sector"]) {
