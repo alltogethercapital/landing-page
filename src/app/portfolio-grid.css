@@ -37,6 +37,24 @@
   justify-content: center;
 }
 html .pf-tile-logo .company-logo { justify-content: center; }
+
+/* Breathing room on the public /companies grid: every logo takes its measured
+   optical width, and no mark grows past about three quarters of its cell, so
+   neighbors keep a clear gap at every viewport. Some logo SVGs carry small
+   intrinsic pixel sizes; with width:auto they rendered tiny (1X, Ultrasonium,
+   Chef, Replit, Aalo), and setting the width restores their optical size. */
+html .pf-tile .company-logo-artwork {
+  width: calc(var(--logo-optical-width) * var(--logo-scale) * var(--pf-logo-fit, 1));
+  max-width: 76%;
+}
+
+/* Per-logo optical tweaks: dense or squat marks read heavier than their box. */
+html .pf-tile#\31 x .company-logo-artwork { --pf-logo-fit: 0.52; }
+html .pf-tile#chef-robotics .company-logo-artwork { --pf-logo-fit: 0.82; }
+html .pf-tile#core-automation .company-logo-artwork { --pf-logo-fit: 0.74; }
+html .pf-tile#valstad .company-logo-artwork { --pf-logo-fit: 0.88; }
+html .pf-tile#aalo-atomics .company-logo-artwork { --pf-logo-fit: 0.9; }
+html .pf-tile#replit .company-logo-artwork { --pf-logo-fit: 0.92; }
 .pf-strip { margin-top: 48px; padding-bottom: 48px; }
 
 @media (max-width: 1100px) {
