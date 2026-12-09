@@ -1,5 +1,5 @@
 export const SITE_THEME_STORAGE_KEY = "machine-spirit-theme-v2";
-export const SITE_THEME_DEFAULT: "light" | "dark" = "dark";
+export const SITE_THEME_DEFAULT: "light" | "dark" = "light";
 
 export const SITE_FAVICONS = {
   dark: {
@@ -58,7 +58,7 @@ export function applySiteFavicons(theme: SiteTheme) {
   upsert("apple-touch-icon", pack.apple, undefined, "180x180");
 }
 
-// New visitors start dark. An explicit choice persists in localStorage.
+// New visitors start light. An explicit choice persists in localStorage.
 // Favicons are pointed at the matching mark in the same tick, and again if
 // the framework injects its own <link rel=icon>, so the tab icon matches first paint.
 export const SITE_THEME_SCRIPT = `(() => {

@@ -50,15 +50,22 @@ test("uses a random TV-static background that repaints in place across public pa
     });
   for (const route of ["/", "/companies", "/founders", "/updates"]) {
     await page.goto(route);
-    await expect(page.locator("html")).toHaveAttribute("data-site-theme", "dark");
+    await expect(page.locator("html")).toHaveAttribute("data-site-theme", "light");
     const grain = page.locator(".site-grain--background .site-grain-film");
     await expect(grain).toHaveCount(1);
     await expect.poll(() => grain.evaluate((canvas: HTMLCanvasElement) => canvas.width)).toBeGreaterThan(1);
-    const style = await grain.evaluate((element) => {
+    const style = await grain.evaluate((element: HTMLCanvasElement) => {
       const computed = window.getComputedStyle(element);
-      return { animationName: computed.animationName, transform: computed.transform, opacity: computed.opacity };
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      return {
+        animationName: computed.animationName,
+        transform: computed.transform,
+        opacity: computed.opacity,
+        // CSS pixels per grain cell: 2px grain.
+        grainPx: Math.round((element.getBoundingClientRect().width / element.width) * dpr * 10) / 10,
+      };
     });
-    expect(style).toEqual({ animationName: "none", transform: "none", opacity: "0.1" });
+    expect(style).toEqual({ animationName: "none", transform: "none", opacity: "0.08", grainPx: 2 });
     const first = await hashGrain();
     await expect.poll(hashGrain).not.toBe(first);
   }

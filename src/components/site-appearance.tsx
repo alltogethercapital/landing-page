@@ -68,16 +68,21 @@ export function setSiteTheme(nextTheme: SiteTheme) {
  * --site-grain-opacity, --site-grain-scale, --site-grain-fps.
  */
 
-// Small (32-bit) fast PRNG; plenty for visual noise and far cheaper than Math.random.
-function makeNoise(seed: number) {
-  let state = seed >>> 0 || 0x9e3779b9;
-  return () => {
-    state ^= state << 13;
-    state >>>= 0;
-    state ^= state >>> 17;
-    state ^= state << 5;
-    state >>>= 0;
-    return state;
+// Native CSPRNG fills a scratch buffer several times faster than a JS PRNG,
+// which keeps the finer 2px grain cheap on retina screens and phones.
+// getRandomValues accepts at most 65,536 bytes per call.
+const RANDOM_CHUNK = 16384;
+
+function makeNoise() {
+  return {
+    fill(target: Uint32Array) {
+      let offset = 0;
+      while (offset < target.length) {
+        const n = Math.min(RANDOM_CHUNK, target.length - offset);
+        crypto.getRandomValues(target.subarray(offset, offset + n));
+        offset += n;
+      }
+    },
   };
 }
 
@@ -85,14 +90,15 @@ type GrainSurface = {
   context: CanvasRenderingContext2D;
   image: ImageData;
   pixels: Uint32Array;
+  random: Uint32Array;
   lut: Uint32Array;
 };
 
 function buildGrainSurface(canvas: HTMLCanvasElement, host: HTMLElement, rect: DOMRect): GrainSurface | null {
   const styles = getComputedStyle(host);
-  const scale = Math.max(1, Math.min(8, Number.parseFloat(styles.getPropertyValue("--site-grain-scale")) || 3));
+  const scale = Math.max(1, Math.min(8, Number.parseFloat(styles.getPropertyValue("--site-grain-scale")) || 2));
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  // Same backing size per CSS pixel as the old 2x sheet, so the grain stays 3px.
+  // One grain cell per --site-grain-scale CSS pixels (2px).
   const width = Math.max(1, Math.ceil((rect.width * dpr) / scale));
   const height = Math.max(1, Math.ceil((rect.height * dpr) / scale));
   if (canvas.width !== width) canvas.width = width;
@@ -104,6 +110,7 @@ function buildGrainSurface(canvas: HTMLCanvasElement, host: HTMLElement, rect: D
     context,
     image,
     pixels: new Uint32Array(image.data.buffer),
+    random: new Uint32Array(width * height),
     lut: buildLut(parseTint(styles.getPropertyValue("--site-grain-color"))),
   };
 }
@@ -130,21 +137,14 @@ function buildLut(tint: [number, number, number]) {
   return lut;
 }
 
-function paintStatic(surface: GrainSurface, noise: () => number) {
+function paintStatic(surface: GrainSurface, noise: ReturnType<typeof makeNoise>) {
   const pixels = surface.pixels;
+  const random = surface.random;
   const lut = surface.lut;
-  const length = pixels.length;
-  let index = 0;
-  // Two generator steps give four 16-bit noise values.
-  for (; index + 4 <= length; index += 4) {
-    const a = noise();
-    const b = noise();
-    pixels[index] = lut[a & 65535];
-    pixels[index + 1] = lut[a >>> 16];
-    pixels[index + 2] = lut[b & 65535];
-    pixels[index + 3] = lut[b >>> 16];
+  noise.fill(random);
+  for (let index = 0; index < pixels.length; index += 1) {
+    pixels[index] = lut[random[index] & 65535];
   }
-  for (; index < length; index += 1) pixels[index] = lut[noise() & 65535];
   surface.context.putImageData(surface.image, 0, 0);
 }
 
@@ -159,7 +159,7 @@ function useFilmGrain(hostRef: RefObject<HTMLDivElement | null>, canvasRef: RefO
     const host = hostRef.current;
     const canvas = canvasRef.current;
     if (!host || !canvas) return;
-    const noise = makeNoise((Math.random() * 0xffffffff) >>> 0);
+    const noise = makeNoise();
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let surface: GrainSurface | null = null;
     let frame = 0;
