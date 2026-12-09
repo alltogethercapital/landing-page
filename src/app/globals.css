@@ -202,7 +202,7 @@ body {
   --site-grain-color: rgb(255, 255, 255);
   --site-grain-opacity: 0.08;
   --site-grain-scale: 3;
-  --site-grain-cycle: 1.25s;
+  --site-grain-fps: 20;
   --cog-static-fine: 0.07;
   --cog-static-coarse: 0.032;
   --cog-ink: #1e251c;
@@ -268,30 +268,22 @@ html[data-site-theme] .site-grain--surface {
 
 html[data-site-theme="light"] .site-grain-atmosphere { display: block; }
 
-/* Film grain: one random sheet at 2x the frame, jumped in ten hard steps.
-   The noise itself is painted by SiteGrain from the --site-grain-* tokens. */
+/* TV static: one canvas exactly covering the frame. SiteGrain repaints it with
+   fresh random pixels about 20 times a second; nothing moves or slides. */
 .site-grain-film {
   position: absolute;
   z-index: 2;
-  top: -50%;
-  left: -50%;
+  inset: 0;
   display: block;
-  width: 200%;
-  height: 200%;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
   opacity: var(--site-grain-opacity);
   mix-blend-mode: normal;
   image-rendering: pixelated;
-  will-change: transform;
-  animation: site-grain-shift var(--site-grain-cycle) steps(10, end) infinite;
-}
-
-.site-grain[data-grain-paused="true"] .site-grain-film {
-  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-grain-film,
   .site-grain-atmosphere {
     animation: none;
     transform: none;
@@ -299,6 +291,7 @@ html[data-site-theme="light"] .site-grain-atmosphere { display: block; }
   }
 }
 
+/* Jitter steps for the hero picture's own grain overlay (ascii-hero-grain). */
 @keyframes site-grain-shift {
   0%, 100% { transform: translate3d(0, 0, 0); }
   10% { transform: translate3d(-10%, -5%, 0); }
@@ -338,7 +331,7 @@ html[data-site-theme="light"] {
   --site-grain-color: rgb(255, 255, 255);
   --site-grain-opacity: 0.08;
   --site-grain-scale: 3;
-  --site-grain-cycle: 1.25s;
+  --site-grain-fps: 20;
   --cog-static-fine: 0.07;
   --cog-static-coarse: 0.032;
   --cog-ink: #1e251c;
