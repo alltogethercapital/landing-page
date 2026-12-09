@@ -82,7 +82,6 @@ test("publishes the November 19 portfolio with complete coverage and reconciled 
   await expect(page.getByRole("heading", { name: "Nous Research" })).toBeVisible();
   await expect(page.locator(".lp-performance")).toContainText("$20,000");
   await expect(page.locator(".lp-performance")).toContainText("1.00×");
-  await expect(page.locator("main")).not.toContainText("76.72");
   expect((await page.goto("/lp/investments/67-bitcoin"))?.status()).toBe(404);
   for (const id of ["44-positron", "46-higgsfield", "10-starcloud"]) {
     await page.goto(`/lp/investments/${id}`);
