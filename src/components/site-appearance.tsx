@@ -161,7 +161,6 @@ export function SiteGrain({ className = "" }: { className?: string }) {
 
 export function SiteThemeToggle() {
   const pathname = usePathname();
-  const isPortalRoute = pathname === "/lp" || pathname.startsWith("/lp/");
   const theme = useSyncExternalStore(subscribe, getTheme, getServerTheme);
   useEffect(() => {
     const selectedTheme = getTheme();
@@ -177,7 +176,7 @@ export function SiteThemeToggle() {
   return (
     <button
       type="button"
-      className={`site-theme-toggle${isPortalRoute ? " site-theme-toggle--portal" : ""}`}
+      className="site-theme-toggle"
       aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
       onClick={toggleTheme}
     >

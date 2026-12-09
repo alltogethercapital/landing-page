@@ -8,15 +8,22 @@ type OverflowEdges = {
 };
 
 function measure(element: HTMLElement): OverflowEdges {
-  const max = Math.max(element.scrollWidth - element.clientWidth, 0);
-  if (max <= 1) {
+  // Overflow is judged by the table's own layout width, not scrollWidth: hit-area
+  // pseudo-elements on the header tips poke a few pixels past the frame without clipping anything.
+  const style = getComputedStyle(element);
+  const inner =
+    element.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
+  const content = element.firstElementChild instanceof HTMLElement ? element.firstElementChild : null;
+  const contentWidth = content ? content.offsetWidth : element.scrollWidth;
+  if (contentWidth - inner <= 1) {
     if (element.scrollLeft !== 0) element.scrollLeft = 0;
     return { start: false, end: false };
   }
-  return {
-    start: element.scrollLeft > 1,
-    end: element.scrollLeft < max - 1,
-  };
+  const max = Math.max(element.scrollWidth - element.clientWidth, 0);
+  const start = element.scrollLeft > 1;
+  const atEnd = start && element.scrollLeft >= max - 1;
+  // One edge is always true while the table overflows, so the flag never flickers off mid-scroll.
+  return { start, end: !atEnd };
 }
 
 export function LpScrollArea({

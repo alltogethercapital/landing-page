@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { CompanyLogo } from "@/components/company-logo";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import {
   useCallback,
   useEffect,
@@ -45,7 +45,6 @@ function scoreResult(result: SearchResult, query: string) {
 
 export function SiteSearch({ index }: { index: SearchResult[] }) {
   const router = useRouter();
-  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<SearchFilter>("All");
@@ -65,7 +64,6 @@ export function SiteSearch({ index }: { index: SearchResult[] }) {
     .sort((a, b) => a.score - b.score || a.sourceIndex - b.sourceIndex)
     .map((entry) => entry.item), [filter, index, query]);
   const activeResult = visibleResults[activeIndex];
-  const isPortalRoute = pathname === "/lp" || pathname.startsWith("/lp/");
 
   const closeSearch = useCallback((restoreFocus = true) => {
     window.cancelAnimationFrame(openFrameRef.current);
@@ -197,7 +195,7 @@ export function SiteSearch({ index }: { index: SearchResult[] }) {
       <button
         ref={triggerRef}
         type="button"
-        className={`cog-search-trigger${isPortalRoute ? " cog-search-trigger--portal" : ""}`}
+        className="cog-search-trigger"
         aria-label="Open search"
         aria-haspopup="dialog"
         aria-expanded={open}

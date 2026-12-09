@@ -42,8 +42,8 @@ html { -webkit-text-size-adjust: 100%; }
   }
   .cog-mobile-nav[aria-modal="true"] .cog-mobile-header { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
 
-  .cog-search-trigger:not(.cog-search-trigger--portal),
-  .site-theme-toggle:not(.site-theme-toggle--portal) {
+  .cog-search-trigger,
+  .site-theme-toggle {
     position: fixed;
     top: calc(6px + var(--safe-top));
     z-index: 55;
@@ -53,206 +53,17 @@ html { -webkit-text-size-adjust: 100%; }
   .cog-mobile-menu-button { top: calc(6px + var(--safe-top)); width: 44px; height: 44px; }
 }
 
-.lp-nav-short { display: none; }
-
-/* ---------- LP portal · tablet portrait: top bar with inline tabs ---------- */
-@media (min-width: 600px) and (max-width: 899px) {
-  .lp-portal-page { --mobile-gutter: 32px; --lp-rail-end: 0px; }
-  html .lp-portal-page .lp-portal-shell { margin-left: 0; }
-  html .lp-portal-page .lp-portal-nav {
-    flex-direction: row;
-    position: fixed;
-    inset: 0 0 auto 0;
-    z-index: 80;
-    width: auto;
-    height: calc(var(--bar-height) + var(--safe-top));
-    margin: 0;
-    padding: var(--safe-top) calc(var(--mobile-gutter) + 100px + var(--safe-right)) 0 calc(var(--mobile-gutter) + var(--safe-left));
-    display: flex;
-    align-items: center;
-    gap: 28px;
-    background: var(--bar-fill);
-    -webkit-backdrop-filter: blur(14px) saturate(1.15);
-    backdrop-filter: blur(14px) saturate(1.15);
-    box-shadow: inset 0 -1px 0 var(--lp-line);
-    border: 0;
-  }
-  html .lp-portal-page .lp-portal-nav-logo { position: static; margin: 0; min-height: 44px; flex: none; }
-  html .lp-portal-page .lp-portal-nav nav { position: static; display: flex; flex-direction: row; align-items: center; gap: 2px; margin: 0; }
-  html .lp-portal-page .lp-portal-nav nav a,
-  html .lp-portal-page .lp-portal-nav nav a.is-active {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    margin: 0;
-    padding: 0 12px;
-    font-size: 14px;
-    color: var(--nav-muted);
-  }
-  html .lp-portal-page .lp-portal-nav nav a[aria-current="page"] { color: var(--cog-ink); }
-  html .lp-portal-page .lp-portal-nav nav a[aria-current="page"]::before {
-    display: block;
-    top: auto;
-    bottom: 4px;
-    left: 12px;
-    right: 12px;
-    width: auto;
-    height: 2px;
-    transform: none;
-  }
-  html .lp-portal-page .lp-portal-nav form { position: static; margin: 0 0 0 auto; }
-  html .lp-portal-page .lp-portal-nav form button {
-    min-height: 44px;
-    margin: 0;
-    padding: 0 10px;
-    border: 0;
-    font-size: 13px;
-    color: var(--nav-muted);
-    white-space: nowrap;
-  }
-  .site-theme-toggle--portal,
-  .cog-search-trigger--portal {
-    position: fixed;
-    top: calc(6px + var(--safe-top));
-    width: 44px;
-    height: 44px;
-    z-index: 90;
-  }
-  .cog-search-trigger--portal { right: calc(var(--mobile-gutter) - 10px + var(--safe-right)); }
-  .site-theme-toggle--portal { right: calc(var(--mobile-gutter) + 34px + var(--safe-right)); }
-  .lp-portal-page .lp-portal-shell {
-    padding: calc(var(--bar-height) + var(--safe-top) + 28px) calc(var(--mobile-gutter) + var(--safe-right)) 48px calc(var(--mobile-gutter) + var(--safe-left));
+/* ---------- LP portal · below the sidebar breakpoint ----------
+   The portal shares the public top bar and menu drawer; its tabs live in the drawer. */
+@media (max-width: 899px) {
+  .lp-portal-page { --lp-rail-end: 0px; --mobile-gutter: 20px; }
+  html .lp-portal-page .lp-portal-shell {
+    margin-left: 0;
+    padding: calc(var(--mobile-header-height) + 28px) calc(var(--mobile-gutter) + var(--safe-right)) 48px calc(var(--mobile-gutter) + var(--safe-left));
   }
 }
-
-/* ---------- LP portal · phone: top bar + bottom tab bar ---------- */
-@media (max-width: 599px) {
-  .lp-portal-page {
-    --tab-height: calc(56px + var(--safe-bottom));
-    --mobile-gutter: 20px;
-  }
-  html .lp-portal-page .lp-portal-nav {
-    position: relative;
-    z-index: 80;
-    display: block;
-    width: auto;
-    height: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: none;
-    box-shadow: none;
-  }
-  /* Top bar */
-  html .lp-portal-page .lp-portal-nav::before,
-  html .lp-portal-page .lp-portal-nav::after {
-    content: "";
-    position: fixed;
-    left: 0;
-    right: 0;
-    z-index: 80;
-    background: var(--bar-fill);
-    -webkit-backdrop-filter: blur(14px) saturate(1.15);
-    backdrop-filter: blur(14px) saturate(1.15);
-    pointer-events: none;
-  }
-  html .lp-portal-page .lp-portal-nav::before {
-    top: 0;
-    height: calc(var(--bar-height) + var(--safe-top));
-    box-shadow: inset 0 -1px 0 var(--lp-line);
-  }
-  /* Tab bar */
-  html .lp-portal-page .lp-portal-nav::after {
-    bottom: 0;
-    height: var(--tab-height);
-    box-shadow: inset 0 1px 0 var(--lp-line);
-  }
-  html .lp-portal-page .lp-portal-nav-logo {
-    position: fixed;
-    z-index: 85;
-    top: var(--safe-top);
-    left: calc(var(--mobile-gutter) + var(--safe-left));
-    display: flex;
-    align-items: center;
-    height: var(--bar-height);
-    min-height: 44px;
-    margin: 0;
-  }
-  html .lp-portal-page .lp-portal-nav nav {
-    position: fixed;
-    z-index: 85;
-    left: 0;
-    bottom: 0;
-    width: 75%;
-    height: var(--tab-height);
-    padding-bottom: var(--safe-bottom);
-    padding-left: var(--safe-left);
-    margin: 0;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  html .lp-portal-page .lp-portal-nav nav a,
-  html .lp-portal-page .lp-portal-nav nav a.is-active {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 56px;
-    margin: 0;
-    padding: 0 4px;
-    font-size: 13px;
-    white-space: nowrap;
-    color: var(--nav-muted);
-    transition: color 140ms ease;
-  }
-  html .lp-portal-page .lp-portal-nav nav a[aria-current="page"] { color: var(--cog-ink); font-weight: 500; }
-  html .lp-portal-page .lp-portal-nav nav a[aria-current="page"]::before {
-    display: block;
-    top: 0;
-    left: 22%;
-    right: 22%;
-    width: auto;
-    height: 2px;
-    transform: none;
-  }
-  html .lp-portal-page .lp-nav-long { display: none; }
-  html .lp-portal-page .lp-nav-short { display: inline; }
-  html .lp-portal-page .lp-portal-nav form {
-    position: fixed;
-    z-index: 85;
-    right: 0;
-    bottom: 0;
-    width: 25%;
-    height: var(--tab-height);
-    padding-bottom: var(--safe-bottom);
-    padding-right: var(--safe-right);
-    margin: 0;
-  }
-  html .lp-portal-page .lp-portal-nav form button {
-    width: 100%;
-    height: 56px;
-    min-height: 56px;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    font-size: 13px;
-    color: var(--nav-muted);
-    white-space: nowrap;
-  }
-  .site-theme-toggle--portal,
-  .cog-search-trigger--portal {
-    position: fixed;
-    top: calc(6px + var(--safe-top));
-    width: 44px;
-    height: 44px;
-    z-index: 90;
-  }
-  .cog-search-trigger--portal { right: calc(var(--mobile-gutter) - 10px + var(--safe-right)); }
-  .site-theme-toggle--portal { right: calc(var(--mobile-gutter) + 34px + var(--safe-right)); }
-  .lp-portal-page .lp-portal-shell {
-    padding: calc(var(--bar-height) + var(--safe-top) + 22px) calc(var(--mobile-gutter) + var(--safe-right)) calc(var(--tab-height) + 28px) calc(var(--mobile-gutter) + var(--safe-left));
-  }
+@media (min-width: 600px) and (max-width: 899px) {
+  .lp-portal-page { --mobile-gutter: 32px; }
 }
 
 /* ---------- LP portal · shared touch sizing ---------- */
@@ -494,13 +305,6 @@ html { -webkit-text-size-adjust: 100%; }
   .lp-update-rows a > svg { grid-area: arrow; }
 }
 
-/* Tablet portrait: top nav links stay on one line. */
-@media (min-width: 600px) and (max-width: 899px) {
-  html .lp-portal-page .lp-portal-nav nav a { white-space: nowrap; }
-  html .lp-portal-page .lp-nav-long { display: none; }
-  html .lp-portal-page .lp-nav-short { display: inline; }
-}
-
 /* Phones: two-up update cards are narrow; titles wrap (max two lines) instead of ellipsizing. */
 @media (max-width: 479px) {
   html .cog-article-title { white-space: normal; text-wrap: balance; overflow: visible; text-overflow: clip; }
@@ -596,5 +400,50 @@ html { -webkit-text-size-adjust: 100%; }
 
   .lp-scroll-area-view :is(.lp-figure-table, .lp-fin-table) thead th {
     top: 0;
+  }
+}
+
+/* ---------- LP portal · small and narrow-desktop windows ---------- */
+/* The fixed theme and search buttons sit in the shell's top-right corner on 900–1199px
+   windows (the shell's right padding is only 48px there). Keep the view bar clear of them,
+   and let "Viewing as" drop to its own line rather than run under them. */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .lp-view-bar {
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    padding-right: calc(var(--site-control-inset) + var(--site-control-size) * 2 + var(--site-control-gap) - 48px + 12px);
+  }
+}
+
+/* A table wider than its frame docks into the contained pane the phone layout uses: it scrolls
+   on both axes, keeps the company column and header in place, and never clips. This applies at
+   any width, driven by LpScrollArea's overflow flags, so a table that fits stays in the page. */
+.lp-figure-table-wrap.lp-scroll-area:is([data-overflow-end="true"], [data-overflow-start="true"]) {
+  position: sticky;
+  top: var(--lp-sticky-top, 0px);
+  z-index: 4;
+  overflow: visible;
+  max-height: calc(100dvh - var(--lp-sticky-top, 0px) - var(--lp-sticky-bottom, 0px) - 16px);
+  background: var(--lp-paper, var(--cog-bg));
+}
+
+.lp-figure-table-wrap.lp-scroll-area:is([data-overflow-end="true"], [data-overflow-start="true"]) .lp-scroll-area-view {
+  max-height: inherit;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+  padding-inline-end: var(--scrollbar-size, 6px);
+}
+
+.lp-figure-table-wrap.lp-scroll-area:is([data-overflow-end="true"], [data-overflow-start="true"]) :is(.lp-figure-table, .lp-fin-table) thead th {
+  top: 0;
+}
+
+/* On 900–1199px windows the fixed theme and search buttons sit above the table pane,
+   so the pane docks just below them instead of running underneath. */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .lp-figure-table-wrap.lp-scroll-area:is([data-overflow-end="true"], [data-overflow-start="true"]) {
+    --lp-sticky-top: 96px;
   }
 }

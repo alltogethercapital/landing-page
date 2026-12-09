@@ -28,15 +28,13 @@
 }
 
 @media (min-width: 900px) {
-  .cog-desktop-nav,
-  .lp-portal-nav {
+  .cog-desktop-nav {
     left: 64px;
     width: 224px;
   }
 
   /* The whole mark shares the links' left edge, with 32px clear of the rule. */
-  .cog-nav-logo,
-  .lp-portal-nav-logo { margin-left: 0; }
+  .cog-nav-logo { margin-left: 0; }
 
   .ascii-hero {
     margin-left: var(--site-content-rail);
@@ -84,21 +82,18 @@
     transform: translateX(-50%);
   }
 
-  .cog-page .cog-desktop-nav,
-  .lp-portal-page .lp-portal-nav {
+  :is(.cog-page, .lp-portal-page) .cog-desktop-nav {
     left: calc((100vw - var(--site-max)) / 2 + 64px);
   }
 }
 
 /* Fixed navigation remains reachable in short desktop and landscape windows. */
 @media (min-width: 900px) and (max-height: 599px) {
-  .cog-desktop-nav,
-  .lp-portal-nav { top: clamp(16px, calc(50svh - 140px), 96px); }
+  .cog-desktop-nav { top: clamp(16px, calc(50svh - 140px), 96px); }
 }
 
 @media (min-width: 900px) and (max-height: 359px) {
-  .cog-desktop-nav,
-  .lp-portal-nav {
+  .cog-desktop-nav {
     box-sizing: border-box;
     width: 256px;
     max-height: calc(100svh - 32px);
@@ -122,23 +117,16 @@
       linear-gradient(var(--site-rail-color), var(--site-rail-color));
     background-position: 16px 0, calc(100% - 16px) 0;
   }
-  .cog-search-trigger:not(.cog-search-trigger--portal) {
+  .cog-search-trigger {
     right: calc(var(--site-tablet-gutter) + 44px);
   }
-  .site-theme-toggle:not(.site-theme-toggle--portal) {
+  .site-theme-toggle {
     right: calc(var(--site-tablet-gutter) + 88px);
   }
 }
 
-/* The compact portal sidebar needs more room for data, rather than more rules. */
-@media (min-width: 720px) and (max-width: 899px) {
-  .lp-portal-page { --lp-rail-end: 232px; }
-  .lp-portal-page::before { display: none; }
-  .lp-portal-nav { left: 80px; }
-  .lp-portal-shell { padding-inline: 32px; }
-}
-
-@media (min-width: 600px) and (max-width: 719px) {
+/* The portal shares the public pages' tablet gutters and faint rules. */
+@media (min-width: 600px) and (max-width: 899px) {
   .lp-portal-page {
     --mobile-gutter: var(--site-tablet-gutter);
     --site-rail-color: color-mix(in srgb, var(--cog-ink) 8%, transparent);
@@ -149,8 +137,6 @@
       linear-gradient(var(--site-rail-color), var(--site-rail-color));
     background-position: 16px 0, calc(100% - 16px) 0;
   }
-  .cog-search-trigger--portal { right: var(--site-tablet-gutter); }
-  .site-theme-toggle--portal { right: calc(var(--site-tablet-gutter) + 48px); }
 }
 
 /* Phones and short landscape windows stay completely free of decorative rules. */
@@ -224,35 +210,27 @@
   --nav-muted: color-mix(in srgb, var(--cog-ink) 56%, transparent);
 }
 
-html .cog-nav-link,
-html .lp-portal-nav nav a,
-html .lp-portal-home,
-html .lp-portal-nav form button {
+html .cog-nav-link {
   border-radius: 0;
   color: var(--nav-muted);
   font-weight: 400;
   transition: color 140ms ease, background-color 140ms ease;
 }
 
-html .cog-nav-link:hover,
-html .lp-portal-nav nav a:hover,
-html .lp-portal-home:hover,
-html .lp-portal-nav form button:hover {
+html .cog-nav-link:hover {
   background: var(--nav-hover-tint);
   color: var(--cog-ink);
   text-decoration: none;
 }
 
 html .cog-nav-link.is-active,
-html .cog-nav-link[aria-current="page"],
-html .lp-portal-nav nav a[aria-current="page"] {
+html .cog-nav-link[aria-current="page"] {
   background: transparent;
   color: var(--cog-ink);
   font-weight: 500;
 }
 
-html .cog-nav-link[aria-current="page"]::before,
-html .lp-portal-nav nav a[aria-current="page"]::before {
+html .cog-nav-link[aria-current="page"]::before {
   position: absolute;
   top: 50%;
   left: -2px;
@@ -263,9 +241,6 @@ html .lp-portal-nav nav a[aria-current="page"]::before {
   content: "";
   transform: translateY(-50%);
 }
-
-html .lp-portal-home { margin-left: -8px; padding: 2px 8px 3px; }
-html .lp-portal-nav form button { margin-left: -8px; padding: 2px 8px 3px; border-bottom: 0; }
 
 html .cog-mobile-menu-link:hover { background: var(--nav-hover-tint); color: var(--cog-ink); }
 html .cog-mobile-menu-link[aria-current="page"] { color: var(--cog-ink); font-weight: 500; }
@@ -287,8 +262,4 @@ html .lp-allocation-toggle button[aria-pressed="true"] {
   color: var(--cog-ink);
   font-weight: 500;
   box-shadow: inset 0 -2px 0 var(--cog-ink);
-}
-
-@media (max-width: 899px) {
-  html .lp-portal-nav nav a[aria-current="page"]::before { display: block; left: -8px; }
 }

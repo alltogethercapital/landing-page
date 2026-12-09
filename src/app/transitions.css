@@ -9,11 +9,9 @@
   --page-transition-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.cog-nav-logo,
-.lp-portal-nav-logo { view-transition-name: site-logo; }
+.cog-nav-logo { view-transition-name: site-logo; }
 
-.cog-desktop-nav,
-.lp-portal-nav { view-transition-name: site-nav; }
+.cog-desktop-nav { view-transition-name: site-nav; }
 
 ::view-transition-group(*) {
   animation-duration: var(--page-transition-duration);
