@@ -121,3 +121,19 @@ test("view-as screenshots in both themes, open and closed", async ({ page }) => 
     }
   }
 });
+
+test("the view-as picker shows only on My position, and the chosen LP survives a trip to Fund", async ({ page }) => {
+  await openPreview(page);
+  const picker = page.getByRole("button", { name: /Viewing as/i });
+  await picker.click();
+  await page.getByRole("option", { name: "Bogdan Andriychenko" }).click();
+  await expect(picker).toContainText("Bogdan Andriychenko");
+
+  await page.getByRole("button", { name: "Fund", exact: true }).click();
+  await expect(picker).toHaveCount(0);
+  await expect(page.locator(".lp-view-as")).toHaveCount(0);
+
+  await page.getByRole("button", { name: "My position", exact: true }).click();
+  await expect(picker).toBeVisible();
+  await expect(picker).toContainText("Bogdan Andriychenko");
+});
