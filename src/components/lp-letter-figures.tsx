@@ -298,6 +298,7 @@ function valuationLabel(value: string): ValuationCell {
     if (price) return { label: price[0], suffix: "/sh", detail };
   }
   if (/^uncapped\b/i.test(detail)) return { label: "Uncapped", narrow: "No cap", detail };
+  if (/^undisclosed\b/i.test(detail)) return { label: "Private", detail };
   const match = detail.match(/^(~?)\$([\d.]+)([KMBT])\b/i);
   if (match) {
     const amount = Number(match[2]);

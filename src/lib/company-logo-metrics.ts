@@ -348,6 +348,15 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "chroma": "mono",
     "opticalBoost": 1
   },
+  "/logos/svg/nous-research.svg": {
+    "name": "Nous Research",
+    "width": 200,
+    "height": 279.662,
+    "aspect": 0.715149,
+    "tone": "dark",
+    "chroma": "mono",
+    "opticalBoost": 1
+  },
   "/logos/svg/openai.svg": {
     "name": "OpenAI",
     "width": 290.04,
