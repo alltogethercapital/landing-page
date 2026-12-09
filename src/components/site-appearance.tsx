@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useId, useSyncExternalStore } from "react";
+import { type RefObject, useEffect, useRef, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
-import { applySiteFavicons, SITE_THEME_STORAGE_KEY, type SiteTheme } from "@/lib/site-theme";
+import { applySiteFavicons, SITE_THEME_DEFAULT, SITE_THEME_STORAGE_KEY, type SiteTheme } from "@/lib/site-theme";
 import { UIIcon } from "@/components/icons";
 
 const STORAGE_KEY = SITE_THEME_STORAGE_KEY;
@@ -14,12 +14,12 @@ function getTheme(): SiteTheme {
   if (requested === "light" || requested === "dark") return requested;
   if (sessionTheme) return sessionTheme;
   try {
-    const stored = window.sessionStorage.getItem(STORAGE_KEY);
+    const stored = window.localStorage.getItem(STORAGE_KEY);
     if (stored === "light" || stored === "dark") return stored;
   } catch {
-    // Light remains the default when storage is disabled.
+    // Dark remains the default when storage is disabled.
   }
-  return "light";
+  return SITE_THEME_DEFAULT;
 }
 
 function subscribe(onChange: () => void) {
@@ -39,7 +39,7 @@ function subscribe(onChange: () => void) {
 }
 
 function getServerTheme(): SiteTheme {
-  return "light";
+  return SITE_THEME_DEFAULT;
 }
 
 export function setSiteTheme(nextTheme: SiteTheme) {
@@ -47,9 +47,9 @@ export function setSiteTheme(nextTheme: SiteTheme) {
   document.documentElement.dataset.siteTheme = nextTheme;
   applySiteFavicons(nextTheme);
   try {
-    window.sessionStorage.setItem(STORAGE_KEY, nextTheme);
+    window.localStorage.setItem(STORAGE_KEY, nextTheme);
   } catch {
-    // The selected appearance still works for this browsing session.
+    // The selected appearance still works for this page view.
   }
   const url = new URL(window.location.href);
   if (url.searchParams.has("theme")) {
@@ -59,81 +59,102 @@ export function setSiteTheme(nextTheme: SiteTheme) {
   window.dispatchEvent(new Event(CHANGE_EVENT));
 }
 
-const NOISE_SEEDS = [2, 17, 43, 79, 131, 197, 277, 367, 467, 577, 701, 839];
-
-function StationaryNoise({ coarse = false }: { coarse?: boolean }) {
-  const id = useId().replace(/:/g, "");
-  const size = coarse ? 256 : 512;
-  const scale = coarse ? 819.2 : 640;
-
-  return (
-    <svg
-      className={`site-grain-noise site-grain-noise--${coarse ? "coarse" : "fine"}`}
-      aria-hidden="true"
-      focusable="false"
-    >
-      {NOISE_SEEDS.map((seed, index) => {
-        const filterId = `static-filter-${id}-${seed}`;
-        const patternId = `static-pattern-${id}-${seed}`;
-        return (
-          <g key={seed}>
-            <defs>
-              <filter
-                id={filterId}
-                x="0"
-                y="0"
-                width={size}
-                height={size}
-                filterUnits="userSpaceOnUse"
-                colorInterpolationFilters="sRGB"
-              >
-                <feTurbulence
-                  type="fractalNoise"
-                  baseFrequency="0.8"
-                  numOctaves="1"
-                  stitchTiles="stitch"
-                  seed={coarse ? seed + 23 : seed}
-                />
-                <feColorMatrix type="saturate" values="0" />
-                <feComponentTransfer>
-                  <feFuncR type="linear" slope="3" intercept="-1" />
-                  <feFuncG type="linear" slope="3" intercept="-1" />
-                  <feFuncB type="linear" slope="3" intercept="-1" />
-                </feComponentTransfer>
-              </filter>
-              <pattern
-                id={patternId}
-                width={scale}
-                height={scale}
-                patternUnits="userSpaceOnUse"
-                viewBox={`0 0 ${size} ${size}`}
-              >
-                <rect width={size} height={size} filter={`url(#${filterId})`} />
-              </pattern>
-            </defs>
-            <rect
-              className="site-grain-noise-frame"
-              style={{ animationDelay: `${-index / 10}s` }}
-              width="100%"
-              height="100%"
-              fill={`url(#${patternId})`}
-            />
-          </g>
-        );
-      })}
-    </svg>
-  );
+/**
+ * Film grain, built the way a projector gate jitters: one sheet of random
+ * pixels is painted once, laid out at twice the frame, and jumped to a new
+ * offset in ten hard steps (no tweening). Grain size, tint and density are
+ * theme tokens: --site-grain-color, --site-grain-opacity, --site-grain-scale.
+ */
+function paintGrain(canvas: HTMLCanvasElement, host: HTMLElement) {
+  const rect = host.getBoundingClientRect();
+  if (rect.width <= 0 || rect.height <= 0) return;
+  const styles = getComputedStyle(host);
+  const scale = Math.max(1, Math.min(8, Number.parseFloat(styles.getPropertyValue("--site-grain-scale")) || 3));
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const width = Math.max(1, Math.floor((rect.width * 2 * dpr) / scale));
+  const height = Math.max(1, Math.floor((rect.height * 2 * dpr) / scale));
+  const tint = parseTint(styles.getPropertyValue("--site-grain-color"));
+  const key = `${width}x${height}:${tint.join(",")}`;
+  if (canvas.dataset.grainKey === key) return;
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext("2d", { alpha: true });
+  if (!context) return;
+  const image = context.createImageData(width, height);
+  const data = image.data;
+  const [r, g, b] = tint;
+  for (let index = 0; index < data.length; index += 4) {
+    const level = ((Math.random() * 256) | 0) / 255;
+    data[index] = r * level;
+    data[index + 1] = g * level;
+    data[index + 2] = b * level;
+    // About a third of grains print at full strength; the rest are partial.
+    data[index + 3] = Math.random() < 0.35 ? 255 : 80 + ((Math.random() * 160) | 0);
+  }
+  context.putImageData(image, 0, 0);
+  canvas.dataset.grainKey = key;
 }
 
-/** Light uses the original plates; dark refreshes noise in a stationary frame. */
+function parseTint(value: string): [number, number, number] {
+  const match = value.match(/(\d{1,3})\D+(\d{1,3})\D+(\d{1,3})/);
+  if (!match) return [255, 255, 255];
+  return [Number(match[1]), Number(match[2]), Number(match[3])].map((n) => Math.min(255, n)) as [number, number, number];
+}
+
+function useFilmGrain(hostRef: RefObject<HTMLDivElement | null>, canvasRef: RefObject<HTMLCanvasElement | null>) {
+  useEffect(() => {
+    const host = hostRef.current;
+    const canvas = canvasRef.current;
+    if (!host || !canvas) return;
+    let frame = 0;
+    let timer = 0;
+    let lastWidth = 0;
+    let lastHeight = 0;
+    const paint = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const rect = host.getBoundingClientRect();
+        lastWidth = rect.width;
+        lastHeight = rect.height;
+        paintGrain(canvas, host);
+      });
+    };
+    // Phones resize the viewport as the URL bar slides; only repaint for real changes.
+    const onResize = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        const rect = host.getBoundingClientRect();
+        if (Math.abs(rect.width - lastWidth) > 1 || Math.abs(rect.height - lastHeight) > 140) paint();
+      }, 120);
+    };
+    const onVisibility = () => {
+      host.dataset.grainPaused = document.hidden ? "true" : "false";
+    };
+    const themeObserver = new MutationObserver(paint);
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-site-theme"] });
+    const resizeObserver = typeof ResizeObserver === "function" ? new ResizeObserver(onResize) : null;
+    resizeObserver?.observe(host);
+    document.addEventListener("visibilitychange", onVisibility);
+    onVisibility();
+    paint();
+    return () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+      themeObserver.disconnect();
+      resizeObserver?.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [hostRef, canvasRef]);
+}
+
 export function SiteGrain({ className = "" }: { className?: string }) {
+  const hostRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  useFilmGrain(hostRef, canvasRef);
   return (
-    <div className={`site-grain ${className}`} data-grain="coarse" aria-hidden="true">
+    <div ref={hostRef} className={`site-grain ${className}`} aria-hidden="true">
       <span className="site-grain-atmosphere" />
-      <span className="site-grain-layer site-grain-layer--coarse" />
-      <span className="site-grain-layer site-grain-layer--fine" />
-      <StationaryNoise coarse />
-      <StationaryNoise />
+      <canvas ref={canvasRef} className="site-grain-film" />
     </div>
   );
 }

@@ -199,6 +199,10 @@ body {
   --cog-bg: #e3e5e0;
   --cog-field: #f9f9f4;
   --cog-edge: #cbd1c6;
+  --site-grain-color: rgb(255, 255, 255);
+  --site-grain-opacity: 0.08;
+  --site-grain-scale: 3;
+  --site-grain-cycle: 1.25s;
   --cog-static-fine: 0.07;
   --cog-static-coarse: 0.032;
   --cog-ink: #1e251c;
@@ -264,7 +268,9 @@ html[data-site-theme] .site-grain--surface {
 
 html[data-site-theme="light"] .site-grain-atmosphere { display: block; }
 
-.site-grain-layer {
+/* Film grain: one random sheet at 2x the frame, jumped in ten hard steps.
+   The noise itself is painted by SiteGrain from the --site-grain-* tokens. */
+.site-grain-film {
   position: absolute;
   z-index: 2;
   top: -50%;
@@ -273,86 +279,37 @@ html[data-site-theme="light"] .site-grain-atmosphere { display: block; }
   width: 200%;
   height: 200%;
   pointer-events: none;
+  opacity: var(--site-grain-opacity);
   mix-blend-mode: normal;
   image-rendering: pixelated;
   will-change: transform;
-  background-repeat: repeat;
-  animation: site-grain-shift 1.25s steps(10) infinite;
+  animation: site-grain-shift var(--site-grain-cycle) steps(10, end) infinite;
 }
 
-.site-grain-layer--fine {
-  background-image: url("/brand/identity/static-fine.png");
-  background-size: 640px;
-  opacity: var(--cog-static-fine);
+.site-grain[data-grain-paused="true"] .site-grain-film {
+  animation-play-state: paused;
 }
-
-.site-grain-layer--coarse {
-  background-image: url("/brand/identity/static-coarse.png");
-  background-size: 819.2px;
-  opacity: var(--cog-static-coarse);
-}
-
-.site-grain-noise {
-  position: absolute;
-  z-index: 2;
-  inset: 0;
-  display: none;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-/* Show one of 12 cached noise frames every 100ms; never move the surface. */
-.site-grain-noise-frame {
-  visibility: hidden;
-  animation: site-grain-refresh 1.2s step-end infinite;
-}
-
-@keyframes site-grain-refresh {
-  0% { visibility: visible; }
-  8.333333%, 100% { visibility: hidden; }
-}
-
-/* Dark static changes grain in place, without moving a visible texture plate. */
-html[data-site-theme="dark"] .site-grain-layer {
-  top: 0;
-  left: 0;
-  display: none;
-  width: 100%;
-  height: 100%;
-  animation: none;
-  transform: none;
-  will-change: auto;
-}
-
-html[data-site-theme="dark"] .site-grain-noise { display: block; }
-
-.site-grain-noise--fine { opacity: calc(var(--cog-static-fine) * 0.72); }
-.site-grain-noise--coarse { opacity: calc(var(--cog-static-coarse) * 0.55); }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-grain-layer,
-  .site-grain-atmosphere,
-  .site-grain-noise-frame {
+  .site-grain-film,
+  .site-grain-atmosphere {
     animation: none;
     transform: none;
+    will-change: auto;
   }
-
-  html[data-site-theme="dark"] .site-grain-noise { display: none; }
-  html[data-site-theme="dark"] .site-grain-layer { display: block; }
 }
 
 @keyframes site-grain-shift {
-  0%, 100% { transform: translate(0, 0); }
-  10% { transform: translate(-10%, -5%); }
-  20% { transform: translate(-20%, 5%); }
-  30% { transform: translate(10%, -10%); }
-  40% { transform: translate(-5%, 15%); }
-  50% { transform: translate(-15%, 5%); }
-  60% { transform: translate(15%, 0); }
-  70% { transform: translate(0, 10%); }
-  80% { transform: translate(3%, -15%); }
-  90% { transform: translate(-10%, 10%); }
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  10% { transform: translate3d(-10%, -5%, 0); }
+  20% { transform: translate3d(-20%, 5%, 0); }
+  30% { transform: translate3d(10%, -10%, 0); }
+  40% { transform: translate3d(-5%, 15%, 0); }
+  50% { transform: translate3d(-15%, 5%, 0); }
+  60% { transform: translate3d(15%, 0, 0); }
+  70% { transform: translate3d(0, 10%, 0); }
+  80% { transform: translate3d(3%, -15%, 0); }
+  90% { transform: translate3d(-10%, 10%, 0); }
 }
 
 /* A low-contrast field moves independently of the uninterrupted stepped static. */
@@ -378,6 +335,10 @@ html[data-site-theme="light"] {
   --cog-bg: #e3e5e0;
   --cog-field: #f9f9f4;
   --cog-edge: #cbd1c6;
+  --site-grain-color: rgb(255, 255, 255);
+  --site-grain-opacity: 0.08;
+  --site-grain-scale: 3;
+  --site-grain-cycle: 1.25s;
   --cog-static-fine: 0.07;
   --cog-static-coarse: 0.032;
   --cog-ink: #1e251c;
@@ -391,9 +352,12 @@ html[data-site-theme="light"] {
 
 html[data-site-theme="dark"] {
   color-scheme: dark;
-  --cog-bg: #141714;
-  --cog-field: #20241f;
-  --cog-edge: #0d100d;
+  /* Near-black with a green cast, flat edge to edge, under pale cyan grain. */
+  --cog-bg: #090e0d;
+  --cog-field: #090e0d;
+  --cog-edge: #090e0d;
+  --site-grain-color: rgb(192, 231, 237);
+  --site-grain-opacity: 0.1;
   --cog-static-fine: 0.12;
   --cog-static-coarse: 0.08;
   --cog-ink: #fcfdf7;
@@ -435,15 +399,6 @@ html[data-site-theme="dark"] {
 
 .cog-mobile-menu > .site-grain {
   position: fixed;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .site-grain-layer,
-  .site-grain-atmosphere,
-  .site-grain-noise-frame {
-    animation: none;
-    will-change: auto;
-  }
 }
 
 /* Local shader audition mode. The canvas is one fixed full-viewport layer;
