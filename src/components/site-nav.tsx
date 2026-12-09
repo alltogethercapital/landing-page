@@ -129,48 +129,44 @@ function PortalGroup({
   onNavigate?: () => void;
 }) {
   const linkClass = variant === "desktop" ? "cog-nav-link" : "cog-mobile-menu-link";
-  if (!signedIn) {
-    const active = isNavItemActive(pathname, PORTAL_SIGN_IN.href);
-    return (
-      <div className={cn("cog-nav-group", `cog-nav-group--${variant}`)}>
-        <nav aria-label="LP Portal">
-          <NavLink
-            href={PORTAL_SIGN_IN.href}
-            ariaCurrent={active ? "page" : undefined}
-            onClick={onNavigate}
-            className={cn(linkClass, active && "is-active")}
-          >
-            {PORTAL_SIGN_IN.label}
-          </NavLink>
-        </nav>
-      </div>
-    );
-  }
+  // The "LP Portal" item is rendered identically in both states: same element, text and classes.
+  // Signed out it is the sign-in link (active on the login page); signed in it heads the tree.
+  const portalActive = !signedIn && isNavItemActive(pathname, PORTAL_SIGN_IN.href);
+  const labelId = `cog-nav-portal-${variant}`;
   return (
-    <div className={cn("cog-nav-group", `cog-nav-group--${variant}`, "cog-nav-group--tree")}>
-      <p className="cog-nav-group-label" id={`cog-nav-portal-${variant}`}>
-        LP Portal/
-      </p>
-      <nav aria-labelledby={`cog-nav-portal-${variant}`} className="cog-nav-tree">
-        {PORTAL_LINKS.map((item) => {
-          const active = activeHref === item.href;
-          return (
-            <NavLink
-              key={item.href}
-              href={item.href}
-              ariaCurrent={active ? "page" : undefined}
-              onClick={() => {
-                onSelect(item.href);
-                onNavigate?.();
-              }}
-              className={cn(linkClass, "cog-nav-tree-item", active && "is-active")}
-            >
-              <span className="cog-nav-tree-branch" aria-hidden="true" />
-              <span className="cog-nav-tree-label">{item.label}</span>
-            </NavLink>
-          );
-        })}
+    <div className={cn("cog-nav-group", `cog-nav-group--${variant}`)}>
+      <nav aria-label="LP Portal">
+        <NavLink
+          href={PORTAL_SIGN_IN.href}
+          ariaCurrent={portalActive ? "page" : undefined}
+          onClick={onNavigate}
+          className={cn(linkClass, portalActive && "is-active")}
+        >
+          <span id={labelId}>{PORTAL_SIGN_IN.label}</span>
+        </NavLink>
       </nav>
+      {signedIn && (
+        <nav aria-labelledby={labelId} className="cog-nav-tree">
+          {PORTAL_LINKS.map((item) => {
+            const active = activeHref === item.href;
+            return (
+              <NavLink
+                key={item.href}
+                href={item.href}
+                ariaCurrent={active ? "page" : undefined}
+                onClick={() => {
+                  onSelect(item.href);
+                  onNavigate?.();
+                }}
+                className={cn(linkClass, "cog-nav-tree-item", active && "is-active")}
+              >
+                <span className="cog-nav-tree-branch" aria-hidden="true" />
+                <span className="cog-nav-tree-label">{item.label}</span>
+              </NavLink>
+            );
+          })}
+        </nav>
+      )}
     </div>
   );
 }
@@ -377,7 +373,7 @@ export function SiteNav({
 
       <div
         ref={mobileNavRef}
-        className="cog-mobile-nav"
+        className={cn("cog-mobile-nav", condensed && "is-scrolled")}
         role={open ? "dialog" : undefined}
         aria-modal={open ? true : undefined}
         aria-label={open ? "Site menu" : undefined}

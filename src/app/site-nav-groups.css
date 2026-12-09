@@ -117,7 +117,6 @@ html .cog-nav-group--mobile .cog-nav-signout-button {
 
 /* ---------- Terminal tree for the LP Portal group ----------
    Drawn with hairlines rather than box-drawing glyphs, so the trunk joins up between rows. */
-.cog-nav-group--tree::before { display: none; }
 
 .cog-nav-tree { --tree-trunk: 4px; --tree-branch: 10px; --tree-gap: 8px; gap: 0; }
 
@@ -169,7 +168,6 @@ html .cog-nav-tree-item[aria-current="page"] .cog-nav-tree-branch::after {
 .cog-nav-tree-item[aria-current="page"] .cog-nav-tree-branch { background: color-mix(in srgb, var(--nav-muted) 55%, transparent); }
 
 /* The tree's header is the root of the listing. */
-.cog-nav-group--tree .cog-nav-group-label { margin-bottom: 4px; }
 
 /* Sign out leaves the portal list and sits at the foot of the sidebar. */
 .cog-nav-signout { margin: 14px 0 0; }
@@ -196,9 +194,144 @@ html .cog-nav-signout-button:hover { background: transparent; color: var(--cog-i
 html .cog-nav-signout--mobile .cog-nav-signout-button { min-height: 44px; font-size: 13px; }
 
 /* Drawer */
-.cog-nav-group--mobile.cog-nav-group--tree { margin-top: 30px; padding-top: 0; }
 html .cog-nav-tree .cog-mobile-menu-link { min-height: 44px; font-size: 26px; }
 .cog-nav-tree .cog-nav-tree-branch { font-size: 0.7em; }
 
 html .cog-nav-tree .cog-nav-tree-item[aria-current="page"]::before,
 html .cog-nav-tree .cog-nav-tree-item.is-active::before { display: none; }
+
+/* ---------- Sign-in page inside the site layout ---------- */
+.lp-login-page .lp-login-terminal {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  padding-top: max(120px, 34vh);
+}
+
+@media (min-width: 900px) {
+  /* Centre the form in the content column, between the sidebar rail and the right rail. */
+  .lp-login-page .lp-login-terminal {
+    margin-left: var(--site-content-rail, 320px);
+    margin-right: var(--site-content-end, 154px);
+    padding-inline: 32px;
+  }
+}
+
+@media (max-width: 899px) {
+  .lp-login-page .lp-login-terminal {
+    padding-top: calc(var(--mobile-header-height) + 18vh);
+    padding-inline: calc(var(--mobile-gutter) + var(--safe-left)) calc(var(--mobile-gutter) + var(--safe-right));
+  }
+}
+
+/* Tree hangs from the "LP Portal" item; it unfolds once, quickly, when it first appears. */
+.cog-nav-tree {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 2px;
+  transform-origin: top left;
+  animation: cog-tree-unfold 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes cog-tree-unfold {
+  from { opacity: 0; transform: translateY(-6px); clip-path: inset(0 0 100% 0); }
+  to { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cog-nav-tree { animation: none; }
+}
+
+/* The "LP Portal" item is a heading for the tree when signed in; keep its text identical. */
+.cog-nav-group > nav:first-child { display: flex; flex-direction: column; align-items: flex-start; }
+
+/* Sign-in: sent state */
+.lp-login-sent { text-align: left; }
+.lp-login-sent .lp-login-status { text-align: left; }
+.lp-login-sent-detail {
+  margin: 10px 0 0;
+  color: var(--cog-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.lp-login-sent-address { color: var(--cog-ink); }
+.lp-login-sent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin-top: 18px;
+}
+html .lp-login-text-button {
+  min-height: 32px;
+  border: 0;
+  background: transparent;
+  padding: 4px 0;
+  color: var(--cog-muted);
+  cursor: pointer;
+  font-family: var(--cog-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 140ms ease;
+}
+html .lp-login-text-button:hover:not(:disabled) { color: var(--cog-ink); }
+html .lp-login-text-button:disabled { cursor: default; opacity: 0.6; }
+html .lp-login-text-button:focus-visible { outline: 1px solid var(--cog-ink); outline-offset: 3px; }
+
+/* Tree pages: the keyboard focus ring hugs the label instead of boxing in the branch glyph. */
+html .cog-nav-tree .cog-nav-tree-item:focus-visible { outline: 0; }
+html .cog-nav-tree .cog-nav-tree-item:focus-visible .cog-nav-tree-label {
+  outline: 1px solid var(--cog-ink);
+  outline-offset: 4px;
+}
+
+/* ---------- Per-device tuning ----------
+   Touch tablets in landscape (and any coarse-pointer window that shows the sidebar):
+   the sidebar rows keep their look but each one is a 44px tap target. Text stays put
+   vertically because the rows grow evenly around it. */
+@media (pointer: coarse) and (min-width: 900px) {
+  html .cog-desktop-nav .cog-nav-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  html .cog-desktop-nav .cog-nav-signout-button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* No hover on touch screens: hover colours only where a pointer can hover. */
+@media (hover: none) {
+  .cog-nav-link:hover,
+  .cog-mobile-menu-link:hover { color: var(--cog-muted); }
+  .cog-nav-link.is-active:hover,
+  .cog-mobile-menu-link.is-active:hover { color: var(--cog-ink); }
+  .cog-nav-tree-item:hover .cog-nav-tree-branch { background: color-mix(in srgb, var(--nav-muted) 55%, transparent); }
+  html .cog-nav-signout-button:hover { color: var(--nav-muted); }
+}
+
+/* Touch tablets with the sidebar (900px and up): the sign-in field and button get thumb-sized
+   48px targets and 16px type, the same as phones and portrait tablets. */
+@media (pointer: coarse) and (min-width: 900px) {
+  html .lp-login-input-row input { height: 48px; font-size: 16px; }
+  html .lp-login-input-row button { height: 48px; min-height: 48px; }
+  html .lp-login-text-button { min-height: 44px; }
+}
+
+/* Sign-in sits clear of the home indicator and notches on every device. */
+@media (max-width: 899px) {
+  .lp-login-page .lp-login-terminal {
+    padding-bottom: calc(40px + var(--safe-bottom));
+  }
+}
+
+@media (pointer: coarse) {
+  html .lp-login-text-button { min-height: 44px; }
+}

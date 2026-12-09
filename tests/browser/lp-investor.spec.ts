@@ -8,7 +8,7 @@ test("my position requires a session", async ({ page }) => {
     await expect(page).toHaveURL(/\/lp-login/);
   }
   await page.goto("/lp-login");
-  await expect(page.getByLabel("Email")).toBeVisible();
+  await expect(page.getByRole("textbox", { name: "Email", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: /Get sign-in link/ })).toBeVisible();
   const buttonBefore = await page.getByRole("button", { name: /Get sign-in link/ }).boundingBox();
   await page.locator("#lp-email").evaluate((el) => el.removeAttribute("required"));
@@ -18,7 +18,8 @@ test("my position requires a session", async ({ page }) => {
   expect(buttonBefore).not.toBeNull();
   expect(buttonAfter).not.toBeNull();
   expect(Math.abs(buttonAfter!.y - buttonBefore!.y)).toBeLessThanOrEqual(1);
-  await expect(page.getByRole("link", { name: /back/i })).toHaveAttribute("href", "/");
+  // No Back link: the shared sidebar/header provides navigation.
+  await expect(page.locator(".lp-login-back")).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Access password" })).toHaveCount(0);
   await expect(page.getByLabel("Access password")).toHaveCount(0);
 });
@@ -50,24 +51,24 @@ async function expectThemeFavicons(page: Page, theme: "dark" | "light") {
 }
 
 
-test("the login loader stays centered under the logo", async ({ page }) => {
+test("the login loader stays centered in the email field", async ({ page }) => {
   await page.route("**/api/lp/magic", async (route) => {
     await new Promise((resolve) => setTimeout(resolve, 30_000));
     await route.abort();
   });
   await page.goto("/lp-login");
-  await page.getByLabel("Email").fill("someone@example.com");
+  await page.getByRole("textbox", { name: "Email", exact: true }).fill("someone@example.com");
   await page.getByRole("button", { name: /Get sign-in link/ }).click();
   const loader = page.getByRole("status", { name: "Sending sign-in link" });
   await expect(loader).toBeVisible();
-  const logo = page.getByRole("link", { name: "Machine Spirit Capital home" });
-  const logoBox = await logo.boundingBox();
+  // The loader replaces the "Get sign-in link" label inside the submit button.
+  const buttonBox = await page.locator(".lp-login-input-row button[type=submit]").boundingBox();
   const loaderBox = await loader.boundingBox();
-  expect(logoBox).not.toBeNull();
+  expect(buttonBox).not.toBeNull();
   expect(loaderBox).not.toBeNull();
-  const logoCenter = logoBox!.x + logoBox!.width / 2;
+  const buttonCenter = buttonBox!.x + buttonBox!.width / 2;
   const loaderCenter = loaderBox!.x + loaderBox!.width / 2;
-  expect(Math.abs(loaderCenter - logoCenter)).toBeLessThanOrEqual(2);
+  expect(Math.abs(loaderCenter - buttonCenter)).toBeLessThanOrEqual(3);
 });
 
 test("defaults to dark theme, swaps a matching favicon on toggle, and remembers the choice", async ({ page }) => {
@@ -103,10 +104,10 @@ test("first paint is already dark, before any client script hydrates", async ({ 
 
 test("email sign-in never reveals whether an address is an LP", async ({ page }) => {
   await page.goto("/lp-login");
-  await page.getByLabel("Email").fill("not-an-lp@example.com");
+  await page.getByRole("textbox", { name: "Email", exact: true }).fill("not-an-lp@example.com");
   await page.getByRole("button", { name: /Get sign-in link/ }).click();
-  await expect(page.getByRole("status")).toHaveText("Check your email.");
-  await expect(page.getByLabel("Email")).toHaveCount(0);
+  await expect(page.locator(".lp-login-sent .lp-login-status")).toHaveText("Check your email.");
+  await expect(page.getByRole("textbox", { name: "Email", exact: true })).toHaveCount(0);
 });
 
 test("allowlist accepts only exact machinespirit.com addresses and rejects lookalikes", () => {

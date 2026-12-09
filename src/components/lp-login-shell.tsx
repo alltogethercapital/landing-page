@@ -1,20 +1,16 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
-import { LogoMark } from "@/components/cognition-layout";
+import { CognitionPage } from "@/components/cognition-layout";
+import { SiteNav } from "@/components/site-nav";
 
+/** The sign-in page sits inside the normal site layout: shared sidebar on desktop, shared header and drawer on mobile. */
 export function LpLoginShell({ children }: { children: ReactNode }) {
   return (
-    <main className="lp-login-page">
-      <Link href="/" className="lp-login-back">
-        ← Back
-      </Link>
+    <CognitionPage className="lp-login-page">
+      <SiteNav />
       <div className="lp-login-terminal">
-        <Link href="/" className="lp-login-mark" aria-label="Machine Spirit Capital home">
-          <LogoMark />
-        </Link>
         <h1 className="sr-only">Investor portal.</h1>
         {children}
       </div>
-    </main>
+    </CognitionPage>
   );
 }
