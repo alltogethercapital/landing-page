@@ -99,7 +99,7 @@ test("portal phone nav lives in the shared menu drawer with 44px targets", async
   await page.goto("/lp?view=fund&theme=light");
   await page.getByRole("button", { name: "Open menu" }).click();
   const group = page.locator(".cog-nav-group--mobile");
-  await expect(group.locator(".cog-nav-group-label")).toHaveText("LP Portal");
+  await expect(group.locator(".cog-nav-group-label")).toHaveText("LP Portal/");
   const links = group.locator("a, button");
   expect(await links.count()).toBeGreaterThan(2);
   for (const link of await links.all()) {

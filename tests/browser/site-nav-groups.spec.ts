@@ -19,7 +19,7 @@ test("signed in: the portal tabs sit in the main sidebar as their own group", as
   await page.goto("/lp/financials?theme=light");
   const nav = page.locator(".cog-desktop-nav");
   await expect(nav.locator(".cog-nav-links a")).toHaveText(PUBLIC_LINKS);
-  await expect(nav.locator(".cog-nav-group-label")).toHaveText("LP Portal");
+  await expect(nav.locator(".cog-nav-group-label")).toHaveText("LP Portal/");
   await expect(nav.locator(".cog-nav-group nav a")).toHaveText(["Portfolio", "Financials", "Investor Updates"]);
   await expect(nav.getByRole("button", { name: "Sign out" })).toBeVisible();
   // One active marker across both groups.
@@ -62,4 +62,35 @@ test("small portal windows never overlap the view-as label or clip the performan
       expect(overflow.over <= 1 || overflow.scrolls).toBe(true);
     }
   }
+});
+
+test("signed in: the portal group is a terminal tree and Sign out sits below the mail and X icons", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await signInToFund(page);
+  await page.goto("/lp/financials?theme=light");
+  const nav = page.locator(".cog-desktop-nav");
+  const tree = nav.locator(".cog-nav-tree");
+  await expect(tree.locator(".cog-nav-tree-branch")).toHaveCount(3);
+  // Indented: the item text starts to the right of the tree trunk.
+  const label = await tree.locator(".cog-nav-tree-label").first().boundingBox();
+  const header = await nav.locator(".cog-nav-group-label").boundingBox();
+  expect(label!.x).toBeGreaterThan(header!.x + 12);
+  // Sign out is not in the portal list; it follows the contact icons.
+  await expect(tree.getByRole("button", { name: "Sign out" })).toHaveCount(0);
+  const contacts = await nav.locator(".cog-nav-contacts").boundingBox();
+  const signOut = await nav.getByRole("button", { name: "Sign out" }).boundingBox();
+  expect(signOut!.y).toBeGreaterThan(contacts!.y + contacts!.height - 1);
+});
+
+test("mobile drawer: the same tree, with Sign out at the bottom", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await signInToFund(page);
+  await page.goto("/lp?view=fund&theme=dark");
+  await page.getByRole("button", { name: "Open menu" }).click();
+  const drawer = page.locator(".cog-mobile-menu");
+  await expect(drawer.locator(".cog-nav-group-label")).toHaveText("LP Portal/");
+  await expect(drawer.locator(".cog-nav-tree-branch")).toHaveCount(3);
+  const contacts = await drawer.locator(".cog-nav-contacts").boundingBox();
+  const signOut = await drawer.getByRole("button", { name: "Sign out" }).boundingBox();
+  expect(signOut!.y).toBeGreaterThan(contacts!.y + contacts!.height - 1);
 });

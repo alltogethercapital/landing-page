@@ -123,7 +123,7 @@ export function LpPortalViews({
             <button type="button" aria-pressed={view === "me"} onClick={() => select("me")}>My position</button>
             <button type="button" aria-pressed={view === "fund"} onClick={() => select("fund")}>Fund</button>
           </div>
-          {viewAs && viewAs.lps.length > 0 ? (
+          {viewAs && viewAs.lps.length > 0 && view === "me" ? (
             <LpViewAsPicker
               lps={viewAs.lps}
               current={viewAs.current}

@@ -147,11 +147,11 @@ function PortalGroup({
     );
   }
   return (
-    <div className={cn("cog-nav-group", `cog-nav-group--${variant}`)}>
+    <div className={cn("cog-nav-group", `cog-nav-group--${variant}`, "cog-nav-group--tree")}>
       <p className="cog-nav-group-label" id={`cog-nav-portal-${variant}`}>
-        LP Portal
+        LP Portal/
       </p>
-      <nav aria-labelledby={`cog-nav-portal-${variant}`}>
+      <nav aria-labelledby={`cog-nav-portal-${variant}`} className="cog-nav-tree">
         {PORTAL_LINKS.map((item) => {
           const active = activeHref === item.href;
           return (
@@ -163,19 +163,25 @@ function PortalGroup({
                 onSelect(item.href);
                 onNavigate?.();
               }}
-              className={cn(linkClass, active && "is-active")}
+              className={cn(linkClass, "cog-nav-tree-item", active && "is-active")}
             >
-              {item.label}
+              <span className="cog-nav-tree-branch" aria-hidden="true" />
+              <span className="cog-nav-tree-label">{item.label}</span>
             </NavLink>
           );
         })}
       </nav>
-      <form action="/api/lp/logout" method="post" className="cog-nav-signout">
-        <button type="submit" className={cn(linkClass, "cog-nav-signout-button")}>
-          Sign out
-        </button>
-      </form>
     </div>
+  );
+}
+
+function SignOut({ variant }: { variant: "desktop" | "mobile" }) {
+  return (
+    <form action="/api/lp/logout" method="post" className={cn("cog-nav-signout", `cog-nav-signout--${variant}`)}>
+      <button type="submit" className="cog-nav-signout-button">
+        Sign out
+      </button>
+    </form>
   );
 }
 
@@ -366,6 +372,7 @@ export function SiteNav({
         />
 
         <ContactLinks />
+        {signedIn && <SignOut variant="desktop" />}
       </aside>
 
       <div
@@ -426,6 +433,7 @@ export function SiteNav({
               onNavigate={() => closeMenu()}
             />
             <ContactLinks onClick={() => closeMenu()} />
+            {signedIn && <SignOut variant="mobile" />}
           </div>
         )}
       </div>
