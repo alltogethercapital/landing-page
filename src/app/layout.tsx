@@ -122,10 +122,10 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: SITE_FAVICONS.dark.svg, type: "image/svg+xml" },
-      { url: SITE_FAVICONS.dark.png, sizes: "32x32", type: "image/png" },
+      { url: SITE_FAVICONS.light.svg, type: "image/svg+xml" },
+      { url: SITE_FAVICONS.light.png, sizes: "32x32", type: "image/png" },
     ],
-    apple: { url: SITE_FAVICONS.dark.apple, sizes: "180x180" },
+    apple: { url: SITE_FAVICONS.light.apple, sizes: "180x180" },
   },
 };
 
@@ -140,7 +140,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-site-theme="dark"
+      data-site-theme="light"
       suppressHydrationWarning
       className={`${atlasTypewriter.variable} h-full antialiased`}
     >

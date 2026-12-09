@@ -71,21 +71,21 @@ test("the login loader stays centered in the email field", async ({ page }) => {
   expect(Math.abs(loaderCenter - buttonCenter)).toBeLessThanOrEqual(3);
 });
 
-test("defaults to dark theme, swaps a matching favicon on toggle, and remembers the choice", async ({ page }) => {
+test("defaults to light theme, swaps a matching favicon on toggle, and remembers the choice", async ({ page }) => {
   await page.goto("/lp-login");
-  await expect(page.locator("html")).toHaveAttribute("data-site-theme", "dark");
-  await expectThemeFavicons(page, "dark");
-  await page.getByRole("button", { name: /Switch to light mode/ }).click();
   await expect(page.locator("html")).toHaveAttribute("data-site-theme", "light");
   await expectThemeFavicons(page, "light");
-  await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-site-theme", "light");
   await page.getByRole("button", { name: /Switch to dark mode/ }).click();
   await expect(page.locator("html")).toHaveAttribute("data-site-theme", "dark");
   await expectThemeFavicons(page, "dark");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-site-theme", "dark");
+  await page.getByRole("button", { name: /Switch to light mode/ }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-site-theme", "light");
+  await expectThemeFavicons(page, "light");
 });
 
-test("first paint is already dark, before any client script hydrates", async ({ browser }) => {
+test("first paint is already light, before any client script hydrates", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: true });
   const page = await context.newPage();
   const themes: string[] = [];
@@ -97,9 +97,14 @@ test("first paint is already dark, before any client script hydrates", async ({ 
     }).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-site-theme"] });
   });
   await page.goto("/");
-  await expect(page.locator("html")).toHaveAttribute("data-site-theme", "dark");
-  expect(themes.filter((theme) => theme !== "dark")).toEqual([]);
+  await expect(page.locator("html")).toHaveAttribute("data-site-theme", "light");
+  expect(themes.filter((theme) => theme !== "light")).toEqual([]);
   await context.close();
+});
+
+test("?theme= still overrides the light default", async ({ page }) => {
+  await page.goto("/?theme=dark");
+  await expect(page.locator("html")).toHaveAttribute("data-site-theme", "dark");
 });
 
 test("email sign-in never reveals whether an address is an LP", async ({ page }) => {
