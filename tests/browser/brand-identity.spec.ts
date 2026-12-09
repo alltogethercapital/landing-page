@@ -40,7 +40,14 @@ test("aligns the two-line group wordmark with the desktop navigation", async ({ 
   expect(alignment.symbolRight).toBeLessThan(alignment.wordmarkLeft);
 });
 
-test("uses the stepped film-grain background across public pages", async ({ page }) => {
+test("uses a random TV-static background that repaints in place across public pages", async ({ page }) => {
+  const hashGrain = () =>
+    page.locator(".site-grain--background .site-grain-film").evaluate((canvas: HTMLCanvasElement) => {
+      const data = canvas.getContext("2d")!.getImageData(0, 0, canvas.width, canvas.height).data;
+      let hash = 0;
+      for (let index = 0; index < data.length; index += 16) hash = (hash * 31 + data[index] + data[index + 3]) | 0;
+      return hash;
+    });
   for (const route of ["/", "/companies", "/founders", "/updates"]) {
     await page.goto(route);
     await expect(page.locator("html")).toHaveAttribute("data-site-theme", "dark");
@@ -49,18 +56,10 @@ test("uses the stepped film-grain background across public pages", async ({ page
     await expect.poll(() => grain.evaluate((canvas: HTMLCanvasElement) => canvas.width)).toBeGreaterThan(1);
     const style = await grain.evaluate((element) => {
       const computed = window.getComputedStyle(element);
-      return {
-        animationName: computed.animationName,
-        animationDuration: computed.animationDuration,
-        animationTimingFunction: computed.animationTimingFunction,
-        opacity: computed.opacity,
-      };
+      return { animationName: computed.animationName, transform: computed.transform, opacity: computed.opacity };
     });
-    expect(style).toEqual({
-      animationName: "site-grain-shift",
-      animationDuration: "1.25s",
-      animationTimingFunction: "steps(10)",
-      opacity: "0.1",
-    });
+    expect(style).toEqual({ animationName: "none", transform: "none", opacity: "0.1" });
+    const first = await hashGrain();
+    await expect.poll(hashGrain).not.toBe(first);
   }
 });
