@@ -344,11 +344,11 @@ const q4 = feeQuarters[2];
 const residualDeposits = round2(investmentsCost - BANKED_CAPITAL);
 const TIPS: Record<LpStatement["key"], Record<string, string>> = {
   "balance-sheet": {
-    [`Fund-purchased investments (cost ${whole(investmentsCost)})`]: `Cost incl. deal & platform fees: ${w(BANKED_CAPITAL)} of LP capital + ${w(residualDeposits)} of the ${w(expenseDeposits)} expense deposits (not LP capital). Cash ${w(cashTotal)} holds the rest, incl. the ${w(unfundedCost)} committed to T3 Code and Abstract.`,
+    [`Fund-purchased investments (cost ${whole(investmentsCost)})`]: `Cost incl. deal & platform fees: ${w(BANKED_CAPITAL)} of LP capital + ${w(residualDeposits)} of the ${w(expenseDeposits)} expense deposits (not LP capital). Cash ${w(cashTotal)} holds the rest, incl. the ${w(unfundedCost)} committed to T3 Code, Abstract and Nous Research.`,
     ...Object.fromEntries(investmentsByRoute.map((item) => [item.route, `${item.count} position${item.count === 1 ? "" : "s"} · cost ${exact(item.cost)} · value ${exact(item.fairValue)}`])),
     "Investments at value": `Each position: cost × latest post-money ÷ entry post-money (ASC 820); no newer round = cost.`,
     "Gifted positions, at value": `${giftDetail}. $0 cost, at fair value; excluded from AUM, Projected, unrealized gain and fund totals.`,
-    "Cash": `Banks ${exact(CASH.chase + CASH.angellist + CASH.fidelity)} + ${w(countedNotBanked)} contributed 2026-11-30 and 2026-12-01, counted as received. Includes ${w(unfundedCost)} committed to T3 Code and Abstract.`,
+    "Cash": `Banks ${exact(CASH.chase + CASH.angellist + CASH.fidelity)} + ${w(countedNotBanked)} contributed 2026-11-30 and 2026-12-01, counted as received. Includes ${w(unfundedCost)} committed to T3 Code, Abstract and Nous Research.`,
     "Total assets": `Fund investments ${w(investmentsFairValue)} + cash ${w(cashTotal)}. Gifts not included.`,
     "Expense deposits": `For accounting & expenses; not LP capital, not AUM: ${EXPENSE_DEPOSITS.map((item) => `${item.source} ${exact(item.amount)}`).join(" · ")}.`,
     "Due to manager (Joint Chancellery)": `Fee ${exact(managementFee)} (§4.6) + JC fund expenses ${exact(managerPaidExpenses)} (§3.8); unpaid.`,

@@ -789,4 +789,16 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-11-25", title: "Announces $2.5M pre-seed led by HF0", source: "The Robotics Media", url: "https://theroboticsmedia.com/article/abstract-2-5m-preseed-cloud-ai-robot-gpu" },
     ],
   },
+  "Nous Research": {
+    sector: "AI / open-source models and agents",
+    lastReviewed: "2026-12-08",
+    rounds: [
+      { date: "2026-10-07", round: "Series B ($1.5B valuation)", raised: 90 * M, lead: "Robot Ventures", sourceUrl: "https://techcrunch.com/2026/10/07/nous-research-confirms-it-hit-1-5b-valuation-launches-ai-agents-for-business-users/" },
+      { date: "2026-12-08", round: "Common secondary", ours: true, sourceUrl: "https://nousresearch.com/" },
+    ],
+    news: [
+      { date: "2026-10-07", title: "Raises $90M Series B at a $1.5B valuation, launches Hermes for Businesses", source: "TechCrunch", url: "https://techcrunch.com/2026/10/07/nous-research-confirms-it-hit-1-5b-valuation-launches-ai-agents-for-business-users/" },
+      { date: "2026-10-12", title: "Sidley represents Nous Research in $90M Series B", source: "Sidley Austin", url: "https://www.sidley.com/en/newslanding/newsannouncements/2026/10/sidley-represents-nous-research-in-us-90-million-series-b-financing" },
+    ],
+  },
 };
