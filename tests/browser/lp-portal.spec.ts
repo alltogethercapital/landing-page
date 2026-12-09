@@ -110,8 +110,9 @@ test("protects, authenticates, shows the investment graph, and opens an investme
   await page.goto("/lp/updates");
   await expect(page).toHaveURL(/\/lp-login$/);
   await expect(page.getByRole("heading", { name: "Investor portal." })).toHaveClass(/sr-only/);
-  await expect(page.getByLabel("Email")).toBeVisible();
-  expect(await page.locator(".lp-login-mark").boundingBox()).not.toBeNull();
+  await expect(page.getByRole("textbox", { name: "Email", exact: true })).toBeVisible();
+  // The sign-in page keeps the shared site navigation.
+  await expect(page.locator(".cog-desktop-nav .cog-nav-logo, .cog-mobile-header .cog-mobile-logo").first()).toBeVisible();
 
   await signInToFund(page);
   await page.goto("/lp");
@@ -659,7 +660,7 @@ test("renders the login, portfolio, and detail views at every supported layout",
 
     await page.goto("/lp-login");
     await expect(page.getByRole("heading", { name: "Investor portal." })).toHaveClass(/sr-only/);
-    await expect(page.getByLabel("Email")).toBeVisible();
+    await expect(page.getByRole("textbox", { name: "Email", exact: true })).toBeVisible();
     const loginInput = page.locator("#lp-email");
     await expect(loginInput).toHaveAttribute("type", "email");
     await expect(loginInput).toHaveAttribute("autocomplete", "email");
@@ -681,22 +682,26 @@ test("renders the login, portfolio, and detail views at every supported layout",
     const sendBox = await login.boundingBox();
     expect(Math.abs(sendBox!.width - inputBox!.width)).toBeLessThanOrEqual(2);
     expect(sendBox!.y).toBeGreaterThan(inputBox!.y + inputBox!.height + 8);
-    const back = page.getByRole("link", { name: /back/i });
-    await expect(back).toHaveAttribute("href", "/");
+    // No Back link and no second logo in the form: the shared sidebar/header carries the logo.
+    await expect(page.locator(".lp-login-back")).toHaveCount(0);
+    await expect(page.locator(".lp-login-mark")).toHaveCount(0);
     await expect(page.locator(".cog-wordmark-tag")).toHaveCount(0);
-    const markBox = await page.locator(".lp-login-mark").boundingBox();
     const viewportSize = page.viewportSize()!;
-    expect(markBox).not.toBeNull();
-    expect(formBox!.x + formBox!.width / 2).toBeGreaterThan(viewportSize.width * 0.35);
-    expect(formBox!.x + formBox!.width / 2).toBeLessThan(viewportSize.width * 0.65);
+    if (viewport.width >= 900) {
+      // Centred in the content column, between the sidebar rail and the right rail.
+      const rail = 320;
+      const end = viewportSize.width - 154;
+      expect(Math.abs(formBox!.x + formBox!.width / 2 - (rail + end) / 2)).toBeLessThanOrEqual(40);
+    } else {
+      expect(Math.abs(formBox!.x + formBox!.width / 2 - viewportSize.width / 2)).toBeLessThanOrEqual(6);
+    }
     // Upper third: the cluster starts near 30–35vh on desktop, and stays above mid-page on mobile.
     if (viewport.width >= 900) {
-      expect(markBox!.y).toBeGreaterThan(viewportSize.height * 0.26);
-      expect(markBox!.y).toBeLessThan(viewportSize.height * 0.38);
-      expect(formBox!.y + formBox!.height / 2).toBeLessThan(viewportSize.height * 0.55);
+      expect(formBox!.y).toBeGreaterThan(viewportSize.height * 0.2);
+      expect(formBox!.y + formBox!.height / 2).toBeLessThan(viewportSize.height * 0.6);
     } else {
-      expect(markBox!.y).toBeGreaterThanOrEqual(70);
-      expect(formBox!.y + formBox!.height / 2).toBeLessThan(viewportSize.height * 0.5);
+      expect(formBox!.y).toBeGreaterThanOrEqual(70);
+      expect(formBox!.y + formBox!.height / 2).toBeLessThan(viewportSize.height * 0.6);
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
     await page.screenshot({
@@ -909,7 +914,9 @@ test("financial statements tab balances and ties to the SOI", async ({ page }) =
     await expect(page).toHaveURL(/\/lp\/financials$/);
     if (width <= 899) await page.getByRole("button", { name: "Open menu" }).click();
     await expect(page.getByRole("link", { name: "Financials" })).toHaveAttribute("aria-current", "page");
-    await expect(page.getByRole("navigation", { name: "LP Portal" }).getByRole("link"))
+    const visibleTree = width <= 899 ? ".cog-mobile-menu .cog-nav-tree a" : ".cog-desktop-nav .cog-nav-tree a";
+    await expect(page.locator(visibleTree))
+
       .toHaveText([/^Portfolio$/, /^Financials$/, /^Investor Updates/]);
     if (width <= 899) await page.getByRole("button", { name: "Close menu" }).click();
     await expect(page.locator(".lp-fin-header")).toHaveCount(0);

@@ -449,13 +449,31 @@ html { -webkit-text-size-adjust: 100%; }
   }
 }
 
-/* Transparent mobile bar: a tight halo in the page colour keeps the logo and controls
-   readable when content scrolls beneath them, without a fill or blur on the bar itself. */
+/* Transparent mobile bar at rest. Once the page scrolls, a soft fade in the page colour
+   appears behind the bar only, so content passing beneath never runs through the logo. */
 @media (max-width: 899px) {
-  .cog-mobile-header .cog-wordmark,
-  .cog-mobile-header .cog-mobile-menu-button,
-  .cog-search-trigger,
-  .site-theme-toggle {
-    filter: drop-shadow(0 0 1.5px var(--cog-bg)) drop-shadow(0 0 4px var(--cog-bg)) drop-shadow(0 0 8px var(--cog-bg));
+  .cog-mobile-header::before {
+    position: absolute;
+    inset: 0 0 -40px 0;
+    z-index: -1;
+    /* Solid page colour over the bar itself, then a soft tail below it, so text and
+       the moving background texture never show through the logo or controls. */
+    background: linear-gradient(
+      to bottom,
+      var(--cog-bg) 0%,
+      var(--cog-bg) calc(100% - 40px),
+      color-mix(in srgb, var(--cog-bg) 70%, transparent) calc(100% - 22px),
+      transparent 100%
+    );
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 40px), transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 40px), transparent 100%);
+    opacity: 0;
+    pointer-events: none;
+    content: "";
+    transition: opacity 220ms ease;
   }
+  .cog-mobile-nav.is-scrolled .cog-mobile-header::before { opacity: 1; }
+  .cog-mobile-nav[aria-modal="true"] .cog-mobile-header::before { opacity: 0; }
 }
