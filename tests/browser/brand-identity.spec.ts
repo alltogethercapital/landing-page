@@ -40,31 +40,27 @@ test("aligns the two-line group wordmark with the desktop navigation", async ({ 
   expect(alignment.symbolRight).toBeLessThan(alignment.wordmarkLeft);
 });
 
-test("uses the animated static background across public pages", async ({ page }) => {
-  await page.goto("/");
-  const themeColor = page.locator('meta[name="theme-color"]');
-  await expect(themeColor).toHaveAttribute("content", "#f1efe9");
-  await page.locator(".cog-theme-toggle").click();
-  await expect(themeColor).toHaveAttribute("content", "#0f0f0e");
-
+test("uses the stepped film-grain background across public pages", async ({ page }) => {
   for (const route of ["/", "/companies", "/founders", "/updates"]) {
     await page.goto(route);
-    const staticStyle = await page.locator(".cog-page").evaluate((element) => {
-      const style = window.getComputedStyle(element, "::after");
+    await expect(page.locator("html")).toHaveAttribute("data-site-theme", "dark");
+    const grain = page.locator(".site-grain--background .site-grain-film");
+    await expect(grain).toHaveCount(1);
+    await expect.poll(() => grain.evaluate((canvas: HTMLCanvasElement) => canvas.width)).toBeGreaterThan(1);
+    const style = await grain.evaluate((element) => {
+      const computed = window.getComputedStyle(element);
       return {
-        animationName: style.animationName,
-        animationDuration: style.animationDuration,
-        animationTimingFunction: style.animationTimingFunction,
-        backgroundImage: style.backgroundImage,
-        opacity: style.opacity,
+        animationName: computed.animationName,
+        animationDuration: computed.animationDuration,
+        animationTimingFunction: computed.animationTimingFunction,
+        opacity: computed.opacity,
       };
     });
-
-    expect(staticStyle.animationName).toBe("cog-signal-static");
-    expect(staticStyle.animationDuration).toBe("60s");
-    expect(staticStyle.animationTimingFunction).toBe("ease-in-out");
-    expect(staticStyle.backgroundImage).toContain("machine-spirit-static-noise.png");
-    expect(staticStyle.opacity).toBe("0.22");
-    await expect(page.getByRole("group", { name: "Background style" })).toHaveCount(0);
+    expect(style).toEqual({
+      animationName: "site-grain-shift",
+      animationDuration: "1.25s",
+      animationTimingFunction: "steps(10)",
+      opacity: "0.1",
+    });
   }
 });
