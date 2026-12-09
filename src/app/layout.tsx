@@ -20,6 +20,7 @@ import "./portfolio-grid.css";
 import "./cohesion.css";
 import "./msc-table.css";
 import "./responsive.css";
+import "./site-nav-groups.css";
 
 const atlasTypewriter = localFont({
   variable: "--font-atlas-typewriter",

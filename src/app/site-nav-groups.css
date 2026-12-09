@@ -1,0 +1,116 @@
+/* One sidebar for the whole site: public links first, then the LP Portal as its own group.
+   Logo: the lettering shares the links' left edge; the wing sits to its right. */
+
+/* ---------- Logo ---------- */
+.cog-wordmark { flex-direction: row-reverse; }
+
+.cog-desktop-nav .cog-wordmark-symbol {
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Scrolled: the lettering wipes away and the wing slides left into its place. */
+.cog-desktop-nav.is-condensed .cog-wordmark-symbol {
+  transform: translateX(calc(-1 * (160px + 9px)));
+  transition-duration: 320ms;
+}
+
+.cog-desktop-nav.is-condensed .cog-nav-logo:is(:hover, :focus-visible) .cog-wordmark-symbol {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cog-desktop-nav .cog-wordmark-symbol { transition: none; }
+}
+
+/* ---------- LP Portal group ---------- */
+.cog-nav-group {
+  position: relative;
+  align-self: stretch;
+  margin-top: 18px;
+  padding-top: 16px;
+}
+
+/* Hairline drawn as a background: the site zeroes every border width. */
+.cog-nav-group::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 164px;
+  max-width: 100%;
+  height: 1px;
+  background: var(--cog-line);
+  content: "";
+}
+
+.cog-nav-group nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.cog-nav-group-label {
+  margin: 0 0 6px;
+  color: var(--nav-muted);
+  font-family: var(--cog-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.cog-nav-signout { margin: 8px 0 0; }
+
+html .cog-nav-signout-button {
+  min-height: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--cog-support);
+  font-size: 13px;
+  letter-spacing: 0;
+  text-align: left;
+}
+
+.cog-nav-group--desktop + .cog-nav-contacts { margin-top: 22px; }
+
+/* ---------- Drawer ---------- */
+.cog-nav-group--mobile { margin-top: 28px; padding-top: 22px; }
+.cog-nav-group--mobile::before { width: 72px; }
+.cog-nav-group--mobile .cog-nav-group-label { margin-bottom: 8px; font-size: 12px; }
+.cog-nav-group--mobile nav { gap: 3px; }
+
+html .cog-nav-group--mobile .cog-mobile-menu-link {
+  min-height: 44px;
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+html .cog-nav-group--mobile .cog-nav-signout-button {
+  min-height: 44px;
+  font-size: 15px;
+}
+
+.cog-nav-group--mobile + .cog-nav-contacts { margin-top: 22px; }
+
+/* Short windows: the taller sidebar scrolls inside itself instead of running off screen. */
+@media (min-width: 900px) and (max-height: 700px) {
+  .cog-desktop-nav {
+    top: 28px;
+    box-sizing: border-box;
+    max-height: calc(100svh - 56px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+}
+
+/* The portal's `> *` stacking rule must not pull the shared sidebar out of fixed. */
+.lp-portal-page > .cog-desktop-nav {
+  position: fixed;
+  z-index: 30;
+}
+
+/* The lettering's first stroke sits ~1.5px inside its box; pull it flush with the link text. */
+@media (min-width: 900px) {
+  html .cog-nav-logo { margin-left: -1.5px; }
+}

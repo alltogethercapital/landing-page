@@ -7,6 +7,7 @@ import {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 import { LogoMark } from "@/components/cognition-layout";
@@ -21,6 +22,32 @@ function isNavItemActive(pathname: string, href: string) {
   if (href === "/lp" && pathname === "/lp-login") return true;
   return pathname === href || pathname.startsWith(`${href}/`);
 }
+
+/** The LP portal group: shown under the public links once someone is signed in. */
+const PORTAL_LINKS = [
+  { label: "Portfolio", href: "/lp" },
+  { label: "Financials", href: "/lp/financials" },
+  { label: "Investor Updates", href: "/lp/updates" },
+];
+const PUBLIC_NAV = NAV.filter((item) => item.href !== "/lp");
+const PORTAL_SIGN_IN = NAV.find((item) => item.href === "/lp") ?? {
+  label: "LP Portal",
+  href: "/lp",
+};
+
+function portalHrefFor(pathname: string) {
+  if (pathname.startsWith("/lp/updates")) return "/lp/updates";
+  if (pathname.startsWith("/lp/financials")) return "/lp/financials";
+  if (pathname === "/lp" || pathname.startsWith("/lp/")) return "/lp";
+  return null;
+}
+
+// Static public pages cannot read the session on the server. The Supabase auth cookie is a
+// hint only; the portal itself still checks access on every request.
+const AUTH_COOKIE = /(?:^|;\s*)sb-[^=;]*-auth-token(?:\.\d+)?=/;
+const subscribeNoop = () => () => {};
+const readSignedInHint = () => AUTH_COOKIE.test(document.cookie);
+const readServerHint = () => false;
 
 const OVERLAY_EVENT = "machine-spirit-overlay-open";
 // Separate thresholds keep the wordmark from flickering around a single scroll position.
@@ -86,10 +113,90 @@ function NavLink({
   );
 }
 
-export function SiteNav({ showLogo = false }: { showLogo?: boolean }) {
+function PortalGroup({
+  variant,
+  signedIn,
+  pathname,
+  activeHref,
+  onSelect,
+  onNavigate,
+}: {
+  variant: "desktop" | "mobile";
+  signedIn: boolean;
+  pathname: string;
+  activeHref: string | null;
+  onSelect: (href: string) => void;
+  onNavigate?: () => void;
+}) {
+  const linkClass = variant === "desktop" ? "cog-nav-link" : "cog-mobile-menu-link";
+  if (!signedIn) {
+    const active = isNavItemActive(pathname, PORTAL_SIGN_IN.href);
+    return (
+      <div className={cn("cog-nav-group", `cog-nav-group--${variant}`)}>
+        <nav aria-label="LP Portal">
+          <NavLink
+            href={PORTAL_SIGN_IN.href}
+            ariaCurrent={active ? "page" : undefined}
+            onClick={onNavigate}
+            className={cn(linkClass, active && "is-active")}
+          >
+            {PORTAL_SIGN_IN.label}
+          </NavLink>
+        </nav>
+      </div>
+    );
+  }
+  return (
+    <div className={cn("cog-nav-group", `cog-nav-group--${variant}`)}>
+      <p className="cog-nav-group-label" id={`cog-nav-portal-${variant}`}>
+        LP Portal
+      </p>
+      <nav aria-labelledby={`cog-nav-portal-${variant}`}>
+        {PORTAL_LINKS.map((item) => {
+          const active = activeHref === item.href;
+          return (
+            <NavLink
+              key={item.href}
+              href={item.href}
+              ariaCurrent={active ? "page" : undefined}
+              onClick={() => {
+                onSelect(item.href);
+                onNavigate?.();
+              }}
+              className={cn(linkClass, active && "is-active")}
+            >
+              {item.label}
+            </NavLink>
+          );
+        })}
+      </nav>
+      <form action="/api/lp/logout" method="post" className="cog-nav-signout">
+        <button type="submit" className={cn(linkClass, "cog-nav-signout-button")}>
+          Sign out
+        </button>
+      </form>
+    </div>
+  );
+}
+
+export function SiteNav({
+  showLogo = false,
+  portalSignedIn,
+}: {
+  showLogo?: boolean;
+  /** The LP layout passes true; public pages leave it to the cookie hint. */
+  portalSignedIn?: boolean;
+}) {
   void showLogo;
 
   const pathname = usePathname();
+  const cookieHint = useSyncExternalStore(subscribeNoop, readSignedInHint, readServerHint);
+  const signedIn = portalSignedIn ?? cookieHint;
+  // The clicked portal link turns active on the click itself, not after the server answers.
+  const [tapped, setTapped] = useState<{ from: string; href: string } | null>(null);
+  const portalActiveHref =
+    tapped && tapped.from === pathname ? tapped.href : portalHrefFor(pathname);
+  const selectPortal = (href: string) => setTapped({ from: pathname, href });
   const [menu, setMenu] = useState({ pathname, open: false });
   const open = menu.pathname === pathname && menu.open;
   const mobileNavRef = useRef<HTMLDivElement>(null);
@@ -235,7 +342,7 @@ export function SiteNav({ showLogo = false }: { showLogo?: boolean }) {
         </Link>
 
         <nav className="cog-nav-links" aria-label="Primary">
-          {NAV.map((item) => {
+          {PUBLIC_NAV.map((item) => {
             const active = isNavItemActive(pathname, item.href);
             return (
               <NavLink
@@ -249,6 +356,14 @@ export function SiteNav({ showLogo = false }: { showLogo?: boolean }) {
             );
           })}
         </nav>
+
+        <PortalGroup
+          variant="desktop"
+          signedIn={signedIn}
+          pathname={pathname}
+          activeHref={portalActiveHref}
+          onSelect={selectPortal}
+        />
 
         <ContactLinks />
       </aside>
@@ -287,7 +402,7 @@ export function SiteNav({ showLogo = false }: { showLogo?: boolean }) {
           <div id="site-mobile-menu" className="cog-mobile-menu">
             <SiteGrain className="site-grain--surface" />
             <nav className="cog-mobile-menu-links" aria-label="Primary">
-              {NAV.map((item) => {
+              {PUBLIC_NAV.map((item) => {
                 const active = isNavItemActive(pathname, item.href);
                 return (
                   <NavLink
@@ -301,8 +416,16 @@ export function SiteNav({ showLogo = false }: { showLogo?: boolean }) {
                   </NavLink>
                 );
               })}
-              <ContactLinks onClick={() => closeMenu()} />
             </nav>
+            <PortalGroup
+              variant="mobile"
+              signedIn={signedIn}
+              pathname={pathname}
+              activeHref={portalActiveHref}
+              onSelect={selectPortal}
+              onNavigate={() => closeMenu()}
+            />
+            <ContactLinks onClick={() => closeMenu()} />
           </div>
         )}
       </div>

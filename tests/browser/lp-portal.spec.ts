@@ -9,7 +9,12 @@ async function expectPerformanceTableFitsViewport(
   const view = wrap.locator(".lp-scroll-area-view");
   await expect(view).toBeVisible();
   expect(await view.evaluate((element) => element.scrollLeft)).toBe(0);
-  const fits = await view.evaluate((element) => element.scrollWidth <= element.clientWidth + 1);
+  // The table's own width decides; header-tip hit areas poking a few px past the frame do not clip.
+  const fits = await view.evaluate((element) => {
+    const style = getComputedStyle(element);
+    const inner = element.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    return (element.firstElementChild as HTMLElement).offsetWidth <= inner + 1;
+  });
   const name = page.locator(".lp-figure-table--marks tbody tr").filter({ hasText: "Anduril" }).getByRole("rowheader");
   const nameBox = await name.boundingBox();
   const wrapBox = await wrap.boundingBox();
@@ -156,7 +161,7 @@ test("protects, authenticates, shows the investment graph, and opens an investme
   await expect(summaryGrid.getByText("1.15×")).toHaveCount(0);
   await expect(summaryGrid.getByText("1.10×")).toHaveCount(0);
   await expect(page.getByText(/Projection as of 2026-08-18/i)).toHaveCount(0);
-  expect(await page.locator(".lp-portal-nav-logo").boundingBox()).not.toBeNull();
+  expect(await page.locator(".cog-nav-logo").boundingBox()).not.toBeNull();
   await expect(page.getByText(/not the fund's audited net asset value/i)).toHaveCount(0);
   await expect(page.getByText("Stripe", { exact: true }).filter({ visible: true })).toHaveCount(0);
   await expect(page.getByText("AngelList", { exact: true }).filter({ visible: true })).toHaveCount(0);
@@ -703,7 +708,10 @@ test("renders the login, portfolio, and detail views at every supported layout",
     await page.goto("/lp");
     await expect(page).toHaveURL(/\/lp$/);
     await expect(page.locator("#lp-portfolio-heading")).toHaveClass(/sr-only/);
+    // Below 900px the portal group lives in the shared menu drawer.
+    if (viewport.width <= 899) await page.getByRole("button", { name: "Open menu" }).click();
     await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
+    if (viewport.width <= 899) await page.getByRole("button", { name: "Close menu" }).click();
     const portfolioSections = page.getByRole("tablist", { name: "Portfolio sections" });
     await expect(portfolioSections.getByRole("tab", { name: "Investments", exact: true })).toHaveAttribute("aria-selected", "true");
     await expect(portfolioSections.getByRole("tab", { name: "Insights", exact: true })).toBeVisible();
@@ -727,7 +735,7 @@ test("renders the login, portfolio, and detail views at every supported layout",
     expect(summaryBox!.x).toBeGreaterThan(pageBox!.x);
     expect(summaryBox!.x + summaryBox!.width).toBeLessThanOrEqual(pageBox!.x + pageBox!.width + 1);
 
-    const navBox = await page.locator(".lp-portal-nav").boundingBox();
+    const navBox = await page.locator(viewport.width <= 899 ? ".cog-mobile-header" : ".cog-desktop-nav").boundingBox();
     expect(navBox).not.toBeNull();
     if (viewport.width <= 899) {
       expect(navBox!.height).toBeLessThanOrEqual(110);
@@ -806,10 +814,13 @@ test("renders the login, portfolio, and detail views at every supported layout",
       fullPage: true,
     });
 
+    if (viewport.width <= 899) await page.getByRole("button", { name: "Open menu" }).click();
     await page.getByRole("link", { name: "Investor Updates" }).click();
     await expect(page).toHaveURL(/\/lp\/updates$/);
     await expect(page.getByRole("heading", { name: "Investor Updates" })).toBeVisible();
+    if (viewport.width <= 899) await page.getByRole("button", { name: "Open menu" }).click();
     await expect(page.getByRole("link", { name: "Investor Updates" })).toHaveAttribute("aria-current", "page");
+    if (viewport.width <= 899) await page.getByRole("button", { name: "Close menu" }).click();
     await expect(page.getByRole("link", { name: /Beyond the Anthropocene: Betting Together on the Post-Labor AI Economy/ })).toBeVisible();
     if (viewport.width >= 1285) {
       const updateTitleLineCount = await page
@@ -854,6 +865,7 @@ test("renders the login, portfolio, and detail views at every supported layout",
 
     await page.getByRole("link", { name: "All investor updates", exact: true }).first().click();
     await expect(page).toHaveURL(/\/lp\/updates$/);
+    if (viewport.width <= 899) await page.getByRole("button", { name: "Open menu" }).click();
     await page.getByRole("link", { name: "Portfolio", exact: true }).click();
     await expect(page).toHaveURL(/\/lp$/);
 
@@ -892,11 +904,14 @@ test("financial statements tab balances and ties to the SOI", async ({ page }) =
     await expect(page).toHaveURL(/\/lp$/);
     await page.waitForLoadState("networkidle");
     await expect(page.getByRole("tab", { name: "Financials" })).toHaveCount(0);
-    await page.getByRole("navigation", { name: "Investor portal" }).getByRole("link", { name: "Financials" }).click();
+    if (width <= 899) await page.getByRole("button", { name: "Open menu" }).click();
+    await page.getByRole("navigation", { name: "LP Portal" }).getByRole("link", { name: "Financials" }).click();
     await expect(page).toHaveURL(/\/lp\/financials$/);
+    if (width <= 899) await page.getByRole("button", { name: "Open menu" }).click();
     await expect(page.getByRole("link", { name: "Financials" })).toHaveAttribute("aria-current", "page");
-    await expect(page.getByRole("navigation", { name: "Investor portal" }).getByRole("link"))
+    await expect(page.getByRole("navigation", { name: "LP Portal" }).getByRole("link"))
       .toHaveText([/^Portfolio$/, /^Financials$/, /^Investor Updates/]);
+    if (width <= 899) await page.getByRole("button", { name: "Close menu" }).click();
     await expect(page.locator(".lp-fin-header")).toHaveCount(0);
     await expect(page.locator(".lp-portal-home")).toHaveCount(0);
     const logo = page.getByRole("link", { name: "Machine Spirit Capital home" });

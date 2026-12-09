@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { redirect } from "next/navigation";
-import { LpPortalNav } from "@/components/lp-portal-nav";
+import { SiteNav } from "@/components/site-nav";
 import { hasValidLpSession } from "@/lib/lp-auth";
 
 export default async function LpLayout({ children }: { children: ReactNode }) {
@@ -8,7 +8,7 @@ export default async function LpLayout({ children }: { children: ReactNode }) {
 
   return (
     <main className="lp-portal-page min-h-screen">
-      <LpPortalNav />
+      <SiteNav portalSignedIn />
       {children}
     </main>
   );
