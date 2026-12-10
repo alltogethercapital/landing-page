@@ -213,6 +213,15 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "chroma": "mono",
     "opticalBoost": 1.4
   },
+  "/logos/svg/dyna-robotics.svg": {
+    "name": "DYNA Robotics",
+    "width": 338.714,
+    "height": 71.9543,
+    "aspect": 4.707349,
+    "tone": "dark",
+    "chroma": "mono",
+    "opticalBoost": 1
+  },
   "/logos/svg/datoric.svg": {
     "name": "Datoric",
     "width": 2361.35,

@@ -789,6 +789,19 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-11-25", title: "Announces $2.5M pre-seed led by HF0", source: "The Robotics Media", url: "https://theroboticsmedia.com/article/abstract-2-5m-preseed-cloud-ai-robot-gpu" },
     ],
   },
+  "DYNA Robotics": {
+    sector: "Robotics / physical AI",
+    lastReviewed: "2026-12-10",
+    rounds: [
+      { date: "2025-03", round: "Seed", raised: 23.5 * M, lead: "CRV, First Round Capital", sourceUrl: "https://www.prnewswire.com/news-releases/dyna-robotics-raises-120-million-to-advance-robotic-foundation-models-on-the-path-to-physical-artificial-general-intelligence-302556817.html" },
+      { date: "2025-09-15", round: "Series A", raised: 120 * M, lead: "RoboStrategy, CRV, First Round Capital", sourceUrl: "https://www.dyna.co/news/series-a" },
+      { date: "2026-12-10", round: "Series B", ours: true, sourceUrl: "https://www.dyna.co/" },
+    ],
+    news: [
+      { date: "2025-09-16", title: "Closes $120M funding round to scale its robotics foundation model", source: "The Robot Report", url: "https://www.therobotreport.com/dyna-robotics-closes-120m-funding-round-to-scale-robotics-foundation-model/" },
+      { date: "2025-09-15", title: "Raises $120M Series A led by RoboStrategy, CRV and First Round", source: "PR Newswire", url: "https://www.prnewswire.com/news-releases/dyna-robotics-raises-120-million-to-advance-robotic-foundation-models-on-the-path-to-physical-artificial-general-intelligence-302556817.html" },
+    ],
+  },
   Moritz: {
     sector: "Legal / AI-native law firm",
     lastReviewed: "2026-12-10",

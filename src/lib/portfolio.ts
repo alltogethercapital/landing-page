@@ -20,6 +20,7 @@ export type Company = {
 // (600px 2-col) and 228px at 14px (3-col min around 1381px). Hard budget:
 // 200px at 13.5px / 208px at 14px, leaving room for subpixel rounding.
 export const PORTFOLIO: Company[] = [
+  { name: "DYNA Robotics", href: "https://www.dyna.co/", sectors: ["Robotics", "AI"], blurb: "General-purpose robots for work", logo: "/logos/svg/dyna-robotics.svg" },
   { name: "Moritz", href: "https://moritzlegal.com/", sectors: ["AI", "Legal"], blurb: "AI-native law firm", logo: "/logos/svg/moritz.svg" },
   { name: "Nous Research", href: "https://nousresearch.com/", sectors: ["AI", "Research", "Software"], blurb: "Open-source models and agents", logo: "/logos/svg/nous-research.svg" },
   { name: "Abstract", href: "https://abstract.inc/", sectors: ["Robotics", "AI", "Infrastructure"], blurb: "Inference cloud for robots", logo: "/logos/svg/abstract.svg" },
