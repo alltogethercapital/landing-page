@@ -40,6 +40,14 @@ export const LP_COMPANY_UPDATES: Record<string, LpCompanyUpdate> = {
     sourceDate: "2026-11-27",
     kind: "current-status",
   },
+  "DYNA Robotics": {
+    headline: "Commercial-grade robots for hospitality, logistics and factories",
+    summary: "DYNA Robotics says it builds commercial-grade robots that complete end-to-end workflows in hospitality, logistics and factory operations. It closed a $120M Series A in September 2025. Machine Spirit's position is held at cost; no priced round of ours is marked.",
+    source: "DYNA Robotics",
+    sourceUrl: "https://www.dyna.co/",
+    sourceDate: "2026-12-10",
+    kind: "current-status",
+  },
   Moritz: {
     headline: "AI law firm for in-house teams",
     summary: "Moritz describes itself as an AI law firm for in-house teams: BigLaw attorneys handle commercial and corporate legal work the same day, at a flat fee agreed before work starts, and the company says it is trusted by 200+ in-house teams. Machine Spirit's position is held at cost; no priced round of ours is marked.",
