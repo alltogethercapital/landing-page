@@ -348,6 +348,15 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "chroma": "mono",
     "opticalBoost": 1
   },
+  "/logos/svg/moritz.svg": {
+    "name": "Moritz",
+    "width": 169.5,
+    "height": 194,
+    "aspect": 0.873711,
+    "tone": "dark",
+    "chroma": "mono",
+    "opticalBoost": 1
+  },
   "/logos/svg/nous-research.svg": {
     "name": "Nous Research",
     "width": 200,

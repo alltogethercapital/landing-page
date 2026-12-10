@@ -65,7 +65,7 @@ const CATEGORY_BY_CHRONOLOGY: Record<number, LetterAllocationCategory> = {
   51: "ai", 52: "applications", 53: "ai", 54: "ai", 55: "robotics",
   56: "robotics", 57: "applications", 58: "aerospace", 59: "energy", 60: "robotics",
   61: "robotics", 62: "applications", 63: "ai", 64: "applications",
-  65: "ai", 66: "ai", 68: "ai",
+  65: "ai", 66: "ai", 68: "ai", 69: "applications",
 };
 
 // Entry valuation as reported at the time of investment: the headline figure in

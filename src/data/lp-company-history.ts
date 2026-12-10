@@ -789,6 +789,18 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-11-25", title: "Announces $2.5M pre-seed led by HF0", source: "The Robotics Media", url: "https://theroboticsmedia.com/article/abstract-2-5m-preseed-cloud-ai-robot-gpu" },
     ],
   },
+  Moritz: {
+    sector: "Legal / AI-native law firm",
+    lastReviewed: "2026-12-10",
+    rounds: [
+      { date: "2026-05-05", round: "Seed", raised: 9 * M, lead: "Y Combinator, 20VC", sourceUrl: "https://www.moritzlegal.com/blog/moritz-raises-9m" },
+      { date: "2026-12-10", round: "Series A", ours: true, sourceUrl: "https://moritzlegal.com/" },
+    ],
+    news: [
+      { date: "2026-05-05", title: "Raises $9M seed round through its MSO Parlai, led by Y Combinator and 20VC", source: "Law.com", url: "https://www.law.com/legaltechnews/2026/05/05/mso-parlai-and-its-hybrid-law-firm-moritz-announce-9m-in-seed-funding/" },
+      { date: "2026-05-08", title: "AI-native law firm start-up Moritz secures $9m in seed funding round", source: "The Global Legal Post", url: "https://www.globallegalpost.com/news/ai-native-law-firm-start-up-moritz-secures-9m-in-seed-funding-round-533457054" },
+    ],
+  },
   "Nous Research": {
     sector: "AI / open-source models and agents",
     lastReviewed: "2026-12-08",
