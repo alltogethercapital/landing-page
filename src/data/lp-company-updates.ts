@@ -40,6 +40,14 @@ export const LP_COMPANY_UPDATES: Record<string, LpCompanyUpdate> = {
     sourceDate: "2026-11-27",
     kind: "current-status",
   },
+  Moritz: {
+    headline: "AI law firm for in-house teams",
+    summary: "Moritz describes itself as an AI law firm for in-house teams: BigLaw attorneys handle commercial and corporate legal work the same day, at a flat fee agreed before work starts, and the company says it is trusted by 200+ in-house teams. Machine Spirit's position is held at cost; no priced round of ours is marked.",
+    source: "Moritz",
+    sourceUrl: "https://www.moritzlegal.com/",
+    sourceDate: "2026-12-10",
+    kind: "current-status",
+  },
   "Nous Research": {
     headline: "Hermes Agent and a $90M Series B at $1.5B",
     summary: "Nous Research builds open-source AI: the Hermes model family, the self-hosted Hermes Agent, and the Nous Portal. It raised a $90 million Series B at a $1.5 billion valuation in October 2026, led by Robot Ventures with NVIDIA, Microsoft's M12, Samsung, Union Square Ventures, Y Combinator and Menlo Ventures, to build Hermes for Businesses. The fund committed $20,000 to common shares bought on the secondary market on December 8, 2026; funding is pending and the position is held at cost.",

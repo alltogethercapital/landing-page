@@ -2,14 +2,14 @@ import { expect, test } from "@playwright/test";
 import { signInToFund } from "./helpers/lp-session";
 
 // Fund-tab math ties to the Schedule of Investments (SOI, Drive):
-//   AUM 1,100,000 (all received) · fund cost 992,350.74 · undeployed 107,649.26 · H256 balance 112,000
-//   fund marks 1,122,378.43 (Anthropic $126.00 close Dec 4; Nous Research at cost). Gift fair value $45,246.64 is shown on
+//   AUM 1,100,000 (all received) · fund cost 1,012,350.74 · undeployed 87,649.26 · H256 balance 112,000
+//   fund marks 1,142,378.43 (Anthropic $126.00 close Dec 4; Nous Research and Moritz at cost). Gift fair value $45,246.64 is shown on
 //   the gift rows and excluded from Projected, unrealized gain and Multiple.
 //   Projected = fund marks + undeployed = AUM + unrealized gain = 1,230,027.69 · Multiple = 1.12×
 const AUM = 1_100_000;
-const FUND_COST = 992_350.74;
+const FUND_COST = 1_012_350.74;
 const UNDEPLOYED = AUM - FUND_COST;
-const MARKS = 1_122_378.43;
+const MARKS = 1_142_378.43;
 const PROJECTED = MARKS + UNDEPLOYED;
 const UNREALIZED = MARKS - FUND_COST; // fund-purchased gain only; gifts excluded
 
@@ -32,7 +32,7 @@ test("Fund tab: tiles, allocation and tables all tie to AUM and the SOI", async 
 
   // AUM tooltip spells the identity: funded + committed + uncommitted = AUM.
   const aumTip = (await page.locator("#lp-aum-tooltip").textContent()) ?? "";
-  expect(aumTip).toContain("funded $927,351 + committed, unfunded $65,000 + uncommitted $107,649");
+  expect(aumTip).toContain("funded $927,351 + committed, unfunded $85,000 + uncommitted $87,649");
 
   // Investments list: every fund row adds up to AUM, shares are of AUM.
   const rows = page.locator(".lp-company-allocation-view .lp-figure-bar-row:not(.lp-figure-bar-row--gift)");
@@ -44,7 +44,7 @@ test("Fund tab: tiles, allocation and tables all tie to AUM and the SOI", async 
   const undeployedRow = rows.filter({ hasText: "Undeployed" });
   await expect(undeployedRow).toHaveCount(1);
   expect(dollars(await undeployedRow.locator(".lp-figure-bar-amount").getAttribute("title"))).toBe(Math.round(UNDEPLOYED));
-  await expect(undeployedRow.locator(".lp-figure-bar-value")).toHaveText("9.8%");
+  await expect(undeployedRow.locator(".lp-figure-bar-value")).toHaveText("8.0%");
   await expect(undeployedRow.getByRole("link")).toHaveCount(0);
 
   // Gifts show fair value at mark, with no AUM share and no bar. Not in the AUM total above.
