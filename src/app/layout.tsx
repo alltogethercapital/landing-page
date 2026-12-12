@@ -7,7 +7,7 @@ import { buildSearchIndex } from "@/lib/search";
 import { SITE_FAVICONS, SITE_THEME_SCRIPT } from "@/lib/site-theme";
 import { pageTitle } from "@/lib/page-metadata";
 import { PageTransitions } from "@/components/page-transitions";
-import { BorderPickerGate } from "@/components/border-picker";
+import { SiteFrame } from "@/components/site-frame";
 import "./globals.css";
 import "./lp-release.css";
 import "./site-rails.css";
@@ -22,6 +22,7 @@ import "./cohesion.css";
 import "./msc-table.css";
 import "./responsive.css";
 import "./site-nav-groups.css";
+import "./site-frame.css";
 
 const atlasTypewriter = localFont({
   variable: "--font-atlas-typewriter",
@@ -153,7 +154,7 @@ export default function RootLayout({
         <PageTransitions />
         <SiteSearch index={buildSearchIndex()} />
         {children}
-        <BorderPickerGate />
+        <SiteFrame />
       </body>
     </html>
   );

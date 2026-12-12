@@ -1,0 +1,79 @@
+/* Smoked glass viewport frame (permanent). Desktop-only scroll thumb; the frame itself
+   shows at every width, same thickness, like Nous Research (their md breakpoint is 768px). */
+.msc-frame {
+  --msc-frame: 12px;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  contain: layout style;
+}
+.msc-frame *,
+.msc-frame *::before,
+.msc-frame *::after {
+  pointer-events: none;
+  box-sizing: border-box;
+}
+.msc-frame__glass {
+  position: absolute;
+  background: rgba(16, 18, 22, 0.34);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  backdrop-filter: blur(10px) saturate(1.2);
+}
+.msc-frame__top,
+.msc-frame__bottom {
+  left: 0;
+  right: 0;
+  height: var(--msc-frame);
+}
+.msc-frame__top { top: 0; }
+.msc-frame__bottom { bottom: 0; }
+.msc-frame__left,
+.msc-frame__right {
+  top: var(--msc-frame);
+  bottom: var(--msc-frame);
+  width: var(--msc-frame);
+}
+.msc-frame__left { left: 0; }
+.msc-frame__right { right: 0; }
+.msc-frame__edge {
+  position: absolute;
+  inset: var(--msc-frame);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6), 0 0 0 2px rgba(0, 0, 0, 0.18);
+}
+.msc-frame__rail {
+  position: absolute;
+  top: var(--msc-frame);
+  bottom: var(--msc-frame);
+  right: 4px;
+  width: 4px;
+  display: none;
+}
+.msc-frame__thumb {
+  --th: max(28px, calc(var(--r, 0.25) * 100%));
+  position: absolute;
+  left: 0;
+  width: 4px;
+  height: var(--th);
+  top: calc(var(--p, 0) * (100% - var(--th)));
+  background: rgba(255, 255, 255, 0.85);
+  opacity: 0;
+  will-change: top;
+}
+.msc-frame[data-ready="true"] .msc-frame__thumb { opacity: 1; }
+html[data-site-theme="dark"] .msc-frame__glass { background: rgba(160, 190, 200, 0.08); }
+html[data-site-theme="dark"] .msc-frame__edge {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28), 0 0 0 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Desktop: the frame's right edge carries the scroll thumb, so the native page scrollbar goes.
+   Mobile (<768px) keeps native (overlay) scrolling, as Nous does. */
+@media (min-width: 768px) {
+  html[data-site-theme] {
+    scrollbar-width: none !important;
+    scrollbar-gutter: auto !important;
+  }
+  html::-webkit-scrollbar { display: none; width: 0; height: 0; }
+  .msc-frame__rail { display: block; }
+}
+@media print { .msc-frame { display: none; } }
