@@ -7,6 +7,7 @@ import { buildSearchIndex } from "@/lib/search";
 import { SITE_FAVICONS, SITE_THEME_SCRIPT } from "@/lib/site-theme";
 import { pageTitle } from "@/lib/page-metadata";
 import { PageTransitions } from "@/components/page-transitions";
+import { BorderPickerGate } from "@/components/border-picker";
 import "./globals.css";
 import "./lp-release.css";
 import "./site-rails.css";
@@ -152,6 +153,7 @@ export default function RootLayout({
         <PageTransitions />
         <SiteSearch index={buildSearchIndex()} />
         {children}
+        <BorderPickerGate />
       </body>
     </html>
   );
