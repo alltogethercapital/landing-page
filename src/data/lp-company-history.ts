@@ -44,20 +44,20 @@ export type LpCompanyHistory = {
   news: LpCompanyNews[];
 };
 
-export const LP_COMPANY_HISTORY_REVIEWED = "2026-12-06";
+export const LP_COMPANY_HISTORY_REVIEWED = "2026-12-13";
 
 const K = 1_000;
 const M = 1_000_000;
 const B = 1_000_000_000;
-// Last full-file pass. Companies reviewed on 2026-12-06 set lastReviewed explicitly.
-const R = "2026-11-29";
+// Last full-file pass (every company reviewed on 2026-12-13).
+const R = "2026-12-13";
 
 // Keyed by the company name used in LP_INVESTMENTS. H256 LLC Series 3 looks
 // through to Anduril (its deployed allocation).
 export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
   Anthropic: {
     sector: "AI",
-    lastReviewed: "2026-12-06",
+    lastReviewed: R,
     rounds: [
       { date: "2021-05", round: "Series A", raised: 124 * M, lead: "Jaan Tallinn", sourceUrl: "https://www.useluminix.com/reports/company-overviews/anthropic-valuation-history" },
       { date: "2022-04", round: "Series B", raised: 580 * M, lead: "FTX", sourceUrl: "https://www.useluminix.com/reports/company-overviews/anthropic-valuation-history" },
@@ -69,11 +69,11 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-11-18", round: "IPO at $83/sh", lead: "Nasdaq: ANT", sourceUrl: "https://www.anthropic.com/news/anthropic-prices-initial-public-offering" },
     ],
     news: [
+      { date: "2026-12-11", title: "Closes at $121.64, down from $126.00", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
       { date: "2026-12-04", title: "Closes at $126.00, up from $91.88", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
       { date: "2026-11-27", title: "Closes at $91.88, above $83 IPO price", source: "Bloomberg", url: "https://www.bloomberg.com/news/articles/2026-11-27/anthropic-shares-jump-after-volatile-first-week-since-record-ipo" },
       { date: "2026-11-20", title: "ANT closes at $88.91 in AI sell-off", source: "CNBC", url: "https://www.cnbc.com/2026/11/20/anthropic-stock-ai-amd-nvidia.html" },
       { date: "2026-11-18", title: "IPO priced at $83; lists on Nasdaq as ANT", source: "Anthropic", url: "https://www.anthropic.com/news/anthropic-prices-initial-public-offering" },
-      { date: "2026-09-28", title: "Path from startup to record IPO", source: "Reuters", url: "https://www.reuters.com/technology/anthropics-path-ai-startup-industry-defining-ipo-2026-09-28/" },
     ],
   },
   "Summer Engine": {
@@ -175,6 +175,7 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-11-05", round: "Series H", raised: 1 * B, postMoney: 28.8 * B, lead: "Innovation X", sourceUrl: "https://shield.ai/shield-to-acquire-echodyne-in-a-transaction-valued-at-5-3-billion-and-raise-2-5-billion-at-a-28-8-billion-valuation/" },
     ],
     news: [
+      { date: "2026-12-10", title: "Plans Seoul office for military AI", source: "Yonhap", url: "https://en.yna.co.kr/view/AEN20261210002800320" },
       { date: "2026-11-17", title: "Innovation X co-leads $1B Series H", source: "Business Wire", url: "https://www.businesswire.com/news/home/20261117448003/en/Innovation-X-Co-Leads-Shield-Series-H-to-Fund-Echodyne-Acquisition" },
       { date: "2026-11-05", title: "Buys Echodyne; raises at $28.8B", source: "Shield AI", url: "https://shield.ai/shield-to-acquire-echodyne-in-a-transaction-valued-at-5-3-billion-and-raise-2-5-billion-at-a-28-8-billion-valuation/" },
       { date: "2026-03-26", title: "Series G at $12.7B; buys Aechelon", source: "Shield AI", url: "https://shield.ai/shield-ai-to-acquire-software-simulation-company-aechelon-and-raise-2b-at-12-7b-valuation/" },
@@ -221,7 +222,7 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
   },
   OpenAI: {
     sector: "AI",
-    lastReviewed: "2026-12-06",
+    lastReviewed: R,
     rounds: [
       { date: "2024-10-02", round: "Primary", raised: 6.6 * B, postMoney: 157 * B, lead: "Thrive", sourceUrl: "https://openai.com/index/scale-the-benefits-of-ai/" },
       { date: "2025-03-31", round: "Primary", raised: 40 * B, postMoney: 300 * B, lead: "SoftBank", sourceUrl: "https://openai.com/index/march-funding-updates/" },
@@ -245,6 +246,7 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-02-11", round: "Series A-X", raised: 520 * M, postMoney: 5.3 * B, postLabel: "~$5.3B", sourceUrl: "https://apptronik.com/news-collection/apptronik-closes-over-935-million-series-a" },
     ],
     news: [
+      { date: "2026-12-09", title: "CEO: humanoids are in their mid-1980s", source: "Fortune", url: "https://fortune.com/2026/12/09/robots-outnumber-people-hug-apptronik-jeff-cardenas-dynamic-creatures-marc-theermann-brainstorm-ai/" },
       { date: "2026-11", title: "GXO expands humanoid partnership", source: "GXO", url: "https://investors.gxo.com/news-releases/news-release-details/gxo-and-apptronik-expand-partnership-scale-humanoid-deployment/" },
       { date: "2026-10-22", title: "DeepMind teaches Apollo skills from video", source: "Robotics & Automation News", url: "https://roboticsandautomationnews.com/2026/10/22/google-deepmind-uses-gemini-4-argon-to-teach-apptroniks-apollo-humanoid-new-skills-from-video/106227/" },
       { date: "2026-02-11", title: "$520M A-X; Series A tops $935M", source: "TechCrunch", url: "https://techcrunch.com/2026/02/11/humanoid-robot-startup-apptronik-has-now-raised-935m-at-a-5b-valuation/" },
@@ -269,6 +271,7 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-08-05", round: "Series A", raised: 40 * M, lead: "Draper, KAS", ours: true, sourceUrl: "https://www.aureliussystems.com/newsroom/seriesaraise" },
     ],
     news: [
+      { date: "2026-12-09", title: "Wins $1M at Dugway laser gauntlet", source: "AFCEA Signal", url: "https://www.afcea.org/signal-media/defense-operations/sending-clear-and-predictable-signal-industry-about-directed-energy" },
       { date: "2026-11-16", title: "Picked for Pentagon laser shoot-off", source: "DefenseScoop", url: "https://defensescoop.com/2026/11/16/counter-drone-high-energy-laser-shoot-off/" },
       { date: "2026-08-05", title: "$40M Series A for counter-drone lasers", source: "Aurelius", url: "https://www.aureliussystems.com/newsroom/seriesaraise" },
       { date: "2026-08", title: "Raises $40M Series A for laser weapons", source: "Tectonic", url: "https://www.tectonicdefense.com/aurelius-raises-40m-series-a-for-laser-weapons/" },
@@ -282,6 +285,7 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2025-08", round: "Series B", raised: 100 * M, sourceUrl: "https://www.aalo.com/post/aalo-closes-100m-series-b" },
     ],
     news: [
+      { date: "2026-12-10", title: "Wins $7.87M Texas grant for factory", source: "Business Wire", url: "https://www.businesswire.com/news/home/20261210840870/en/Aalo-Atomics-Receives-Grant-From-Texas-Advanced-Nuclear-Development-Fund-TANDF-to-Manufacture-Modular-Nuclear-Reactors" },
       { date: "2026-11-10", title: "To open Georgetown, Texas factory", source: "Austin Business Journal", url: "https://www.bizjournals.com/austin/news/2026/11/10/aalo-atomics-georgetown-lease-nuclear-startup.html" },
       { date: "2026-07-30", title: "Crusoe partnership for 2027 INL demo", source: "Aalo", url: "https://www.aalo.com/post/crusoe-and-aalo-atomics-form-strategic-partnership" },
       { date: "2026-07-04", title: "Test reactor reaches criticality at INL", source: "Aalo", url: "https://www.aalo.com/post/aalo-achieves-first-criticality" },
@@ -338,6 +342,7 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-07-27", round: "Series A+", raised: 21 * M, lead: "Mitsubishi Electric", ours: true, sourceUrl: "https://www.arraylabs.io/updates/1" },
     ],
     news: [
+      { date: "2026-12-01", title: "NVIDIA compute for on-orbit radar", source: "PR Newswire", url: "https://www.prnewswire.com/news-releases/array-labs-moves-radar-processing-into-orbit-with-nvidia-space-computing-and-geonemo-302954323.html" },
       { date: "2026-07-28", title: "Mitsubishi Electric invests", source: "Mitsubishi Electric", url: "https://www.mitsubishielectric.com/en/pr/2026/0728_ds/" },
       { date: "2026-07-27", title: "$21M strategic round", source: "Array Labs", url: "https://www.arraylabs.io/updates/1" },
     ],
@@ -458,6 +463,7 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-11", round: "Series A+", raised: 73.5 * M, lead: "Sequoia, Lux", sourceUrl: "https://www.reflectorbital.com/blog-posts/reflect-orbital-announces-73-5-million-in-new-funding" },
     ],
     news: [
+      { date: "2026-12-04", title: "Space mirror plan draws backlash", source: "CNN", url: "https://edition.cnn.com/2026/12/04/science/space-mirror-reflect-orbital-earendil-1" },
       { date: "2026-11-18", title: "$73.5M ahead of first mirror test", source: "VC Post", url: "https://www.vcpost.com/articles/130992/20261118/reflect-orbital-raises-735-million-sequoia-lux-salesforce-ventures-ahead-its-first-space.htm" },
       { date: "2026-07-17", title: "FCC license for demo satellite", source: "Reflect Orbital", url: "https://www.reflectorbital.com/blog-posts/humanity-has-an-energy-problem" },
     ],
@@ -510,6 +516,7 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-10-02", round: "Series F ext.", raised: 150 * M, postMoney: 10.65 * B, lead: "GIC", sourceUrl: "https://www.nbr.co.nz/tech/supabase-raises-another-us150m/" },
     ],
     news: [
+      { date: "2026-12-07", title: "Launch Week 16: CLI v3, versioning", source: "Supabase", url: "https://supabase.com/launch-week" },
       { date: "2026-10-02", title: "Acquiring Turso; $150M new funding", source: "Supabase", url: "https://supabase.com/blog/supabase-is-acquiring-turso" },
       { date: "2026-06-05", title: "Doubles valuation to $10B", source: "TechCrunch", url: "https://techcrunch.com/2026/06/05/supabase-doubles-valuation-to-10b-in-8-months/" },
     ],
@@ -521,6 +528,7 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-08-03", round: "Seed (Form D)", raised: 8.62 * M, ours: true, sourceUrl: "https://filingflow.app/filings/0002149540-26-000001" },
     ],
     news: [
+      { date: "2026-12-02", title: "Novarc MOU for AI welding cells", source: "Novarc", url: "https://www.novarctech.com/company/press-releases/novarc-and-valstad-sign-memorandum-of-understanding-to-bring-novai-adaptive-welding-and-physical-ai-to-shipbuilding/" },
       { date: "2026", title: "Distributed robotic shipbuilding", source: "Valstad", url: "https://valstad.com/" },
     ],
   },
@@ -563,11 +571,11 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-09", round: "First outside round", raised: 10 * B, postMoney: 140 * B, lead: "Coatue", ours: true, sourceUrl: "https://finance.yahoo.com/markets/stocks/articles/blue-origin-raises-10b-bezos-205521748.html" },
     ],
     news: [
+      { date: "2026-12-07", title: "Closes $10B+ Series A at $140B+ value", source: "Blue Origin", url: "https://www.blueorigin.com/news/blue-origin-raises-more-than-10-billion-in-series-a" },
       { date: "2026-11-25", title: "EnduroSat buys two New Glenn launches", source: "Via Satellite", url: "https://www.satellitetoday.com/launch/2026/11/25/endurosat-buys-2-dedicated-launches-from-blue-origin/" },
       { date: "2026-11-19", title: "Google books New Glenn for Suncatcher", source: "Google", url: "https://blog.google/innovation-and-ai/models-and-research/google-research/blue-origin-project-suncatcher-partnership/" },
       { date: "2026-11-05", title: "New Glenn return pushed to 2027", source: "CNBC", url: "https://www.cnbc.com/2026/11/05/blue-origin-launch-new-glenn.html" },
       { date: "2026-11", title: "Unveils Northstar booster engine", source: "Blue Origin", url: "https://www.blueorigin.com/news/introducing-northstar-new-booster-engine" },
-      { date: "2026-11", title: "GS3 third stage for direct-to-GEO", source: "Blue Origin", url: "https://www.blueorigin.com/news/new-glenn-expands-reach-with-gs3" },
     ],
   },
   Positron: {
@@ -580,6 +588,7 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-09-10", round: "Series C", raised: 875 * M, postMoney: 5 * B, ours: true, sourceUrl: "https://www.prnewswire.com/news-releases/positron-ai-raises-875-million-at-a-5-billion-valuation-to-bring-its-next-generation-inference-silicon-to-market-302874601.html" },
     ],
     news: [
+      { date: "2026-12-07", title: "$125M credit facility from Erebor Bank", source: "PR Newswire", url: "https://www.prnewswire.com/news-releases/erebor-bank-to-provide-125-million-credit-facility-to-positron-ai-302959601.html" },
       { date: "2026-09-10", title: "$875M at $5B for inference silicon", source: "PR Newswire", url: "https://www.prnewswire.com/news-releases/positron-ai-raises-875-million-at-a-5-billion-valuation-to-bring-its-next-generation-inference-silicon-to-market-302874601.html" },
       { date: "2026-09-10", title: "Valuation skyrockets in new round", source: "Reuters", url: "https://www.reuters.com/business/ai-chip-startup-positrons-valuation-skyrockets-latest-funding-round-2026-09-10/" },
       { date: "2026-02-04", title: "$230M Series B at $1B+", source: "Business Wire", url: "https://www.businesswire.com/news/home/20260204250472/en/Positron-AI-Raises-$230-Million-Series-B-at-Over-$1-Billion-Valuation-to-Scale-Energy-Efficient-AI-Inference" },
@@ -608,6 +617,7 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-10-23", round: "Series B ext.", lead: "TCV, NVIDIA", sourceUrl: "https://www.prnewswire.com/news-releases/higgsfield-extends-series-b-with-new-investment-from-tcv-and-nvidia-302918071.html" },
     ],
     news: [
+      { date: "2026-12-07", title: "Nears $15B value in Series B extension", source: "Investing.com", url: "https://www.investing.com/news/stock-market-news/higgsfield-nears-15-billion-valuation-with-series-b-extension--bloomberg-93CH-5071189" },
       { date: "2026-11-23", title: "Launches AI playable game ads", source: "GamesBeat", url: "https://gamesbeat.com/higgsfield-launches-playable-game-ads-built-with-ai/" },
       { date: "2026-10-23", title: "TCV and NVIDIA join Series B", source: "Higgsfield", url: "https://higgsfield.ai/blog/higgsfield-series-b-extension-tcv-nvidia" },
       { date: "2026-08-17", title: "$400M Series B at $5.4B", source: "TechCrunch", url: "https://techcrunch.com/2026/08/17/higgsfield-raises-400m-series-b-quadrupling-its-valuation-in-8-months-to-5-4b/" },
@@ -690,6 +700,7 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-11", round: "Series E", raised: 300 * M, postMoney: 2.45 * B, lead: "Georgian", ours: true, sourceUrl: "https://www.path-robotics.com/news/path-robotics-announces-300-million-series-e-led-by-georgian" },
     ],
     news: [
+      { date: "2026-12-10", title: "Anduril picks Path for sub welding", source: "Business Wire", url: "https://www.businesswire.com/news/home/20261210057536/en/Anduril-Selects-Path-Robotics-Physical-AI-to-Power-the-Future-of-American-Shipbuilding" },
       { date: "2026-11", title: "$300M Series E led by Georgian", source: "Path Robotics", url: "https://www.path-robotics.com/news/path-robotics-announces-300-million-series-e-led-by-georgian" },
       { date: "2026-10-23", title: "Autonomous welding demos at FABTECH", source: "Path Robotics", url: "https://www.path-robotics.com/about/events" },
     ],
@@ -771,11 +782,11 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-11-27", round: "Series A SAFE (uncapped MFN)", ours: true, sourceUrl: "https://t3.codes/" },
     ],
     news: [
+      { date: "2026-12-12", title: "v0.1.16: thread groups, subagents", source: "GitHub", url: "https://github.com/pingdotgg/t3code/releases/tag/v0.1.16" },
       { date: "2026-11-25", title: "Drops sign-in file telemetry IDs", source: "Indie Hackers", url: "https://www.indiehackers.com/post/news/a-coding-app-stops-using-claude-and-codex-sign-in-files-to-count-users-3BYT5WHmfqtQZxUEmX8O" },
       { date: "2026-11-21", title: "Adds multi-repo project support", source: "Hacker News", url: "https://news.ycombinator.com/item?id=50588007" },
       { date: "2026-03-07", title: "Launches open-source T3 Code", source: "X / Theo Browne", url: "https://x.com/theo/status/2030071716530245800" },
       { date: "2026-02-08", title: "T3 Code repo created on GitHub", source: "GitHub", url: "https://github.com/pingdotgg/t3code" },
-      { date: "2022-03-03", title: "Joins Y Combinator Winter 2022", source: "T3 Tools", url: "https://t3.tools/blog/yc-announcement" },
     ],
   },
   Abstract: {
@@ -791,39 +802,40 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
   },
   "DYNA Robotics": {
     sector: "Robotics / physical AI",
-    lastReviewed: "2026-12-10",
+    lastReviewed: R,
     rounds: [
       { date: "2025-03", round: "Seed", raised: 23.5 * M, lead: "CRV, First Round Capital", sourceUrl: "https://www.prnewswire.com/news-releases/dyna-robotics-raises-120-million-to-advance-robotic-foundation-models-on-the-path-to-physical-artificial-general-intelligence-302556817.html" },
       { date: "2025-09-15", round: "Series A", raised: 120 * M, lead: "RoboStrategy, CRV, First Round Capital", sourceUrl: "https://www.dyna.co/news/series-a" },
       { date: "2026-12-10", round: "Series B", ours: true, sourceUrl: "https://www.dyna.co/" },
     ],
     news: [
-      { date: "2025-09-16", title: "Closes $120M funding round to scale its robotics foundation model", source: "The Robot Report", url: "https://www.therobotreport.com/dyna-robotics-closes-120m-funding-round-to-scale-robotics-foundation-model/" },
-      { date: "2025-09-15", title: "Raises $120M Series A led by RoboStrategy, CRV and First Round", source: "PR Newswire", url: "https://www.prnewswire.com/news-releases/dyna-robotics-raises-120-million-to-advance-robotic-foundation-models-on-the-path-to-physical-artificial-general-intelligence-302556817.html" },
+      { date: "2026-12-02", title: "In talks to raise $300M at $3B", source: "Business Insider", url: "https://www.businessinsider.com/dyna-robotics-in-talks-for-3-billion-valuation-2026-12" },
+      { date: "2025-09-16", title: "Closes $120M to scale its robot model", source: "The Robot Report", url: "https://www.therobotreport.com/dyna-robotics-closes-120m-funding-round-to-scale-robotics-foundation-model/" },
+      { date: "2025-09-15", title: "$120M Series A led by RoboStrategy, CRV", source: "PR Newswire", url: "https://www.prnewswire.com/news-releases/dyna-robotics-raises-120-million-to-advance-robotic-foundation-models-on-the-path-to-physical-artificial-general-intelligence-302556817.html" },
     ],
   },
   Moritz: {
     sector: "Legal / AI-native law firm",
-    lastReviewed: "2026-12-10",
+    lastReviewed: R,
     rounds: [
       { date: "2026-05-05", round: "Seed", raised: 9 * M, lead: "Y Combinator, 20VC", sourceUrl: "https://www.moritzlegal.com/blog/moritz-raises-9m" },
       { date: "2026-12-10", round: "Series A", ours: true, sourceUrl: "https://moritzlegal.com/" },
     ],
     news: [
-      { date: "2026-05-05", title: "Raises $9M seed round through its MSO Parlai, led by Y Combinator and 20VC", source: "Law.com", url: "https://www.law.com/legaltechnews/2026/05/05/mso-parlai-and-its-hybrid-law-firm-moritz-announce-9m-in-seed-funding/" },
-      { date: "2026-05-08", title: "AI-native law firm start-up Moritz secures $9m in seed funding round", source: "The Global Legal Post", url: "https://www.globallegalpost.com/news/ai-native-law-firm-start-up-moritz-secures-9m-in-seed-funding-round-533457054" },
+      { date: "2026-05-08", title: "AI-native law firm secures $9M seed", source: "The Global Legal Post", url: "https://www.globallegalpost.com/news/ai-native-law-firm-start-up-moritz-secures-9m-in-seed-funding-round-533457054" },
+      { date: "2026-05-05", title: "$9M seed via MSO Parlai; YC, 20VC lead", source: "Law.com", url: "https://www.law.com/legaltechnews/2026/05/05/mso-parlai-and-its-hybrid-law-firm-moritz-announce-9m-in-seed-funding/" },
     ],
   },
   "Nous Research": {
     sector: "AI / open-source models and agents",
-    lastReviewed: "2026-12-08",
+    lastReviewed: R,
     rounds: [
       { date: "2026-10-07", round: "Series B ($1.5B valuation)", raised: 90 * M, lead: "Robot Ventures", sourceUrl: "https://techcrunch.com/2026/10/07/nous-research-confirms-it-hit-1-5b-valuation-launches-ai-agents-for-business-users/" },
       { date: "2026-12-08", round: "Common secondary", ours: true, sourceUrl: "https://nousresearch.com/" },
     ],
     news: [
-      { date: "2026-10-07", title: "Raises $90M Series B at a $1.5B valuation, launches Hermes for Businesses", source: "TechCrunch", url: "https://techcrunch.com/2026/10/07/nous-research-confirms-it-hit-1-5b-valuation-launches-ai-agents-for-business-users/" },
-      { date: "2026-10-12", title: "Sidley represents Nous Research in $90M Series B", source: "Sidley Austin", url: "https://www.sidley.com/en/newslanding/newsannouncements/2026/10/sidley-represents-nous-research-in-us-90-million-series-b-financing" },
+      { date: "2026-10-12", title: "Sidley advises on $90M Series B", source: "Sidley Austin", url: "https://www.sidley.com/en/newslanding/newsannouncements/2026/10/sidley-represents-nous-research-in-us-90-million-series-b-financing" },
+      { date: "2026-10-07", title: "$90M Series B at $1.5B; Hermes for business", source: "TechCrunch", url: "https://techcrunch.com/2026/10/07/nous-research-confirms-it-hit-1-5b-valuation-launches-ai-agents-for-business-users/" },
     ],
   },
 };
