@@ -582,6 +582,15 @@ export const COMPANY_LOGO_METRICS: Readonly<Record<string, CompanyLogoMetric>> =
     "chroma": "mono",
     "opticalBoost": 0.92
   },
+  "/logos/svg/varda-space-industries.svg": {
+    "name": "Varda Space Industries",
+    "width": 85.1018,
+    "height": 14.8105,
+    "aspect": 5.746045,
+    "tone": "dark",
+    "chroma": "mono",
+    "opticalBoost": 1
+  },
   "/logos/svg/volantis.svg": {
     "name": "Volantis",
     "width": 2541.08,

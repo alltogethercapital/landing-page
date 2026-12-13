@@ -48,6 +48,14 @@ export const LP_COMPANY_UPDATES: Record<string, LpCompanyUpdate> = {
     sourceDate: "2026-12-10",
     kind: "current-status",
   },
+  "Varda Space Industries": {
+    headline: "Orbital drug processing and reentry capsules; $251M Series D",
+    summary: "Varda Space Industries operates W-series reentry capsules that process pharmaceuticals in microgravity and return them to Earth, and offers government and commercial partners a reliable way to return materials and data from orbit. On September 30, 2026 it announced a $251M Series D led by Lux Capital and Natural Capital, bringing total capital raised to $598M, and says it has completed six reentry missions with more than a dozen more planned through 2028. Machine Spirit's position is held at cost; no priced round of ours is marked.",
+    source: "Varda Space Industries (PR Newswire)",
+    sourceUrl: "https://www.prnewswire.com/news-releases/varda-announces-251-million-series-d-to-scale-space-based-pharmaceutical-processing-302893651.html",
+    sourceDate: "2026-09-30",
+    kind: "announcement",
+  },
   Moritz: {
     headline: "AI law firm for in-house teams",
     summary: "Moritz describes itself as an AI law firm for in-house teams: BigLaw attorneys handle commercial and corporate legal work the same day, at a flat fee agreed before work starts, and the company says it is trusted by 200+ in-house teams. Machine Spirit's position is held at cost; no priced round of ours is marked.",

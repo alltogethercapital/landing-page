@@ -814,6 +814,22 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2025-09-15", title: "$120M Series A led by RoboStrategy, CRV", source: "PR Newswire", url: "https://www.prnewswire.com/news-releases/dyna-robotics-raises-120-million-to-advance-robotic-foundation-models-on-the-path-to-physical-artificial-general-intelligence-302556817.html" },
     ],
   },
+  "Varda Space Industries": {
+    sector: "Space / in-space pharma manufacturing",
+    lastReviewed: R,
+    rounds: [
+      { date: "2020-12-08", round: "Seed", raised: 9 * M, lead: "Founders Fund, Lux Capital", sourceUrl: "https://blog.varda.com/p/our-start" },
+      { date: "2021-07-29", round: "Series A", raised: 42 * M, lead: "Khosla Ventures, Caffeinated Capital", sourceUrl: "https://blog.varda.com/p/varda-raises-42mm-series-a-to-build" },
+      { date: "2024-04-05", round: "Series B", raised: 90 * M, lead: "Caffeinated Capital", sourceUrl: "https://www.prnewswire.com/news-releases/varda-announces-90-million-series-b-funding-to-build-factories-in-space-302108949.html" },
+      { date: "2025-07-10", round: "Series C", raised: 187 * M, lead: "Natural Capital, Shrug Capital", sourceUrl: "https://www.prnewswire.com/news-releases/varda-announces-187-million-in-series-c-funding-to-make-medicines-in-space-302502096.html" },
+      { date: "2026-09-30", round: "Series D", raised: 251 * M, postMoney: 1.6 * B, postLabel: "$1.6B", lead: "Lux Capital, Natural Capital", sourceUrl: "https://www.channelnewsasia.com/business/varda-raises-250-million-16-billion-valuation-scale-orbital-drug-manufacturing-6421251" },
+      { date: "2026-12-13", round: "Series E", ours: true, sourceUrl: "https://www.varda.com/" },
+    ],
+    news: [
+      { date: "2026-09-30", title: "Announces $251M Series D led by Lux, Natural", source: "PR Newswire", url: "https://www.prnewswire.com/news-releases/varda-announces-251-million-series-d-to-scale-space-based-pharmaceutical-processing-302893651.html" },
+      { date: "2025-07-10", title: "Raises $187M Series C to make medicines in space", source: "PR Newswire", url: "https://www.prnewswire.com/news-releases/varda-announces-187-million-in-series-c-funding-to-make-medicines-in-space-302502096.html" },
+    ],
+  },
   Moritz: {
     sector: "Legal / AI-native law firm",
     lastReviewed: R,
