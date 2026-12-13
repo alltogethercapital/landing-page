@@ -95,6 +95,10 @@ test("publishes the November 19 portfolio with complete coverage and reconciled 
   await expect(page.getByRole("heading", { name: "DYNA Robotics" })).toBeVisible();
   await expect(page.locator(".lp-performance")).toContainText("$20,000");
   await expect(page.locator(".lp-performance")).toContainText("1.00×");
+  await page.goto("/lp/investments/71-varda-space-industries");
+  await expect(page.getByRole("heading", { name: "Varda Space Industries" })).toBeVisible();
+  await expect(page.locator(".lp-performance")).toContainText("$30,000");
+  await expect(page.locator(".lp-performance")).toContainText("1.00×");
   expect((await page.goto("/lp/investments/67-bitcoin"))?.status()).toBe(404);
   for (const id of ["44-positron", "46-higgsfield", "10-starcloud"]) {
     await page.goto(`/lp/investments/${id}`);
@@ -198,7 +202,7 @@ test("protects, authenticates, shows the investment graph, and opens an investme
   expect(allocationHeadShadow).toMatch(/inset/);
   expect(allocationHeadShadow).toMatch(/1px/);
   const companyAllocationRows = page.locator(".lp-company-allocation-view .lp-figure-bar-row");
-  await expect(companyAllocationRows).toHaveCount(66);
+  await expect(companyAllocationRows).toHaveCount(67);
   await expect(page.locator(".lp-company-allocation-view .lp-figure-bar-row.is-lead")).toHaveCount(0);
   await expect(page.locator(".lp-company-allocation-view .pf-tile")).toHaveCount(0);
   const finalizingAllocationRow = companyAllocationRows.nth(0);
@@ -261,14 +265,14 @@ test("protects, authenticates, shows the investment graph, and opens an investme
   await expect(allocationFigure.getByRole("heading", { name: "Allocation by category" })).toBeVisible();
   await expect(allocationFigure.locator(".lp-figure-bar-row.is-lead")).toHaveCount(0);
   await expect(allocationFigure).toContainText("Defense and aerospace");
-  await expect(allocationFigure).toContainText("$214,561");
-  await expect(allocationFigure).toContainText("19.5%");
+  await expect(allocationFigure).toContainText("$244,561");
+  await expect(allocationFigure).toContainText("22.2%");
   await expect(allocationFigure).toContainText("H256 balance");
   await expect(allocationFigure).toContainText("$112,000");
   await expect(allocationFigure).toContainText("10.2%");
   await expect(allocationFigure).toContainText("Undeployed");
-  await expect(allocationFigure).toContainText("$67,649");
-  await expect(allocationFigure).toContainText("6.1%");
+  await expect(allocationFigure).toContainText("$37,649");
+  await expect(allocationFigure).toContainText("3.4%");
   await expect(allocationFigure).not.toContainText("Diversified frontier vehicle");
   const figureHeadingInsets = await allocationFigure.locator(".lp-figure-heading").first().evaluate((element) => {
     const styles = getComputedStyle(element);
@@ -339,7 +343,7 @@ test("protects, authenticates, shows the investment graph, and opens an investme
   });
   expect(performanceColumnTitleStyle.whiteSpace).toBe("nowrap");
   const performanceRows = page.locator(".lp-figure-table--marks tbody tr");
-  await expect(performanceRows).toHaveCount(68);
+  await expect(performanceRows).toHaveCount(69);
   await expect(page.locator(".lp-figure-table--marks thead th")).toHaveText([/Company/, /Entry/, /Mark/, /Cost/, /Value/, /Multiple/]);
   const multiples = await page.locator(".lp-figure-table--marks tbody tr:not(.lp-performance-undeployed-row) td:last-child").allTextContents();
   const multipleValues = multiples.map((text) => Number.parseFloat(text));
@@ -408,7 +412,7 @@ test("protects, authenticates, shows the investment graph, and opens an investme
   // Undeployed closes the table to AUM: cost $1,100,000, value = Projected.
   const undeployedRow = page.locator(".lp-performance-undeployed-row");
   await expect(undeployedRow).toContainText("Undeployed");
-  await expect(undeployedRow).toContainText("$67.6K");
+  await expect(undeployedRow).toContainText("$37.6K");
   await expect(undeployedRow).toContainText("1.00×");
   const performanceTotal = page.locator(".lp-performance-total-row");
   await expect(performanceTotal).toContainText("$1,100,000");
@@ -767,7 +771,7 @@ test("renders the login, portfolio, and detail views at every supported layout",
     expect(viewportInvestmentGap).toBeGreaterThanOrEqual(16);
     expect(viewportInvestmentGap).toBeLessThanOrEqual(32);
     await expect(page.getByRole("heading", { name: "All companies" })).toHaveCount(0);
-    await expect(page.locator(".lp-company-allocation-view .lp-figure-bar-row")).toHaveCount(66);
+    await expect(page.locator(".lp-company-allocation-view .lp-figure-bar-row")).toHaveCount(67);
     await expect(page.locator(".lp-company-allocation-view .pf-tile")).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
     if (viewport.width <= 768) {
@@ -800,7 +804,7 @@ test("renders the login, portfolio, and detail views at every supported layout",
     await expect(page).toHaveURL(/\/lp\?section=performance$/);
     await expect(page.getByRole("heading", { name: "Allocated positions" })).toHaveCount(0);
     await expect(page.getByText("Green delta = gain vs. cost", { exact: true })).toHaveCount(0);
-    await expect(page.locator(".lp-figure-table--marks tbody tr")).toHaveCount(68);
+    await expect(page.locator(".lp-figure-table--marks tbody tr")).toHaveCount(69);
     await expect(page.locator(".lp-figure-table--marks tbody tr").filter({ hasText: "H256 balance" })).toHaveCount(1);
     await expect(page.locator(".lp-performance-undeployed-row")).toContainText("Undeployed");
     await expect(page.locator("#lp-performance-section-title")).toHaveClass(/sr-only/);
