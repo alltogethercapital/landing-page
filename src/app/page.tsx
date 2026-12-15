@@ -1,4 +1,4 @@
-import { VideoHero } from "@/components/video-hero";
+import { AsciiHero } from "@/components/ascii-hero";
 import { CompanyLogo } from "@/components/company-logo";
 import {
   ArrowLink,
@@ -36,7 +36,7 @@ export default function Home() {
       <SiteNav />
 
       <div className="cog-landing">
-        <VideoHero />
+        <AsciiHero />
       </div>
 
       <CognitionSection
