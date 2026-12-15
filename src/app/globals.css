@@ -291,7 +291,7 @@ html[data-site-theme="light"] .site-grain-atmosphere { display: block; }
   }
 }
 
-/* Jitter steps for the site's grain/static overlays. */
+/* Jitter steps for the hero picture's own grain overlay (ascii-hero-grain). */
 @keyframes site-grain-shift {
   0%, 100% { transform: translate3d(0, 0, 0); }
   10% { transform: translate3d(-10%, -5%, 0); }
@@ -1537,10 +1537,25 @@ html[data-site-theme="dark"] .cog-wordmark-name {
   }
 }
 
-.ascii-hero-video {
+.ascii-hero-canvas {
   position: absolute;
   inset: 0;
   display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ascii-hero-source {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ascii-hero-fallback {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
