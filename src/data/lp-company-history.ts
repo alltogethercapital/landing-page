@@ -44,13 +44,13 @@ export type LpCompanyHistory = {
   news: LpCompanyNews[];
 };
 
-export const LP_COMPANY_HISTORY_REVIEWED = "2026-12-13";
+export const LP_COMPANY_HISTORY_REVIEWED = "2026-12-17";
 
 const K = 1_000;
 const M = 1_000_000;
 const B = 1_000_000_000;
-// Last full-file pass (every company reviewed on 2026-12-13).
-const R = "2026-12-13";
+// Last full-file pass (every company reviewed on 2026-12-17).
+const R = "2026-12-17";
 
 // Keyed by the company name used in LP_INVESTMENTS. H256 LLC Series 3 looks
 // through to Anduril (its deployed allocation).
@@ -69,11 +69,11 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-11-18", round: "IPO at $83/sh", lead: "Nasdaq: ANT", sourceUrl: "https://www.anthropic.com/news/anthropic-prices-initial-public-offering" },
     ],
     news: [
+      { date: "2026-12-17", title: "Closes at $137.50, up from $121.64", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
       { date: "2026-12-11", title: "Closes at $121.64, down from $126.00", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
       { date: "2026-12-04", title: "Closes at $126.00, up from $91.88", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
       { date: "2026-11-27", title: "Closes at $91.88, above $83 IPO price", source: "Bloomberg", url: "https://www.bloomberg.com/news/articles/2026-11-27/anthropic-shares-jump-after-volatile-first-week-since-record-ipo" },
       { date: "2026-11-20", title: "ANT closes at $88.91 in AI sell-off", source: "CNBC", url: "https://www.cnbc.com/2026/11/20/anthropic-stock-ai-amd-nvidia.html" },
-      { date: "2026-11-18", title: "IPO priced at $83; lists on Nasdaq as ANT", source: "Anthropic", url: "https://www.anthropic.com/news/anthropic-prices-initial-public-offering" },
     ],
   },
   "Summer Engine": {
@@ -175,6 +175,7 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-11-05", round: "Series H", raised: 1 * B, postMoney: 28.8 * B, lead: "Innovation X", sourceUrl: "https://shield.ai/shield-to-acquire-echodyne-in-a-transaction-valued-at-5-3-billion-and-raise-2-5-billion-at-a-28-8-billion-valuation/" },
     ],
     news: [
+      { date: "2026-12-16", title: "Begins X-BAT ground tests in Kansas", source: "KWCH", url: "https://www.kwch.com/2026/12/16/what-know-about-autonomous-fighter-jet-being-tested-newton/" },
       { date: "2026-12-10", title: "Plans Seoul office for military AI", source: "Yonhap", url: "https://en.yna.co.kr/view/AEN20261210002800320" },
       { date: "2026-11-17", title: "Innovation X co-leads $1B Series H", source: "Business Wire", url: "https://www.businesswire.com/news/home/20261117448003/en/Innovation-X-Co-Leads-Shield-Series-H-to-Fund-Echodyne-Acquisition" },
       { date: "2026-11-05", title: "Buys Echodyne; raises at $28.8B", source: "Shield AI", url: "https://shield.ai/shield-to-acquire-echodyne-in-a-transaction-valued-at-5-3-billion-and-raise-2-5-billion-at-a-28-8-billion-valuation/" },
@@ -200,6 +201,7 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-05-13", round: "Series H", raised: 5 * B, postMoney: 61 * B, lead: "Thrive, a16z", ours: true, sourceUrl: "https://www.anduril.com/news/anduril-announces-usd5b-series-h-raise" },
     ],
     news: [
+      { date: "2026-12-17", title: "Expects $105B+ valuation in 2027 round", source: "Business Insider", url: "https://www.businessinsider.com/anduril-valued-above-105-billion-in-upcoming-2027-round-2026-12" },
       { date: "2026-11", title: "Says IPO possible in next few years", source: "Benzinga", url: "https://www.benzinga.com/markets/private-markets/26/11/63369119/anduril-says-it-could-hit-public-markets-in-next-few-years" },
       { date: "2026-11", title: "Air Force picks Anduril missile launcher", source: "Anduril", url: "https://www.anduril.com/news/u-s-air-force-selects-anduril-to-develop-launcher-for-counter-air-missile-program" },
       { date: "2026-10-06", title: "$6.6B Navy submarine base investment", source: "Anduril", url: "https://www.anduril.com/news/anduril-u-s-navy-invest-usd6-6-billion-to-expand-america-s-submarine-industrial-base" },
@@ -231,11 +233,11 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-11-06", round: "Primary (1st close)", raised: 11 * B, postMoney: 1.25e12, sourceUrl: "https://www.bloomberg.com/news/articles/2026-11-06/openai-completes-11-billion-portion-of-funding-at-1-25-trillion-value" },
     ],
     news: [
+      { date: "2026-12-14", title: "Secondary demand drops after ANT IPO", source: "Business Insider", url: "https://www.businessinsider.com/after-anthropic-ipo-interest-in-openai-secondary-shares-cratered-2026-12" },
       { date: "2026-12-01", title: "Still closing $20B; IPO slips to 2027", source: "Financial Times", url: "https://www.ft.com/content/8426bab7-6a3a-474b-a900-e9cfc3a79b26" },
       { date: "2026-11-25", title: "Merges ChatGPT Chat and Work limits", source: "TechCrunch", url: "https://techcrunch.com/2026/11/25/openai-says-heavy-chatgpt-users-may-hit-limits-sooner-as-it-merges-chat-and-work/" },
       { date: "2026-11", title: "Launches GPT-6.2 Astra and Sol", source: "OpenAI", url: "https://openai.com/index/introducing-gpt-6-2-astra-sol/" },
       { date: "2026-11", title: "Introduces ChatGPT Wallet", source: "OpenAI", url: "https://openai.com/index/introducing-chatgpt-wallet/" },
-      { date: "2026-11", title: "To acquire Pierre Computer Company", source: "OpenAI", url: "https://openai.com/index/openai-to-acquire-pierre/" },
     ],
   },
   Apptronik: {
@@ -617,6 +619,7 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-10-23", round: "Series B ext.", lead: "TCV, NVIDIA", sourceUrl: "https://www.prnewswire.com/news-releases/higgsfield-extends-series-b-with-new-investment-from-tcv-and-nvidia-302918071.html" },
     ],
     news: [
+      { date: "2026-12-16", title: "TechCrunch profiles AI video growth", source: "TechCrunch", url: "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/" },
       { date: "2026-12-07", title: "Nears $15B value in Series B extension", source: "Investing.com", url: "https://www.investing.com/news/stock-market-news/higgsfield-nears-15-billion-valuation-with-series-b-extension--bloomberg-93CH-5071189" },
       { date: "2026-11-23", title: "Launches AI playable game ads", source: "GamesBeat", url: "https://gamesbeat.com/higgsfield-launches-playable-game-ads-built-with-ai/" },
       { date: "2026-10-23", title: "TCV and NVIDIA join Series B", source: "Higgsfield", url: "https://higgsfield.ai/blog/higgsfield-series-b-extension-tcv-nvidia" },
@@ -826,6 +829,7 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-12-13", round: "Series E", ours: true, sourceUrl: "https://www.varda.com/" },
     ],
     news: [
+      { date: "2026-12-16", title: "First reentry capsule joins Smithsonian", source: "Varda", url: "https://www.varda.com/announcements/vardas-first-reentry-capsule-joins-the-smithsonians-national-air-and-space-museum-collection" },
       { date: "2026-09-30", title: "Announces $251M Series D led by Lux, Natural", source: "PR Newswire", url: "https://www.prnewswire.com/news-releases/varda-announces-251-million-series-d-to-scale-space-based-pharmaceutical-processing-302893651.html" },
       { date: "2025-07-10", title: "Raises $187M Series C to make medicines in space", source: "PR Newswire", url: "https://www.prnewswire.com/news-releases/varda-announces-187-million-in-series-c-funding-to-make-medicines-in-space-302502096.html" },
     ],
