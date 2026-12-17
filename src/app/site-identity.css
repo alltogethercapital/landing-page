@@ -1,12 +1,5 @@
 /* Original ink/ivory symbol artwork and approved Reference 2 lettering. */
-.cog-wordmark {
-  filter: drop-shadow(0 0.6px 0.5px rgb(24 29 22 / 20%));
-}
-
-html[data-site-theme="dark"] .cog-wordmark {
-  filter: drop-shadow(0 1px 0.7px rgb(0 0 0 / 55%))
-    drop-shadow(0 2px 2px rgb(0 0 0 / 20%));
-}
+/* Wordmark renders flat: drop shadows softened the lettering edges. */
 
 .cog-wordmark-symbol,
 .cog-wordmark-logo {

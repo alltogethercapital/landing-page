@@ -142,7 +142,7 @@ export default function RootLayout({
       lang="en"
       data-site-theme="light"
       suppressHydrationWarning
-      className={`${atlasTypewriter.variable} h-full antialiased`}
+      className={`${atlasTypewriter.variable} h-full`}
     >
       <head>
         <script id="site-theme" dangerouslySetInnerHTML={{ __html: SITE_THEME_SCRIPT }} />

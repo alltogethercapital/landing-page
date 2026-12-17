@@ -207,7 +207,9 @@
                (a left bar in vertical navs, an underline in horizontal ones) */
 :root {
   --nav-hover-tint: color-mix(in srgb, var(--cog-ink) 6%, transparent);
-  --nav-muted: color-mix(in srgb, var(--cog-ink) 56%, transparent);
+  /* Opaque on purpose: a translucent ink lets the background TV static show
+     through the letterforms, which reads as blurry, washed-out text. */
+  --nav-muted: color-mix(in srgb, var(--cog-ink) 84%, var(--cog-bg));
 }
 
 html .cog-nav-link {
