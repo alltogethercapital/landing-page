@@ -44,13 +44,13 @@ export type LpCompanyHistory = {
   news: LpCompanyNews[];
 };
 
-export const LP_COMPANY_HISTORY_REVIEWED = "2026-12-17";
+export const LP_COMPANY_HISTORY_REVIEWED = "2026-12-18";
 
 const K = 1_000;
 const M = 1_000_000;
 const B = 1_000_000_000;
-// Last full-file pass (every company reviewed on 2026-12-17).
-const R = "2026-12-17";
+// Last full-file pass (every company reviewed on 2026-12-18).
+const R = "2026-12-18";
 
 // Keyed by the company name used in LP_INVESTMENTS. H256 LLC Series 3 looks
 // through to Anduril (its deployed allocation).
@@ -69,11 +69,11 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-11-18", round: "IPO at $83/sh", lead: "Nasdaq: ANT", sourceUrl: "https://www.anthropic.com/news/anthropic-prices-initial-public-offering" },
     ],
     news: [
+      { date: "2026-12-18", title: "Trades at $143.44 intraday, up from $137.50", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
       { date: "2026-12-17", title: "Closes at $137.50, up from $121.64", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
       { date: "2026-12-11", title: "Closes at $121.64, down from $126.00", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
       { date: "2026-12-04", title: "Closes at $126.00, up from $91.88", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
       { date: "2026-11-27", title: "Closes at $91.88, above $83 IPO price", source: "Bloomberg", url: "https://www.bloomberg.com/news/articles/2026-11-27/anthropic-shares-jump-after-volatile-first-week-since-record-ipo" },
-      { date: "2026-11-20", title: "ANT closes at $88.91 in AI sell-off", source: "CNBC", url: "https://www.cnbc.com/2026/11/20/anthropic-stock-ai-amd-nvidia.html" },
     ],
   },
   "Summer Engine": {
@@ -854,6 +854,7 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-12-08", round: "Common secondary", ours: true, sourceUrl: "https://nousresearch.com/" },
     ],
     news: [
+      { date: "2026-12-16", title: "Launches Hermes Mobile on iOS & Android", source: "Nous Research", url: "https://hermesagent.com/mobile" },
       { date: "2026-10-12", title: "Sidley advises on $90M Series B", source: "Sidley Austin", url: "https://www.sidley.com/en/newslanding/newsannouncements/2026/10/sidley-represents-nous-research-in-us-90-million-series-b-financing" },
       { date: "2026-10-07", title: "$90M Series B at $1.5B; Hermes for business", source: "TechCrunch", url: "https://techcrunch.com/2026/10/07/nous-research-confirms-it-hit-1-5b-valuation-launches-ai-agents-for-business-users/" },
     ],
