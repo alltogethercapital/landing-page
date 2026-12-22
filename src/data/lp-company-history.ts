@@ -44,13 +44,13 @@ export type LpCompanyHistory = {
   news: LpCompanyNews[];
 };
 
-export const LP_COMPANY_HISTORY_REVIEWED = "2026-12-21";
+export const LP_COMPANY_HISTORY_REVIEWED = "2026-12-22";
 
 const K = 1_000;
 const M = 1_000_000;
 const B = 1_000_000_000;
-// Last full-file pass (every company reviewed on 2026-12-21).
-const R = "2026-12-21";
+// Last full-file pass (every company reviewed on 2026-12-22).
+const R = "2026-12-22";
 
 // Keyed by the company name used in LP_INVESTMENTS. H256 LLC Series 3 looks
 // through to Anduril (its deployed allocation).
@@ -69,11 +69,11 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-11-18", round: "IPO at $83/sh", lead: "Nasdaq: ANT", sourceUrl: "https://www.anthropic.com/news/anthropic-prices-initial-public-offering" },
     ],
     news: [
+      { date: "2026-12-22", title: "Trades at $136.39 intraday (Dec 21: $148.50)", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
+      { date: "2026-12-21", title: "Slips 4.2% to $148.50 after NDX inclusion", source: "Bloomberg", url: "https://news.bloomberglaw.com/capital-markets/anthropic-eyes-worst-drop-since-ipo-snaps-six-day-win-streak" },
       { date: "2026-12-21", title: "Joins the Nasdaq-100 index", source: "CNBC", url: "https://www.cnbc.com/2026/12/21/anthropic-nasdaq-100-index-funds.html" },
-      { date: "2026-12-21", title: "Trades at $143.19 intraday (Dec 18: $155.07)", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
       { date: "2026-12-18", title: "Closes at $155.07, up 12.8% ahead of NDX", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
       { date: "2026-12-17", title: "Closes at $137.50, up from $121.64", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
-      { date: "2026-12-11", title: "Closes at $121.64, down from $126.00", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
     ],
   },
   "Summer Engine": {
@@ -175,11 +175,11 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-11-05", round: "Series H", raised: 1 * B, postMoney: 28.8 * B, lead: "Innovation X", sourceUrl: "https://shield.ai/shield-to-acquire-echodyne-in-a-transaction-valued-at-5-3-billion-and-raise-2-5-billion-at-a-28-8-billion-valuation/" },
     ],
     news: [
+      { date: "2026-12-22", title: "Completes X-BAT vertical engine runs", source: "Army Recognition", url: "https://www.armyrecognition.com/news/aerospace-news/2026/shield-ai-completes-x-bat-autonomous-fighters-first-vertical-engine-runs-ahead-of-2027-flight-tests" },
       { date: "2026-12-16", title: "Begins X-BAT ground tests in Kansas", source: "KWCH", url: "https://www.kwch.com/2026/12/16/what-know-about-autonomous-fighter-jet-being-tested-newton/" },
       { date: "2026-12-10", title: "Plans Seoul office for military AI", source: "Yonhap", url: "https://en.yna.co.kr/view/AEN20261210002800320" },
       { date: "2026-11-17", title: "Innovation X co-leads $1B Series H", source: "Business Wire", url: "https://www.businesswire.com/news/home/20261117448003/en/Innovation-X-Co-Leads-Shield-Series-H-to-Fund-Echodyne-Acquisition" },
       { date: "2026-11-05", title: "Buys Echodyne; raises at $28.8B", source: "Shield AI", url: "https://shield.ai/shield-to-acquire-echodyne-in-a-transaction-valued-at-5-3-billion-and-raise-2-5-billion-at-a-28-8-billion-valuation/" },
-      { date: "2026-03-26", title: "Series G at $12.7B; buys Aechelon", source: "Shield AI", url: "https://shield.ai/shield-ai-to-acquire-software-simulation-company-aechelon-and-raise-2b-at-12-7b-valuation/" },
     ],
   },
   Samply: {
@@ -381,6 +381,7 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2025-09-16", round: "Series C", raised: 1 * B, postMoney: 39 * B, lead: "Parkway", sourceUrl: "https://www.figure.ai/news/series-c" },
     ],
     news: [
+      { date: "2026-12-22", title: "Introduces The Loop fleet-scale RL", source: "Figure", url: "https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale" },
       { date: "2026-11", title: "Targets any-home tasks within 6 months", source: "Humanoids Daily", url: "https://www.humanoidsdaily.com/news/brett-adcock-moonshots-helix-3-homes-six-months" },
       { date: "2026-11", title: "Figure 03 robots at F1 Las Vegas", source: "HumanoidMegaHub", url: "https://www.humanoidmegahub.com/news/figure-humanoid-robots-formula-1" },
       { date: "2026-09-03", title: "Nscale compute partnership", source: "Figure", url: "https://www.figure.ai/news/figure-and-nscale-sign-strategic-partnership" },
