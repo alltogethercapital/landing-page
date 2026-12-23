@@ -44,13 +44,13 @@ export type LpCompanyHistory = {
   news: LpCompanyNews[];
 };
 
-export const LP_COMPANY_HISTORY_REVIEWED = "2026-12-22";
+export const LP_COMPANY_HISTORY_REVIEWED = "2026-12-23";
 
 const K = 1_000;
 const M = 1_000_000;
 const B = 1_000_000_000;
-// Last full-file pass (every company reviewed on 2026-12-22).
-const R = "2026-12-22";
+// Last full-file pass (every company reviewed on 2026-12-23).
+const R = "2026-12-23";
 
 // Keyed by the company name used in LP_INVESTMENTS. H256 LLC Series 3 looks
 // through to Anduril (its deployed allocation).
@@ -69,11 +69,11 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-11-18", round: "IPO at $83/sh", lead: "Nasdaq: ANT", sourceUrl: "https://www.anthropic.com/news/anthropic-prices-initial-public-offering" },
     ],
     news: [
+      { date: "2026-12-23", title: "Trades at $150.87 intraday (Dec 22: $137.85)", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
       { date: "2026-12-22", title: "Trades at $136.39 intraday (Dec 21: $148.50)", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
       { date: "2026-12-21", title: "Slips 4.2% to $148.50 after NDX inclusion", source: "Bloomberg", url: "https://news.bloomberglaw.com/capital-markets/anthropic-eyes-worst-drop-since-ipo-snaps-six-day-win-streak" },
       { date: "2026-12-21", title: "Joins the Nasdaq-100 index", source: "CNBC", url: "https://www.cnbc.com/2026/12/21/anthropic-nasdaq-100-index-funds.html" },
       { date: "2026-12-18", title: "Closes at $155.07, up 12.8% ahead of NDX", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
-      { date: "2026-12-17", title: "Closes at $137.50, up from $121.64", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
     ],
   },
   "Summer Engine": {
@@ -201,11 +201,11 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-05-13", round: "Series H", raised: 5 * B, postMoney: 61 * B, lead: "Thrive, a16z", ours: true, sourceUrl: "https://www.anduril.com/news/anduril-announces-usd5b-series-h-raise" },
     ],
     news: [
+      { date: "2026-12-22", title: "Starts work on Arsenal-2 in Maryland", source: "WYPR", url: "https://www.wypr.org/wypr-news/2026-12-22/anduril-starts-work-on-arsenal-2-in-baltimore-county" },
       { date: "2026-12-17", title: "Expects $105B+ valuation in 2027 round", source: "Business Insider", url: "https://www.businessinsider.com/anduril-valued-above-105-billion-in-upcoming-2027-round-2026-12" },
       { date: "2026-11", title: "Says IPO possible in next few years", source: "Benzinga", url: "https://www.benzinga.com/markets/private-markets/26/11/63369119/anduril-says-it-could-hit-public-markets-in-next-few-years" },
       { date: "2026-11", title: "Air Force picks Anduril missile launcher", source: "Anduril", url: "https://www.anduril.com/news/u-s-air-force-selects-anduril-to-develop-launcher-for-counter-air-missile-program" },
       { date: "2026-10-06", title: "$6.6B Navy submarine base investment", source: "Anduril", url: "https://www.anduril.com/news/anduril-u-s-navy-invest-usd6-6-billion-to-expand-america-s-submarine-industrial-base" },
-      { date: "2026-05-13", title: "$5B Series H doubles value to $61B", source: "TechCrunch", url: "https://techcrunch.com/2026/05/13/anduril-raises-5b-doubles-valuation-to-61b/" },
     ],
   },
   Starcloud: {
