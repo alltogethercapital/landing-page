@@ -44,13 +44,13 @@ export type LpCompanyHistory = {
   news: LpCompanyNews[];
 };
 
-export const LP_COMPANY_HISTORY_REVIEWED = "2026-12-24";
+export const LP_COMPANY_HISTORY_REVIEWED = "2026-12-25";
 
 const K = 1_000;
 const M = 1_000_000;
 const B = 1_000_000_000;
-// Last full-file pass (every company reviewed on 2026-12-24).
-const R = "2026-12-24";
+// Last full-file pass (every company reviewed on 2026-12-25).
+const R = "2026-12-25";
 
 // Keyed by the company name used in LP_INVESTMENTS. H256 LLC Series 3 looks
 // through to Anduril (its deployed allocation).
@@ -69,11 +69,11 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-11-18", round: "IPO at $83/sh", lead: "Nasdaq: ANT", sourceUrl: "https://www.anthropic.com/news/anthropic-prices-initial-public-offering" },
     ],
     news: [
+      { date: "2026-12-25", title: "Closes at $157.05 on Dec 24 early close (Nasdaq closed Dec 25)", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
       { date: "2026-12-24", title: "Trades at $158.21 intraday (Dec 23: $152.91)", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
       { date: "2026-12-23", title: "Trades at $150.87 intraday (Dec 22: $137.85)", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
       { date: "2026-12-22", title: "Trades at $136.39 intraday (Dec 21: $148.50)", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
       { date: "2026-12-21", title: "Slips 4.2% to $148.50 after NDX inclusion", source: "Bloomberg", url: "https://news.bloomberglaw.com/capital-markets/anthropic-eyes-worst-drop-since-ipo-snaps-six-day-win-streak" },
-      { date: "2026-12-21", title: "Joins the Nasdaq-100 index", source: "CNBC", url: "https://www.cnbc.com/2026/12/21/anthropic-nasdaq-100-index-funds.html" },
     ],
   },
   "Summer Engine": {
