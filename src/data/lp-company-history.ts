@@ -44,13 +44,13 @@ export type LpCompanyHistory = {
   news: LpCompanyNews[];
 };
 
-export const LP_COMPANY_HISTORY_REVIEWED = "2026-12-25";
+export const LP_COMPANY_HISTORY_REVIEWED = "2026-12-28";
 
 const K = 1_000;
 const M = 1_000_000;
 const B = 1_000_000_000;
-// Last full-file pass (every company reviewed on 2026-12-25).
-const R = "2026-12-25";
+// Last full-file pass (every company reviewed on 2026-12-28).
+const R = "2026-12-28";
 
 // Keyed by the company name used in LP_INVESTMENTS. H256 LLC Series 3 looks
 // through to Anduril (its deployed allocation).
@@ -69,11 +69,11 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-11-18", round: "IPO at $83/sh", lead: "Nasdaq: ANT", sourceUrl: "https://www.anthropic.com/news/anthropic-prices-initial-public-offering" },
     ],
     news: [
+      { date: "2026-12-28", title: "Trades at $155.06 intraday (Dec 24 close)", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
       { date: "2026-12-25", title: "Closes at $157.05 on Dec 24 early close (Nasdaq closed Dec 25)", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
       { date: "2026-12-24", title: "Trades at $158.21 intraday (Dec 23: $152.91)", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
       { date: "2026-12-23", title: "Trades at $150.87 intraday (Dec 22: $137.85)", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
       { date: "2026-12-22", title: "Trades at $136.39 intraday (Dec 21: $148.50)", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
-      { date: "2026-12-21", title: "Slips 4.2% to $148.50 after NDX inclusion", source: "Bloomberg", url: "https://news.bloomberglaw.com/capital-markets/anthropic-eyes-worst-drop-since-ipo-snaps-six-day-win-streak" },
     ],
   },
   "Summer Engine": {
@@ -233,11 +233,11 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-11-06", round: "Primary (1st close)", raised: 11 * B, postMoney: 1.25e12, sourceUrl: "https://www.bloomberg.com/news/articles/2026-11-06/openai-completes-11-billion-portion-of-funding-at-1-25-trillion-value" },
     ],
     news: [
+      { date: "2026-12-27", title: "FT: Q4 revenue growth slows, misses targets", source: "Financial Times (via Yahoo Finance)", url: "https://finance.yahoo.com/technology/ai/articles/openai-revenue-growth-slows-q4-054830540.html" },
       { date: "2026-12-21", title: "Launches Voyager program for key partners", source: "CNBC", url: "https://www.cnbc.com/2026/12/21/openai-launches-voyager-program-select-companies-researchers.html" },
       { date: "2026-12-14", title: "Secondary demand drops after ANT IPO", source: "Business Insider", url: "https://www.businessinsider.com/after-anthropic-ipo-interest-in-openai-secondary-shares-cratered-2026-12" },
       { date: "2026-12-01", title: "Still closing $20B; IPO slips to 2027", source: "Financial Times", url: "https://www.ft.com/content/8426bab7-6a3a-474b-a900-e9cfc3a79b26" },
       { date: "2026-11-25", title: "Merges ChatGPT Chat and Work limits", source: "TechCrunch", url: "https://techcrunch.com/2026/11/25/openai-says-heavy-chatgpt-users-may-hit-limits-sooner-as-it-merges-chat-and-work/" },
-      { date: "2026-11", title: "Launches GPT-6.2 Astra and Sol", source: "OpenAI", url: "https://openai.com/index/introducing-gpt-6-2-astra-sol/" },
     ],
   },
   Apptronik: {
@@ -855,6 +855,7 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-12-08", round: "Common secondary", ours: true, sourceUrl: "https://nousresearch.com/" },
     ],
     news: [
+      { date: "2026-12-27", title: "Releases Hermes Agent v1.1.2", source: "GitHub", url: "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2" },
       { date: "2026-12-16", title: "Launches Hermes Mobile on iOS & Android", source: "Nous Research", url: "https://hermesagent.com/mobile" },
       { date: "2026-10-12", title: "Sidley advises on $90M Series B", source: "Sidley Austin", url: "https://www.sidley.com/en/newslanding/newsannouncements/2026/10/sidley-represents-nous-research-in-us-90-million-series-b-financing" },
       { date: "2026-10-07", title: "$90M Series B at $1.5B; Hermes for business", source: "TechCrunch", url: "https://techcrunch.com/2026/10/07/nous-research-confirms-it-hit-1-5b-valuation-launches-ai-agents-for-business-users/" },
