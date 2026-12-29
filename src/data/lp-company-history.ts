@@ -44,13 +44,13 @@ export type LpCompanyHistory = {
   news: LpCompanyNews[];
 };
 
-export const LP_COMPANY_HISTORY_REVIEWED = "2026-12-28";
+export const LP_COMPANY_HISTORY_REVIEWED = "2026-12-29";
 
 const K = 1_000;
 const M = 1_000_000;
 const B = 1_000_000_000;
-// Last full-file pass (every company reviewed on 2026-12-28).
-const R = "2026-12-28";
+// Last full-file pass (every company reviewed on 2026-12-29).
+const R = "2026-12-29";
 
 // Keyed by the company name used in LP_INVESTMENTS. H256 LLC Series 3 looks
 // through to Anduril (its deployed allocation).
@@ -69,11 +69,11 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-11-18", round: "IPO at $83/sh", lead: "Nasdaq: ANT", sourceUrl: "https://www.anthropic.com/news/anthropic-prices-initial-public-offering" },
     ],
     news: [
+      { date: "2026-12-29", title: "Trades at $155.15 intraday (Dec 28: $154.16)", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
+      { date: "2026-12-29", title: "Ends Claude desktop test after backlash", source: "CNBC", url: "https://www.cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html" },
       { date: "2026-12-28", title: "Trades at $155.06 intraday (Dec 24 close)", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
       { date: "2026-12-25", title: "Closes at $157.05 on Dec 24 early close (Nasdaq closed Dec 25)", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
       { date: "2026-12-24", title: "Trades at $158.21 intraday (Dec 23: $152.91)", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
-      { date: "2026-12-23", title: "Trades at $150.87 intraday (Dec 22: $137.85)", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
-      { date: "2026-12-22", title: "Trades at $136.39 intraday (Dec 21: $148.50)", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
     ],
   },
   "Summer Engine": {
@@ -233,11 +233,11 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-11-06", round: "Primary (1st close)", raised: 11 * B, postMoney: 1.25e12, sourceUrl: "https://www.bloomberg.com/news/articles/2026-11-06/openai-completes-11-billion-portion-of-funding-at-1-25-trillion-value" },
     ],
     news: [
+      { date: "2026-12-28", title: "Ex-researchers allege weaker safety reviews", source: "Reuters", url: "https://www.reuters.com/legal/litigation/former-openai-anthropic-researchers-detail-effort-lower-safety-standards-court-2026-12-28/" },
       { date: "2026-12-27", title: "FT: Q4 revenue growth slows, misses targets", source: "Financial Times (via Yahoo Finance)", url: "https://finance.yahoo.com/technology/ai/articles/openai-revenue-growth-slows-q4-054830540.html" },
       { date: "2026-12-21", title: "Launches Voyager program for key partners", source: "CNBC", url: "https://www.cnbc.com/2026/12/21/openai-launches-voyager-program-select-companies-researchers.html" },
       { date: "2026-12-14", title: "Secondary demand drops after ANT IPO", source: "Business Insider", url: "https://www.businessinsider.com/after-anthropic-ipo-interest-in-openai-secondary-shares-cratered-2026-12" },
       { date: "2026-12-01", title: "Still closing $20B; IPO slips to 2027", source: "Financial Times", url: "https://www.ft.com/content/8426bab7-6a3a-474b-a900-e9cfc3a79b26" },
-      { date: "2026-11-25", title: "Merges ChatGPT Chat and Work limits", source: "TechCrunch", url: "https://techcrunch.com/2026/11/25/openai-says-heavy-chatgpt-users-may-hit-limits-sooner-as-it-merges-chat-and-work/" },
     ],
   },
   Apptronik: {
@@ -620,11 +620,11 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-10-23", round: "Series B ext.", lead: "TCV, NVIDIA", sourceUrl: "https://www.prnewswire.com/news-releases/higgsfield-extends-series-b-with-new-investment-from-tcv-and-nvidia-302918071.html" },
     ],
     news: [
+      { date: "2026-12-29", title: "Annualized revenue reached $1.5B in Nov", source: "Qazinform", url: "https://qazinform.com/news/a-billion-dollar-ai-success-story-higgsfields-valuation-soars-tenfold-revenue-grows-75-times-4d8de0" },
+      { date: "2026-12-28", title: "Adds Meta's Muse Video 2", source: "PR Newswire", url: "https://www.prnewswire.com/news-releases/higgsfield-launches-meta-muse-video-2-ai-video-with-native-audio-directed-by-image-video-and-audio-references-302975416.html" },
       { date: "2026-12-16", title: "TechCrunch profiles AI video growth", source: "TechCrunch", url: "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/" },
       { date: "2026-12-07", title: "Nears $15B value in Series B extension", source: "Investing.com", url: "https://www.investing.com/news/stock-market-news/higgsfield-nears-15-billion-valuation-with-series-b-extension--bloomberg-93CH-5071189" },
       { date: "2026-11-23", title: "Launches AI playable game ads", source: "GamesBeat", url: "https://gamesbeat.com/higgsfield-launches-playable-game-ads-built-with-ai/" },
-      { date: "2026-10-23", title: "TCV and NVIDIA join Series B", source: "Higgsfield", url: "https://higgsfield.ai/blog/higgsfield-series-b-extension-tcv-nvidia" },
-      { date: "2026-08-17", title: "$400M Series B at $5.4B", source: "TechCrunch", url: "https://techcrunch.com/2026/08/17/higgsfield-raises-400m-series-b-quadrupling-its-valuation-in-8-months-to-5-4b/" },
     ],
   },
   Autostep: {
