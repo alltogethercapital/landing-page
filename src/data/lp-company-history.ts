@@ -44,13 +44,13 @@ export type LpCompanyHistory = {
   news: LpCompanyNews[];
 };
 
-export const LP_COMPANY_HISTORY_REVIEWED = "2026-12-29";
+export const LP_COMPANY_HISTORY_REVIEWED = "2026-12-30";
 
 const K = 1_000;
 const M = 1_000_000;
 const B = 1_000_000_000;
-// Last full-file pass (every company reviewed on 2026-12-29).
-const R = "2026-12-29";
+// Last full-file pass (every company reviewed on 2026-12-30).
+const R = "2026-12-30";
 
 // Keyed by the company name used in LP_INVESTMENTS. H256 LLC Series 3 looks
 // through to Anduril (its deployed allocation).
@@ -69,11 +69,11 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-11-18", round: "IPO at $83/sh", lead: "Nasdaq: ANT", sourceUrl: "https://www.anthropic.com/news/anthropic-prices-initial-public-offering" },
     ],
     news: [
+      { date: "2026-12-30", title: "Trades at $152.78 intraday (Dec 29: $150.34)", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
+      { date: "2026-12-30", title: "Cuts off SpaceX and Tesla access", source: "Bloomberg", url: "https://www.bloomberg.com/news/articles/2026-12-30/spacex-and-tesla-lose-anthropic-access-after-covertly-lifting-models-nyt" },
       { date: "2026-12-29", title: "Trades at $155.15 intraday (Dec 28: $154.16)", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
       { date: "2026-12-29", title: "Ends Claude desktop test after backlash", source: "CNBC", url: "https://www.cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html" },
       { date: "2026-12-28", title: "Trades at $155.06 intraday (Dec 24 close)", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
-      { date: "2026-12-25", title: "Closes at $157.05 on Dec 24 early close (Nasdaq closed Dec 25)", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
-      { date: "2026-12-24", title: "Trades at $158.21 intraday (Dec 23: $152.91)", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
     ],
   },
   "Summer Engine": {
@@ -175,11 +175,11 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-11-05", round: "Series H", raised: 1 * B, postMoney: 28.8 * B, lead: "Innovation X", sourceUrl: "https://shield.ai/shield-to-acquire-echodyne-in-a-transaction-valued-at-5-3-billion-and-raise-2-5-billion-at-a-28-8-billion-valuation/" },
     ],
     news: [
+      { date: "2026-12-29", title: "CEO reviews 2026 growth and milestones", source: "Shield AI", url: "https://shield.ai/reflecting-on-a-year-of-significant-growth/" },
       { date: "2026-12-22", title: "Completes X-BAT vertical engine runs", source: "Army Recognition", url: "https://www.armyrecognition.com/news/aerospace-news/2026/shield-ai-completes-x-bat-autonomous-fighters-first-vertical-engine-runs-ahead-of-2027-flight-tests" },
       { date: "2026-12-16", title: "Begins X-BAT ground tests in Kansas", source: "KWCH", url: "https://www.kwch.com/2026/12/16/what-know-about-autonomous-fighter-jet-being-tested-newton/" },
       { date: "2026-12-10", title: "Plans Seoul office for military AI", source: "Yonhap", url: "https://en.yna.co.kr/view/AEN20261210002800320" },
       { date: "2026-11-17", title: "Innovation X co-leads $1B Series H", source: "Business Wire", url: "https://www.businesswire.com/news/home/20261117448003/en/Innovation-X-Co-Leads-Shield-Series-H-to-Fund-Echodyne-Acquisition" },
-      { date: "2026-11-05", title: "Buys Echodyne; raises at $28.8B", source: "Shield AI", url: "https://shield.ai/shield-to-acquire-echodyne-in-a-transaction-valued-at-5-3-billion-and-raise-2-5-billion-at-a-28-8-billion-valuation/" },
     ],
   },
   Samply: {
@@ -201,11 +201,11 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-05-13", round: "Series H", raised: 5 * B, postMoney: 61 * B, lead: "Thrive, a16z", ours: true, sourceUrl: "https://www.anduril.com/news/anduril-announces-usd5b-series-h-raise" },
     ],
     news: [
+      { date: "2026-12-29", title: "Fury spotted flying with new weapon", source: "TWZ", url: "https://www.twz.com/air/andurils-fury-fighter-drone-spotted-flying-with-unidentified-weapon-under-its-wing" },
       { date: "2026-12-22", title: "Starts work on Arsenal-2 in Maryland", source: "WYPR", url: "https://www.wypr.org/wypr-news/2026-12-22/anduril-starts-work-on-arsenal-2-in-baltimore-county" },
       { date: "2026-12-17", title: "Expects $105B+ valuation in 2027 round", source: "Business Insider", url: "https://www.businessinsider.com/anduril-valued-above-105-billion-in-upcoming-2027-round-2026-12" },
       { date: "2026-11", title: "Says IPO possible in next few years", source: "Benzinga", url: "https://www.benzinga.com/markets/private-markets/26/11/63369119/anduril-says-it-could-hit-public-markets-in-next-few-years" },
       { date: "2026-11", title: "Air Force picks Anduril missile launcher", source: "Anduril", url: "https://www.anduril.com/news/u-s-air-force-selects-anduril-to-develop-launcher-for-counter-air-missile-program" },
-      { date: "2026-10-06", title: "$6.6B Navy submarine base investment", source: "Anduril", url: "https://www.anduril.com/news/anduril-u-s-navy-invest-usd6-6-billion-to-expand-america-s-submarine-industrial-base" },
     ],
   },
   Starcloud: {
@@ -233,11 +233,11 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-11-06", round: "Primary (1st close)", raised: 11 * B, postMoney: 1.25e12, sourceUrl: "https://www.bloomberg.com/news/articles/2026-11-06/openai-completes-11-billion-portion-of-funding-at-1-25-trillion-value" },
     ],
     news: [
+      { date: "2026-12-30", title: "Oracle to borrow up to $15.7B for chips", source: "CNBC", url: "https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html" },
       { date: "2026-12-28", title: "Ex-researchers allege weaker safety reviews", source: "Reuters", url: "https://www.reuters.com/legal/litigation/former-openai-anthropic-researchers-detail-effort-lower-safety-standards-court-2026-12-28/" },
       { date: "2026-12-27", title: "FT: Q4 revenue growth slows, misses targets", source: "Financial Times (via Yahoo Finance)", url: "https://finance.yahoo.com/technology/ai/articles/openai-revenue-growth-slows-q4-054830540.html" },
       { date: "2026-12-21", title: "Launches Voyager program for key partners", source: "CNBC", url: "https://www.cnbc.com/2026/12/21/openai-launches-voyager-program-select-companies-researchers.html" },
       { date: "2026-12-14", title: "Secondary demand drops after ANT IPO", source: "Business Insider", url: "https://www.businessinsider.com/after-anthropic-ipo-interest-in-openai-secondary-shares-cratered-2026-12" },
-      { date: "2026-12-01", title: "Still closing $20B; IPO slips to 2027", source: "Financial Times", url: "https://www.ft.com/content/8426bab7-6a3a-474b-a900-e9cfc3a79b26" },
     ],
   },
   Apptronik: {
@@ -367,6 +367,7 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2024-01", round: "Series B", raised: 100 * M, lead: "EQT Ventures", sourceUrl: "https://www.1x.tech/discover/1x-secures-100m-in-series-b-funding" },
     ],
     news: [
+      { date: "2026-12-29", title: "Starts NEO deliveries to friends and family", source: "1X", url: "https://www.1x.tech/discover/1x-delivery-update" },
       { date: "2026-11-21", title: "What NEO does before deliveries", source: "Technology.org", url: "https://www.technology.org/2026/11/21/1x-neo-home-robot-what-it-can-do-2026/" },
       { date: "2026-11", title: "NEO to ship to developers in December", source: "Humanoids Daily", url: "https://www.humanoidsdaily.com/news/1x-neo-developers-december-runtime-2026-bornich" },
       { date: "2026", title: "NEO factory update", source: "1X", url: "https://www.1x.tech/discover/neo-factory" },
@@ -620,11 +621,11 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-10-23", round: "Series B ext.", lead: "TCV, NVIDIA", sourceUrl: "https://www.prnewswire.com/news-releases/higgsfield-extends-series-b-with-new-investment-from-tcv-and-nvidia-302918071.html" },
     ],
     news: [
+      { date: "2026-12-30", title: "Partners with Artue in South Korea", source: "Herald Business", url: "https://biz.heraldcorp.com/article/10984183" },
       { date: "2026-12-29", title: "Annualized revenue reached $1.5B in Nov", source: "Qazinform", url: "https://qazinform.com/news/a-billion-dollar-ai-success-story-higgsfields-valuation-soars-tenfold-revenue-grows-75-times-4d8de0" },
       { date: "2026-12-28", title: "Adds Meta's Muse Video 2", source: "PR Newswire", url: "https://www.prnewswire.com/news-releases/higgsfield-launches-meta-muse-video-2-ai-video-with-native-audio-directed-by-image-video-and-audio-references-302975416.html" },
       { date: "2026-12-16", title: "TechCrunch profiles AI video growth", source: "TechCrunch", url: "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/" },
       { date: "2026-12-07", title: "Nears $15B value in Series B extension", source: "Investing.com", url: "https://www.investing.com/news/stock-market-news/higgsfield-nears-15-billion-valuation-with-series-b-extension--bloomberg-93CH-5071189" },
-      { date: "2026-11-23", title: "Launches AI playable game ads", source: "GamesBeat", url: "https://gamesbeat.com/higgsfield-launches-playable-game-ads-built-with-ai/" },
     ],
   },
   Autostep: {
@@ -855,6 +856,7 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-12-08", round: "Common secondary", ours: true, sourceUrl: "https://nousresearch.com/" },
     ],
     news: [
+      { date: "2026-12-29", title: "Launches Hermes Mobile for iPhone and iPad", source: "9to5Mac", url: "https://9to5mac.com/2026/12/29/you-can-now-control-your-self-hosted-hermes-agent-from-your-iphone/" },
       { date: "2026-12-27", title: "Releases Hermes Agent v1.1.2", source: "GitHub", url: "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2" },
       { date: "2026-12-16", title: "Launches Hermes Mobile on iOS & Android", source: "Nous Research", url: "https://hermesagent.com/mobile" },
       { date: "2026-10-12", title: "Sidley advises on $90M Series B", source: "Sidley Austin", url: "https://www.sidley.com/en/newslanding/newsannouncements/2026/10/sidley-represents-nous-research-in-us-90-million-series-b-financing" },
