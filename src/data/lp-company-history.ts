@@ -44,13 +44,13 @@ export type LpCompanyHistory = {
   news: LpCompanyNews[];
 };
 
-export const LP_COMPANY_HISTORY_REVIEWED = "2026-12-30";
+export const LP_COMPANY_HISTORY_REVIEWED = "2026-12-31";
 
 const K = 1_000;
 const M = 1_000_000;
 const B = 1_000_000_000;
-// Last full-file pass (every company reviewed on 2026-12-30).
-const R = "2026-12-30";
+// Last full-file pass (every company reviewed on 2026-12-31).
+const R = "2026-12-31";
 
 // Keyed by the company name used in LP_INVESTMENTS. H256 LLC Series 3 looks
 // through to Anduril (its deployed allocation).
@@ -69,11 +69,11 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-11-18", round: "IPO at $83/sh", lead: "Nasdaq: ANT", sourceUrl: "https://www.anthropic.com/news/anthropic-prices-initial-public-offering" },
     ],
     news: [
+      { date: "2026-12-31", title: "Trades at $142.48 intraday (Dec 30: $153.37)", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
+      { date: "2026-12-31", title: "Stock sinks as CEO prioritizes security", source: "Yahoo Finance", url: "https://finance.yahoo.com/technology/article/anthropic-stock-sinks-as-ceo-prioritizes-security-and-musk-releases-grok-5-beta-155117857.html" },
+      { date: "2026-12-30", title: "Musk: Tesla signed long-term Anthropic deal", source: "Business Insider", url: "https://www.businessinsider.com/tesla-anthropic-dispute-ai-agreement-elon-musk-spacex-nyt-report-2026-12" },
       { date: "2026-12-30", title: "Trades at $152.78 intraday (Dec 29: $150.34)", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
       { date: "2026-12-30", title: "Cuts off SpaceX and Tesla access", source: "Bloomberg", url: "https://www.bloomberg.com/news/articles/2026-12-30/spacex-and-tesla-lose-anthropic-access-after-covertly-lifting-models-nyt" },
-      { date: "2026-12-29", title: "Trades at $155.15 intraday (Dec 28: $154.16)", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
-      { date: "2026-12-29", title: "Ends Claude desktop test after backlash", source: "CNBC", url: "https://www.cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html" },
-      { date: "2026-12-28", title: "Trades at $155.06 intraday (Dec 24 close)", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
     ],
   },
   "Summer Engine": {
@@ -217,6 +217,7 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-08-21", round: "Series A ext.", postMoney: 2.3 * B, lead: "Benchmark, EQT", sourceUrl: "https://www.reuters.com/business/media-telecom/orbital-data-center-startup-starcloud-valued-23-billion-latest-funding-2026-08-21/" },
     ],
     news: [
+      { date: "2026-12-31", title: "FCC approves space-based data centers", source: "FCC", url: "https://www.fcc.gov/document/fcc-authorizes-starcloud-data-centers-space" },
       { date: "2026-11", title: "Joins Space Commerce certification pilot", source: "Office of Space Commerce", url: "https://space.commerce.gov/osc-announces-the-space-commerce-certification-pilot-phase-cohort/" },
       { date: "2026-08-21", title: "Valued at $2.3B in Series A extension", source: "Reuters", url: "https://www.reuters.com/business/media-telecom/orbital-data-center-startup-starcloud-valued-23-billion-latest-funding-2026-08-21/" },
       { date: "2026-03-30", title: "$170M Series A at $1.1B", source: "TechCrunch", url: "https://techcrunch.com/2026/03/30/starcloud-raises-170-million-series-ato-build-data-centers-in-space/" },
@@ -575,11 +576,11 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-09", round: "First outside round", raised: 10 * B, postMoney: 140 * B, lead: "Coatue", ours: true, sourceUrl: "https://finance.yahoo.com/markets/stocks/articles/blue-origin-raises-10b-bezos-205521748.html" },
     ],
     news: [
+      { date: "2026-12-30", title: "Retains NASA Mars award after protest", source: "Forbes", url: "https://www.forbes.com/sites/kevinholdenplatt/2026/12/30/rocket-lab-loses-protest-on-nasas-mars-orbiter-award-to-blue-origin/" },
       { date: "2026-12-07", title: "Closes $10B+ Series A at $140B+ value", source: "Blue Origin", url: "https://www.blueorigin.com/news/blue-origin-raises-more-than-10-billion-in-series-a" },
       { date: "2026-11-25", title: "EnduroSat buys two New Glenn launches", source: "Via Satellite", url: "https://www.satellitetoday.com/launch/2026/11/25/endurosat-buys-2-dedicated-launches-from-blue-origin/" },
       { date: "2026-11-19", title: "Google books New Glenn for Suncatcher", source: "Google", url: "https://blog.google/innovation-and-ai/models-and-research/google-research/blue-origin-project-suncatcher-partnership/" },
       { date: "2026-11-05", title: "New Glenn return pushed to 2027", source: "CNBC", url: "https://www.cnbc.com/2026/11/05/blue-origin-launch-new-glenn.html" },
-      { date: "2026-11", title: "Unveils Northstar booster engine", source: "Blue Origin", url: "https://www.blueorigin.com/news/introducing-northstar-new-booster-engine" },
     ],
   },
   Positron: {
