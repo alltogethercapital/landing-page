@@ -44,13 +44,13 @@ export type LpCompanyHistory = {
   news: LpCompanyNews[];
 };
 
-export const LP_COMPANY_HISTORY_REVIEWED = "2026-12-31";
+export const LP_COMPANY_HISTORY_REVIEWED = "2027-01-01";
 
 const K = 1_000;
 const M = 1_000_000;
 const B = 1_000_000_000;
-// Last full-file pass (every company reviewed on 2026-12-31).
-const R = "2026-12-31";
+// Last full-file pass (every company reviewed on 2027-01-01).
+const R = "2027-01-01";
 
 // Keyed by the company name used in LP_INVESTMENTS. H256 LLC Series 3 looks
 // through to Anduril (its deployed allocation).
@@ -69,11 +69,11 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-11-18", round: "IPO at $83/sh", lead: "Nasdaq: ANT", sourceUrl: "https://www.anthropic.com/news/anthropic-prices-initial-public-offering" },
     ],
     news: [
-      { date: "2026-12-31", title: "Trades at $142.48 intraday (Dec 30: $153.37)", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
+      { date: "2027-01-01", title: "Audits data practices after privacy issues", source: "Reuters", url: "https://www.reuters.com/business/anthropic-audit-data-practices-vendor-ties-after-privacy-incidents-2027-01-01/" },
+      { date: "2026-12-31", title: "Closes 2026 at $144.70 (Dec 30: $153.37)", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
       { date: "2026-12-31", title: "Stock sinks as CEO prioritizes security", source: "Yahoo Finance", url: "https://finance.yahoo.com/technology/article/anthropic-stock-sinks-as-ceo-prioritizes-security-and-musk-releases-grok-5-beta-155117857.html" },
       { date: "2026-12-30", title: "Musk: Tesla signed long-term Anthropic deal", source: "Business Insider", url: "https://www.businessinsider.com/tesla-anthropic-dispute-ai-agreement-elon-musk-spacex-nyt-report-2026-12" },
       { date: "2026-12-30", title: "Trades at $152.78 intraday (Dec 29: $150.34)", source: "Yahoo Finance", url: "https://finance.yahoo.com/quote/ANT/history/" },
-      { date: "2026-12-30", title: "Cuts off SpaceX and Tesla access", source: "Bloomberg", url: "https://www.bloomberg.com/news/articles/2026-12-30/spacex-and-tesla-lose-anthropic-access-after-covertly-lifting-models-nyt" },
     ],
   },
   "Summer Engine": {
@@ -234,11 +234,11 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2026-11-06", round: "Primary (1st close)", raised: 11 * B, postMoney: 1.25e12, sourceUrl: "https://www.bloomberg.com/news/articles/2026-11-06/openai-completes-11-billion-portion-of-funding-at-1-25-trillion-value" },
     ],
     news: [
+      { date: "2027-01-01", title: "New York AI safety law takes effect", source: "CNBC", url: "https://www.cnbc.com/2027/01/01/new-york-raise-act-ai-safety-incident-reporting.html" },
       { date: "2026-12-30", title: "Oracle to borrow up to $15.7B for chips", source: "CNBC", url: "https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html" },
       { date: "2026-12-28", title: "Ex-researchers allege weaker safety reviews", source: "Reuters", url: "https://www.reuters.com/legal/litigation/former-openai-anthropic-researchers-detail-effort-lower-safety-standards-court-2026-12-28/" },
       { date: "2026-12-27", title: "FT: Q4 revenue growth slows, misses targets", source: "Financial Times (via Yahoo Finance)", url: "https://finance.yahoo.com/technology/ai/articles/openai-revenue-growth-slows-q4-054830540.html" },
       { date: "2026-12-21", title: "Launches Voyager program for key partners", source: "CNBC", url: "https://www.cnbc.com/2026/12/21/openai-launches-voyager-program-select-companies-researchers.html" },
-      { date: "2026-12-14", title: "Secondary demand drops after ANT IPO", source: "Business Insider", url: "https://www.businessinsider.com/after-anthropic-ipo-interest-in-openai-secondary-shares-cratered-2026-12" },
     ],
   },
   Apptronik: {
@@ -288,6 +288,7 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
       { date: "2025-08", round: "Series B", raised: 100 * M, sourceUrl: "https://www.aalo.com/post/aalo-closes-100m-series-b" },
     ],
     news: [
+      { date: "2026-12-31", title: "Reviews criticality and growth in 2026", source: "Aalo", url: "https://www.aalo.com/post/2026-in-review-critical-growth" },
       { date: "2026-12-10", title: "Wins $7.87M Texas grant for factory", source: "Business Wire", url: "https://www.businesswire.com/news/home/20261210840870/en/Aalo-Atomics-Receives-Grant-From-Texas-Advanced-Nuclear-Development-Fund-TANDF-to-Manufacture-Modular-Nuclear-Reactors" },
       { date: "2026-11-10", title: "To open Georgetown, Texas factory", source: "Austin Business Journal", url: "https://www.bizjournals.com/austin/news/2026/11/10/aalo-atomics-georgetown-lease-nuclear-startup.html" },
       { date: "2026-07-30", title: "Crusoe partnership for 2027 INL demo", source: "Aalo", url: "https://www.aalo.com/post/crusoe-and-aalo-atomics-form-strategic-partnership" },
@@ -834,7 +835,7 @@ export const LP_COMPANY_HISTORY: Record<string, LpCompanyHistory> = {
     news: [
       { date: "2026-12-16", title: "First reentry capsule joins Smithsonian", source: "Varda", url: "https://www.varda.com/announcements/vardas-first-reentry-capsule-joins-the-smithsonians-national-air-and-space-museum-collection" },
       { date: "2026-09-30", title: "Announces $251M Series D led by Lux, Natural", source: "PR Newswire", url: "https://www.prnewswire.com/news-releases/varda-announces-251-million-series-d-to-scale-space-based-pharmaceutical-processing-302893651.html" },
-      { date: "2025-07-10", title: "Raises $187M Series C to make medicines in space", source: "PR Newswire", url: "https://www.prnewswire.com/news-releases/varda-announces-187-million-in-series-c-funding-to-make-medicines-in-space-302502096.html" },
+      { date: "2025-07-10", title: "Raises $187M Series C for space medicines", source: "PR Newswire", url: "https://www.prnewswire.com/news-releases/varda-announces-187-million-in-series-c-funding-to-make-medicines-in-space-302502096.html" },
     ],
   },
   Moritz: {
