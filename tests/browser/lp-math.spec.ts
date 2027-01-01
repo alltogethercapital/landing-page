@@ -3,13 +3,13 @@ import { signInToFund } from "./helpers/lp-session";
 
 // Fund-tab math ties to the Schedule of Investments (SOI, Drive):
 //   AUM 1,100,000 (all received) · fund cost 1,062,350.74 · undeployed 37,649.26 · H256 balance 112,000
-//   fund marks 1,207,158.70 (Anthropic $142.48 Dec 31 intraday; Nous Research, Moritz, DYNA Robotics and Varda Space Industries at cost). Gift fair value $45,246.64 is shown on
+//   fund marks 1,209,149.73 (Anthropic $144.70 Dec 31 close; Nous Research, Moritz, DYNA Robotics and Varda Space Industries at cost). Gift fair value $45,246.64 is shown on
 //   the gift rows and excluded from Projected, unrealized gain and Multiple.
-//   Projected = fund marks + undeployed = AUM + unrealized gain = 1,244,807.96 · Multiple = 1.13×
+//   Projected = fund marks + undeployed = AUM + unrealized gain = 1,246,798.99 · Multiple = 1.13×
 const AUM = 1_100_000;
 const FUND_COST = 1_062_350.74;
 const UNDEPLOYED = AUM - FUND_COST;
-const MARKS = 1_207_158.70;
+const MARKS = 1_209_149.73;
 const PROJECTED = MARKS + UNDEPLOYED;
 const UNREALIZED = MARKS - FUND_COST; // fund-purchased gain only; gifts excluded
 
@@ -21,13 +21,13 @@ test("Fund tab: tiles, allocation and tables all tie to AUM and the SOI", async 
 
   const tiles = page.locator(".lp-summary-grid");
   await expect(tiles.getByText("$1,100,000", { exact: true })).toBeVisible();
-  await expect(tiles.getByText("$1,244,808", { exact: true })).toBeVisible();
+  await expect(tiles.getByText("$1,246,799", { exact: true })).toBeVisible();
   await expect(tiles.getByText("1.13×", { exact: true })).toBeVisible();
   await expect(tiles.locator(".lp-summary-term")).toHaveCount(3);
   await expect(page.getByLabel("About Pending")).toHaveCount(0);
   // Tie: Projected = AUM + unrealized gain; Multiple = Projected ÷ AUM.
   expect(Math.abs(AUM + UNREALIZED - PROJECTED)).toBeLessThan(0.005);
-  expect(Math.round(PROJECTED)).toBe(1_244_808);
+  expect(Math.round(PROJECTED)).toBe(1_246_799);
   expect((PROJECTED / AUM).toFixed(2)).toBe("1.13");
 
   // AUM tooltip spells the identity: funded + committed + uncommitted = AUM.
@@ -82,7 +82,7 @@ test("Fund tab: tiles, allocation and tables all tie to AUM and the SOI", async 
   const total_ = page.locator(".lp-performance-total-row");
   await expect(total_).toContainText("$1,100,000");
   await expect(total_).toContainText("1.13×");
-  expect(Number(await total_.locator("[data-carried]").getAttribute("data-carried"))).toBe(124_480_796);
+  expect(Number(await total_.locator("[data-carried]").getAttribute("data-carried"))).toBe(124_679_899);
 
   // Insights: allocation by category is of AUM and closes with Undeployed.
   await page.goto("/lp?section=analysis");
